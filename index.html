@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E">
+<title>Road Trips from North Augusta</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --paper:#f7f0e3; --card:#fffaf0; --ink:#2f2a24; --muted:#7a6f61; --line:#e3d6bd;
+  --accent:#b5502d; --accent-d:#8f3c1e; --green:#4f6b47;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);display:flex;flex-direction:column;height:100vh;height:100dvh;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;padding:.7rem 1rem;background:#3b2f25;color:#f7ead2;border-bottom:3px solid var(--accent)}
+header h1{font-family:var(--serif);font-size:1.3rem;margin:0;font-weight:700;letter-spacing:.01em;flex:1 1 auto}
+header h1 small{display:block;font-family:var(--sans);font-size:.72rem;font-weight:400;opacity:.75;letter-spacing:.04em;text-transform:uppercase}
+.hbtns{display:flex;gap:.4rem}
+.hbtn{font:inherit;font-size:.8rem;font-weight:600;color:#3b2f25;background:#f1d9a8;border:0;border-radius:999px;padding:.4rem .8rem;cursor:pointer}
+.hbtn:hover{background:#fff0cf}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,440px) 1fr}
+#side{overflow-y:auto;overscroll-behavior:contain;padding:.9rem;background:var(--paper);-webkit-overflow-scrolling:touch}
+#mapwrap{position:relative;min-height:0}
+#map{position:absolute;inset:0;background:#e9dfc8}
+.controls{display:grid;gap:.6rem;margin-bottom:.8rem}
+#q{width:100%;font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+#q:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.row .lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);width:100%;margin-bottom:-.1rem}
+.chip{font:inherit;font-size:.78rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.28rem .65rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.chip .dot{width:.65rem;height:.65rem;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.off{opacity:.45}
+.sortrow{display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+select{font:inherit;font-size:.82rem;padding:.3rem .5rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+#count{font-weight:600;color:var(--ink)}
+article{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#999);border-radius:12px;padding:.8rem .9rem;margin-bottom:.7rem;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.03);transition:box-shadow .15s,transform .15s}
+article:hover{box-shadow:0 3px 10px rgba(80,50,20,.12)}
+article.sel{box-shadow:0 0 0 2px var(--accent),0 6px 16px rgba(80,50,20,.18)}
+article.visited h2{text-decoration:line-through;text-decoration-color:var(--green);text-decoration-thickness:1.5px}
+article.visited{opacity:.78}
+.top{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start}
+article h2{font-family:var(--serif);font-size:1.12rem;line-height:1.25;margin:0}
+.town{font-size:.8rem;color:var(--muted);margin-top:.1rem}
+.badges{display:flex;gap:.3rem;flex-wrap:wrap;margin:.5rem 0 .1rem}
+.badge{font-size:.72rem;font-weight:600;border-radius:6px;padding:.15rem .45rem;background:#efe3c8;color:#5a4a33;white-space:nowrap}
+.badge.drive{background:var(--green);color:#fff}
+.badge.cat{color:#fff;background:var(--c)}
+.badge.warn{background:#fde9c0;color:#8a5a00}
+.badge.est{background:#eee;color:#666;font-weight:400}
+.desc{font-size:.9rem;line-height:1.45;margin:.5rem 0 0}
+.more{display:none;margin-top:.6rem}
+article.sel .more{display:block}
+.pills{display:flex;flex-wrap:wrap;gap:.3rem;margin:.1rem 0 .6rem}
+.pill{font-size:.75rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.12rem .55rem}
+dl{margin:0 0 .5rem;font-size:.85rem;line-height:1.4;display:grid;grid-template-columns:auto 1fr;gap:.25rem .7rem}
+dt{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding-top:.15rem}
+dd{margin:0;word-break:break-word}
+a{color:var(--accent-d)}
+.tips{font-size:.85rem;background:#fff4d8;border-radius:8px;padding:.5rem .7rem .5rem 1.4rem;margin:.4rem 0 .6rem}
+.tips li{margin:.15rem 0}
+.src{font-size:.75rem;color:var(--muted);margin-bottom:.6rem}
+.src a{margin-right:.5rem}
+.btns{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.btn{font:inherit;font-size:.8rem;font-weight:600;text-decoration:none;color:#fff;background:var(--accent);border-radius:8px;padding:.45rem .8rem;display:inline-block}
+.btn.apple{background:#3b2f25}
+.btn:hover{filter:brightness(1.12)}
+.vis{margin-left:auto;font-size:.82rem;display:inline-flex;gap:.35rem;align-items:center;cursor:pointer;min-height:2rem}
+.vis input{width:1.15rem;height:1.15rem;accent-color:var(--green)}
+.empty{text-align:center;color:var(--muted);padding:2rem 1rem}
+footer{font-size:.74rem;color:var(--muted);text-align:center;padding:.9rem .5rem 1.4rem}
+.legend{position:absolute;z-index:500;right:10px;bottom:22px;background:rgba(255,250,240,.94);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;font-size:.75rem;box-shadow:0 2px 8px rgba(0,0,0,.15);max-width:170px}
+.legend b{display:block;font-family:var(--serif);margin-bottom:.2rem}
+.legend div{display:flex;align-items:center;gap:.4rem;margin:.1rem 0}
+.legend .dot{width:.8rem;height:.8rem;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);flex:none}
+.pin{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);background:var(--c)}
+.pin.visited{opacity:.45}
+.pin.sel{width:30px;height:30px;box-shadow:0 0 0 3px var(--accent),0 2px 8px rgba(0,0,0,.5)}
+.home{font-size:24px;line-height:30px;text-align:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.leaflet-popup-content{font-family:var(--sans);margin:.6rem .8rem}
+.leaflet-popup-content b{font-family:var(--serif);font-size:1rem}
+@media (max-width:760px){
+  header{padding:.5rem .8rem}
+  header h1{font-size:1.1rem}
+  main{grid-template-columns:1fr;grid-template-rows:36vh 1fr;grid-template-rows:36dvh 1fr}
+  #mapwrap{order:-1}
+  .legend{font-size:.64rem;padding:.3rem .45rem;bottom:16px;max-width:none;display:grid;grid-template-columns:auto auto;column-gap:.6rem}.legend b{grid-column:1/-1;margin:0}
+  .btn{padding:.55rem .9rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Road Trips from North Augusta<small>Day-trip &amp; weekend notebook</small></h1>
+  <div class="hbtns">
+    <button class="hbtn" id="dlKml" type="button">Download KML</button>
+    <button class="hbtn" id="dlGpx" type="button">Download GPX</button>
+  </div>
+</header>
+<main>
+  <section id="side" aria-label="Stops">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search stops, towns, highlights…" aria-label="Search stops" autocomplete="off">
+      <div class="row" id="catChips"><span class="lbl">Category</span></div>
+      <div class="row" id="stChips"><span class="lbl">State</span></div>
+      <div class="row" id="timeChips"><span class="lbl">Drive time</span></div>
+      <div class="sortrow">
+        <span><span id="count">0</span> stops</span>
+        <label>Sort by
+          <select id="sort">
+            <option value="time">Drive time</option>
+            <option value="dist">Distance</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div id="list"></div>
+    <footer>Info gathered Nov 2026 — verify hours before driving</footer>
+  </section>
+  <section id="mapwrap">
+    <div id="map"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="stops.js"></script>
+<script>
+(function(){
+'use strict';
+var COLORS = {
+  'Food & Drink':'#c0392b','Event':'#8e44ad','State Park':'#2e7d32','Hike/Nature':'#6b8e23',
+  'Historic':'#a0522d','Scenic Overlook':'#1e6fa8','Beach/Coast':'#e08a00'
+};
+var FALLBACK = '#777';
+function color(cat){ return COLORS[cat] || FALLBACK; }
+var TIMES = [
+  {k:'all',l:'Any', f:function(){return true;}},
+  {k:'1',l:'Under 1 h', f:function(m){return m<60;}},
+  {k:'2',l:'Under 2 h', f:function(m){return m<120;}},
+  {k:'3',l:'Under 3 h', f:function(m){return m<180;}},
+  {k:'3p',l:'3 h +', f:function(m){return m>=180;}}
+];
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function fmtMin(m){ if(m==null) return '?'; var h=Math.floor(m/60), r=m%60; return h? (h+' h'+(r?' '+r+' min':'')) : r+' min'; }
+function safeUrl(u){ return /^https?:\/\//i.test(u||'') ? u : (u ? 'http://'+u : null); }
+function telHref(p){ return 'tel:'+String(p).replace(/[^\d+]/g,''); }
+function hostOf(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
+function gmaps(s){ return 'https://www.google.com/maps/dir/?api=1&origin=North+Augusta,+SC&destination='+s.lat+','+s.lon+'&travelmode=driving'; }
+function amaps(s){ return 'https://maps.apple.com/?saddr=North+Augusta,+SC&daddr='+s.lat+','+s.lon+'&dirflg=d'; }
+
+/* visited persistence (localStorage may be blocked on file://, so guard) */
+var LS_KEY='tripmap.visited.v1', visited={};
+try{ visited = JSON.parse(localStorage.getItem(LS_KEY)||'{}')||{}; }catch(e){ visited={}; }
+function isVisited(s){ return s.id in visited ? !!visited[s.id] : !!s.visited; }
+function setVisited(s,v){ visited[s.id]=v; try{ localStorage.setItem(LS_KEY,JSON.stringify(visited)); }catch(e){} }
+
+/* ---------- state ---------- */
+var cats = [], states = [];
+STOPS.forEach(function(s){ if(cats.indexOf(s.category)<0) cats.push(s.category); if(states.indexOf(s.state)<0) states.push(s.state); });
+states.sort();
+var activeCats = {}, activeStates = {}, timeKey='all', selectedId=null;
+cats.forEach(function(c){ activeCats[c]=true; });
+states.forEach(function(c){ activeStates[c]=true; });
+
+/* ---------- map ---------- */
+var map=null, markers={}, haveLeaflet = (typeof L!=='undefined');
+function pinIcon(s,sel){
+  return L.divIcon({className:'', iconSize:sel?[30,30]:[22,22], iconAnchor:sel?[15,30]:[11,22], popupAnchor:[0,-24],
+    html:'<div class="pin'+(isVisited(s)?' visited':'')+(sel?' sel':'')+'" style="--c:'+color(s.category)+'"></div>'});
+}
+function initMap(){
+  if(!haveLeaflet){ document.getElementById('map').innerHTML='<p class="empty">Map library could not load (offline?). The list still works.</p>'; return; }
+  map = L.map('map',{zoomControl:true}).setView([HOME.lat,HOME.lon],7);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  L.marker([HOME.lat,HOME.lon],{zIndexOffset:1000,title:HOME.name,icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],html:'<div class="home">🏠</div>'})})
+    .addTo(map).bindPopup('<b>'+esc(HOME.name)+'</b><br>Start point');
+  STOPS.forEach(function(s){
+    var m = L.marker([s.lat,s.lon],{icon:pinIcon(s,false),title:s.name});
+    m.bindPopup('<b>'+esc(s.name)+'</b><br>'+esc(s.town||'')+'<br>'+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':''));
+    m.on('click',function(){ select(s.id,{fromMap:true}); });
+    markers[s.id]=m;
+  });
+  var lg=document.getElementById('legend');
+  lg.innerHTML='<b>Legend</b><div><span class="dot" style="background:#fff;border-color:#999"></span>🏠 Start</div>'+
+    cats.map(function(c){ return '<div><span class="dot" style="background:'+color(c)+'"></span>'+esc(c)+'</div>'; }).join('');
+}
+
+/* ---------- filtering ---------- */
+function filtered(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var tf=TIMES.filter(function(t){return t.k===timeKey;})[0].f;
+  var out=STOPS.filter(function(s){
+    if(!activeCats[s.category]||!activeStates[s.state]) return false;
+    if(s.drive_minutes!=null && !tf(s.drive_minutes)) return false;
+    if(s.drive_minutes==null && timeKey!=='all') return false;
+    if(q){
+      var hay=[s.name,s.town,s.address,s.category,s.description,(s.highlights||[]).join(' '),(s.tips||[]).join(' ')].join(' ').toLowerCase();
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  });
+  var mode=document.getElementById('sort').value;
+  out.sort(function(a,b){
+    if(mode==='name') return a.name.localeCompare(b.name);
+    var k=mode==='dist'?'drive_miles':'drive_minutes';
+    var av=a[k]==null?1e9:a[k], bv=b[k]==null?1e9:b[k];
+    return av-bv || a.name.localeCompare(b.name);
+  });
+  return out;
+}
+
+/* ---------- rendering ---------- */
+function card(s){
+  var c=color(s.category), unver=(s.hours==null||s.cost==null);
+  var h='<article id="card-'+esc(s.id)+'" data-id="'+esc(s.id)+'" class="'+(isVisited(s)?'visited ':'')+(s.id===selectedId?'sel':'')+'" style="--c:'+c+'">';
+  h+='<div class="top"><div><h2>'+esc(s.name)+'</h2><div class="town">'+esc(s.town||'')+'</div></div></div>';
+  h+='<div class="badges"><span class="badge drive" title="'+(s.drive_source==='osrm'?'Driving time via OSRM':'Rough estimate (OSRM unavailable)')+'">🚗 '+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':'')+'</span>';
+  h+='<span class="badge cat">'+esc(s.category)+'</span><span class="badge">'+esc(s.state)+'</span>';
+  if(s.drive_source && s.drive_source!=='osrm') h+='<span class="badge est">estimate</span>';
+  if(unver) h+='<span class="badge warn" title="'+(s.hours==null?'hours ':'')+(s.hours==null&&s.cost==null?'and ':'')+(s.cost==null?'cost ':'')+'not found">⚠ unverified</span>';
+  h+='</div>';
+  if(s.description) h+='<p class="desc">'+esc(s.description)+'</p>';
+  h+='<div class="more">';
+  if(s.highlights&&s.highlights.length) h+='<div class="pills">'+s.highlights.map(function(x){return '<span class="pill">'+esc(x)+'</span>';}).join('')+'</div>';
+  h+='<dl>';
+  h+='<dt>Hours</dt><dd>'+(s.hours?esc(s.hours):'<em>unknown</em>')+'</dd>';
+  h+='<dt>Cost</dt><dd>'+(s.cost?esc(s.cost):'<em>unknown</em>')+'</dd>';
+  if(s.best_time) h+='<dt>Best time</dt><dd>'+esc(s.best_time)+'</dd>';
+  if(s.phone) h+='<dt>Phone</dt><dd><a href="'+esc(telHref(s.phone))+'">'+esc(s.phone)+'</a></dd>';
+  var w=safeUrl(s.website);
+  if(w) h+='<dt>Website</dt><dd><a href="'+esc(w)+'" target="_blank" rel="noopener">'+esc(hostOf(w))+'</a></dd>';
+  if(s.address) h+='<dt>Address</dt><dd>'+esc(s.address)+'</dd>';
+  h+='</dl>';
+  if(s.tips&&s.tips.length) h+='<ul class="tips">'+s.tips.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+  if(s.source_urls&&s.source_urls.length) h+='<div class="src">Sources: '+s.source_urls.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(hostOf(u))+'</a>';}).join('')+'</div>';
+  h+='</div>';
+  h+='<div class="btns"><a class="btn" href="'+esc(gmaps(s))+'" target="_blank" rel="noopener">Google Maps</a>'+
+     '<a class="btn apple" href="'+esc(amaps(s))+'" target="_blank" rel="noopener">Apple Maps</a>'+
+     '<label class="vis"><input type="checkbox" class="vchk" '+(isVisited(s)?'checked':'')+'> Visited</label></div>';
+  return h+'</article>';
+}
+function render(){
+  var items=filtered(), list=document.getElementById('list');
+  document.getElementById('count').textContent=items.length;
+  list.innerHTML = items.length ? items.map(card).join('') : '<p class="empty">No stops match those filters.</p>';
+  if(map){
+    var ids={}; items.forEach(function(s){ids[s.id]=1;});
+    STOPS.forEach(function(s){
+      var m=markers[s.id], on=!!ids[s.id];
+      if(on && !map.hasLayer(m)) m.addTo(map);
+      if(!on && map.hasLayer(m)) map.removeLayer(m);
+      if(on) m.setIcon(pinIcon(s,s.id===selectedId));
+    });
+  }
+}
+function chip(parent,label,pressed,onclick,dot){
+  var b=document.createElement('button'); b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',pressed);
+  b.innerHTML=(dot?'<span class="dot" style="background:'+dot+'"></span>':'')+esc(label);
+  b.addEventListener('click',function(){ onclick(b); });
+  parent.appendChild(b); return b;
+}
+function buildChips(){
+  var cc=document.getElementById('catChips');
+  cats.forEach(function(c){ chip(cc,c,true,function(b){ activeCats[c]=!activeCats[c]; b.setAttribute('aria-pressed',activeCats[c]); render(); },color(c)); });
+  var sc=document.getElementById('stChips');
+  states.forEach(function(c){ chip(sc,c,true,function(b){ activeStates[c]=!activeStates[c]; b.setAttribute('aria-pressed',activeStates[c]); render(); }); });
+  var tc=document.getElementById('timeChips'), tb=[];
+  TIMES.forEach(function(t){ tb.push(chip(tc,t.l,t.k===timeKey,function(){ timeKey=t.k; tb.forEach(function(x,i){x.setAttribute('aria-pressed',TIMES[i].k===timeKey);}); render(); })); });
+}
+
+/* ---------- selection ---------- */
+function select(id,opts){
+  opts=opts||{};
+  var prev=selectedId; selectedId=id;
+  var s=STOPS.filter(function(x){return x.id===id;})[0]; if(!s) return;
+  // make sure it's visible in the list
+  if(!document.getElementById('card-'+id)) render();
+  var cards=document.querySelectorAll('article.sel'); for(var i=0;i<cards.length;i++) cards[i].classList.remove('sel');
+  var el=document.getElementById('card-'+id);
+  if(el){ el.classList.add('sel'); if(opts.fromMap) el.scrollIntoView({behavior:'smooth',block:'start'}); else el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  if(map){
+    if(prev&&markers[prev]) markers[prev].setIcon(pinIcon(STOPS.filter(function(x){return x.id===prev;})[0],false));
+    var m=markers[id]; m.setIcon(pinIcon(s,true));
+    if(!map.hasLayer(m)) m.addTo(map);
+    if(!opts.fromMap){ map.flyTo([s.lat,s.lon],Math.max(map.getZoom(),9),{duration:.6}); }
+    m.openPopup();
+  }
+}
+document.getElementById('list').addEventListener('click',function(e){
+  if(e.target.closest('a')) return;
+  var chk=e.target.closest('.vchk'), art=e.target.closest('article'); if(!art) return;
+  var id=art.getAttribute('data-id');
+  if(chk){
+    var s=STOPS.filter(function(x){return x.id===id;})[0];
+    setVisited(s,chk.checked); art.classList.toggle('visited',chk.checked);
+    if(markers[id]) markers[id].setIcon(pinIcon(s,id===selectedId));
+    return;
+  }
+  if(e.target.closest('label')) return;
+  select(id);
+});
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('sort').addEventListener('change',render);
+
+/* ---------- export ---------- */
+function xesc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function plainDesc(s){
+  var p=[];
+  if(s.description) p.push(s.description);
+  p.push('Drive from North Augusta: '+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' ('+s.drive_miles+' mi)':''));
+  if(s.address) p.push('Address: '+s.address);
+  if(s.hours) p.push('Hours: '+s.hours);
+  if(s.cost) p.push('Cost: '+s.cost);
+  if(s.best_time) p.push('Best time: '+s.best_time);
+  if(s.phone) p.push('Phone: '+s.phone);
+  if(s.website) p.push('Website: '+s.website);
+  if(s.highlights&&s.highlights.length) p.push('Highlights: '+s.highlights.join('; '));
+  if(s.tips&&s.tips.length) p.push('Tips: '+s.tips.join(' '));
+  p.push('Info gathered Nov 2026 — verify hours before driving');
+  return p.join('\n');
+}
+function buildKML(){
+  var out=['<?xml version="1.0" encoding="UTF-8"?>','<kml xmlns="http://www.opengis.net/kml/2.2">','<Document>','<name>Road Trips from North Augusta</name>'];
+  cats.forEach(function(c){
+    out.push('<Folder><name>'+xesc(c)+'</name>');
+    STOPS.filter(function(s){return s.category===c;}).forEach(function(s){
+      out.push('<Placemark><name>'+xesc(s.name)+'</name><description>'+xesc(plainDesc(s))+'</description><Point><coordinates>'+s.lon+','+s.lat+',0</coordinates></Point></Placemark>');
+    });
+    out.push('</Folder>');
+  });
+  out.push('</Document>','</kml>');
+  return out.join('\n');
+}
+function buildGPX(){
+  var out=['<?xml version="1.0" encoding="UTF-8"?>','<gpx version="1.1" creator="tripmap" xmlns="http://www.topografix.com/GPX/1/1">'];
+  STOPS.forEach(function(s){
+    out.push('<wpt lat="'+s.lat+'" lon="'+s.lon+'"><name>'+xesc(s.name)+'</name><desc>'+xesc(plainDesc(s))+'</desc><type>'+xesc(s.category)+'</type></wpt>');
+  });
+  out.push('</gpx>');
+  return out.join('\n');
+}
+function download(name,mime,text){
+  var blob=new Blob([text],{type:mime}), url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); },500);
+}
+function downloadKML(){ download('north-augusta-trips.kml','application/vnd.google-earth.kml+xml',buildKML()); }
+function downloadGPX(){ download('north-augusta-trips.gpx','application/gpx+xml',buildGPX()); }
+document.getElementById('dlKml').addEventListener('click',downloadKML);
+document.getElementById('dlGpx').addEventListener('click',downloadGPX);
+window.buildKML=buildKML; window.buildGPX=buildGPX; window.downloadKML=downloadKML; window.downloadGPX=downloadGPX;
+
+/* ---------- go ---------- */
+buildChips(); initMap(); render();
+})();
+</script>
+</body>
+</html>
