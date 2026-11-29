@@ -124,6 +124,34 @@ body.plan #side{padding-bottom:7rem}
   .legend{font-size:.64rem;padding:.3rem .45rem;bottom:16px;max-width:none;display:grid;grid-template-columns:auto auto;column-gap:.6rem}.legend b{grid-column:1/-1;margin:0}
   .btn{padding:.55rem .9rem}
 }
+
+.tabs{display:flex;gap:.3rem;padding:.4rem 1rem 0;background:#3b2f25;border-bottom:3px solid var(--accent)}
+.tab{font:inherit;font-size:.9rem;font-weight:700;color:#d9c8a6;background:transparent;border:0;border-radius:10px 10px 0 0;padding:.5rem 1rem;cursor:pointer}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink)}
+header{border-bottom:0}
+#wside{display:none;overflow-y:auto;overscroll-behavior:contain;padding:.9rem;background:var(--paper);-webkit-overflow-scrolling:touch}
+body.tab-week #wside{display:block} body.tab-week #side{display:none} body.tab-week #planBtn{display:none}
+.wk h2.wh{font-family:var(--serif);font-size:1.25rem;margin:.1rem 0}
+.wk .upd{font-size:.78rem;color:var(--muted);margin-bottom:.7rem}
+.day{margin:.9rem 0 .3rem;font-family:var(--serif);font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:.2rem;display:flex;justify-content:space-between;align-items:baseline}
+.day small{font-family:var(--sans);font-size:.72rem;color:var(--muted);font-weight:400}
+.ev{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#999);border-radius:12px;padding:.65rem .8rem;margin:.5rem 0;cursor:pointer}
+.ev.sel{box-shadow:0 0 0 2px var(--accent)}
+.ev h3{font-family:var(--serif);font-size:1.02rem;margin:0;line-height:1.25}
+.ev .when{font-size:.8rem;font-weight:700;color:var(--accent-d)}
+.ev .where{font-size:.8rem;color:var(--muted)}
+.ev .esrc{font-size:.74rem;color:var(--muted);margin:.4rem 0 .1rem}.ev .esrc a{margin-right:.5rem}
+.ev .btns{margin-top:.45rem}
+.ev .btn.info{background:var(--green)}
+.nothing{font-size:.85rem;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:.55rem .8rem;margin:.4rem 0}
+details.wkend{margin-top:1rem}details.wkend>summary{cursor:pointer;font-family:var(--serif);font-weight:700;padding:.4rem 0}
+.srcs{font-size:.78rem;margin-top:1.2rem;border-top:2px solid var(--line);padding-top:.6rem}
+.srcs table{width:100%;border-collapse:collapse}.srcs td{padding:.2rem .3rem;border-bottom:1px solid var(--line);vertical-align:top}
+.st{font-weight:700;font-size:.7rem;border-radius:5px;padding:.05rem .4rem;color:#fff;background:#999;text-transform:uppercase}
+.st.ok{background:var(--green)}.st.blocked,.st.error{background:#a33}.st.empty{background:#b58a2d}
+.evpin{width:18px;height:18px;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);background:var(--c);border-radius:3px}
+.evpin.sel{width:24px;height:24px;box-shadow:0 0 0 3px var(--accent),0 2px 8px rgba(0,0,0,.5)}
+body.tab-week .legend{display:none}
 </style>
 </head>
 <body>
@@ -141,6 +169,10 @@ body.plan #side{padding-bottom:7rem}
     </details>
   </div>
 </header>
+<nav class="tabs" role="tablist" aria-label="View">
+  <button class="tab" id="tabPlaces" role="tab" aria-selected="true" type="button">Places</button>
+  <button class="tab" id="tabWeek" role="tab" aria-selected="false" type="button">🎵 This Week</button>
+</nav>
 <main>
   <section id="side" aria-label="Stops">
     <div class="controls">
@@ -164,6 +196,20 @@ body.plan #side{padding-bottom:7rem}
     </div>
     <div id="list"></div>
     <footer>Info gathered Nov 2026 — verify hours before driving</footer>
+  </section>
+  <section id="wside" class="wk" aria-label="This Week" hidden>
+    <h2 class="wh" id="wkRange">This Week</h2>
+    <div class="upd" id="wkUpd">loading…</div>
+    <div class="controls">
+      <div class="row" id="wCat"><span class="lbl">Category</span></div>
+      <div class="row" id="wCity"><span class="lbl">City</span></div>
+      <div class="row" id="wTime"><span class="lbl">Drive time</span></div>
+      <div class="sortrow"><span><span id="wCount">0</span> events</span></div>
+    </div>
+    <div id="wDays"></div>
+    <details class="wkend" id="wWeekend"><summary>Saturday &amp; Sunday <span id="wWkCount"></span></summary><div id="wWkDays"></div></details>
+    <div class="srcs"><b>Sources</b> <span id="wSrcSum"></span><div id="wSrc"></div></div>
+    <footer>Auto-scanned from public venue &amp; calendar pages — dates/times can be wrong, check the link before driving</footer>
   </section>
   <section id="mapwrap">
     <div id="map"></div>
@@ -1728,7 +1774,7 @@ function creditHtml(s,cls){ var c=s.photo_credit; if(!s.photo||!c||c.license==='
   return '<div class="'+cls+'">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':t)+'</div>'; }
 function photoBlock(s){
   if(s.photo) return '<div class="ph"><img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" loading="lazy" decoding="async">'+creditHtml(s,'cr')+'</div>';
-  return '<div class="ph"><div class="phold" aria-hidden="true">'+(CAT_EMOJI[s.category]||'📍')+'</div></div>'; }
+  return ''; }
 function card(s){
   var c=color(s.category), unver=(s.hours==null||s.cost==null);
   var h='<article id="card-'+esc(s.id)+'" data-id="'+esc(s.id)+'" class="'+(isVisited(s)?'visited ':'')+(inRoute(s.id)?'inroute ':'')+(s.id===selectedId?'sel':'')+'" style="--c:'+c+'">';
@@ -1769,6 +1815,7 @@ function render(){
     var ids={}; items.forEach(function(s){ids[s.id]=1;});
     STOPS.forEach(function(s){
       var m=markers[s.id], on=!!ids[s.id];
+      if(on && window.__weekTab) on=false;
       if(on && !map.hasLayer(m)) m.addTo(map);
       if(!on && map.hasLayer(m)) map.removeLayer(m);
       if(on) m.setIcon(pinIcon(s,s.id===selectedId));
@@ -1878,6 +1925,7 @@ document.getElementById('aRoute').addEventListener('click',function(){
 });
 window.routeUrls=function(){ var l=routeStops(); return l.length?{google:googleRouteUrl(l),apple:appleRouteUrl(l),ids:l.map(function(s){return s.id;})}:null; };
 window.setRoute=setRoute;
+window.__tm={map:function(){return map;},render:render,home:HOME,color:function(c){return c;},esc:esc,fmtMin:fmtMin,chip:chip};
 
 /* ---------- export ---------- */
 function xesc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1944,6 +1992,102 @@ window.buildKML=buildKML; window.buildGPX=buildGPX; window.downloadKML=downloadK
 /* ---------- go ---------- */
 buildChips(); initMap(); render();
 (function(){ var i=document.getElementById('evRange'); if(!i) return; i.value=evRange(); i.addEventListener('change',function(){ var v=parseInt(i.value,10); if(v>0){ localStorage.setItem('tripmap.evRange',String(v)); render(); } }); })(); refreshPlan();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var tm=window.__tm, esc=tm.esc, W=null, wmap=null, layer=null, wmarkers={}, selId=null;
+var CC={'live music':'#c0392b','brewery event':'#d68910','festival':'#8e44ad','theater/concert':'#1e6fa8','fundraiser':'#2e7d32','other':'#777'};
+var CAT_ICON={'live music':'🎸','brewery event':'🍺','festival':'🎪','theater/concert':'🎭','fundraiser':'🤝','other':'📌'};
+var fCat={}, fCity={}, tKey='all', loaded=false;
+var DAYN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function pd(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+function nice(d){ return d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+function t12(t){ if(!t) return ''; var p=t.split(':'), h=+p[0], m=p[1]; return (h%12||12)+(m==='00'?'':':'+m)+(h<12?' am':' pm'); }
+function su(u){ return /^https?:\/\//i.test(u||'')?u:null; }
+function host(u){ try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return u;} }
+function gm(e){ var d=(e.lat!=null)?e.lat+','+e.lon:encodeURIComponent([e.venue,e.venue_city,'SC/GA'].filter(Boolean).join(' ')); return 'https://www.google.com/maps/dir/?api=1&origin=North+Augusta,+SC&destination='+d+'&travelmode=driving'; }
+function am(e){ var d=(e.lat!=null)?e.lat+','+e.lon:encodeURIComponent([e.venue,e.venue_city].filter(Boolean).join(' ')); return 'https://maps.apple.com/?saddr=North+Augusta,+SC&daddr='+d+'&dirflg=d'; }
+function cityOf(e){ return e.venue_city||'Unknown'; }
+var TT=[{k:'all',l:'Any',f:function(){return true;}},{k:'30',l:'Under 30 min',f:function(m){return m!=null&&m<30;}},{k:'60',l:'Under 1 h',f:function(m){return m!=null&&m<60;}}];
+function vis(e){ if(fCat[e.category]===false||fCity[cityOf(e)]===false) return false; return TT.filter(function(t){return t.k===tKey;})[0].f(e.drive_minutes); }
+function card(e){
+  var c=CC[e.category]||'#777', h='<article class="ev'+(e.id===selId?' sel':'')+'" id="ev-'+esc(e.id)+'" data-id="'+esc(e.id)+'" style="--c:'+c+'">';
+  h+='<div class="when">'+(e.start_time?t12(e.start_time)+(e.end_time?' – '+t12(e.end_time):''):'time not listed')+(e.recurring?' · recurring':'')+(e.date_inferred&&!e.recurring?' · <span title="year/day inferred from the listing">date inferred</span>':'')+'</div>';
+  h+='<h3>'+esc(e.title)+'</h3>';
+  if(e.performer&&e.performer!==e.title) h+='<div class="where">'+esc(e.performer)+'</div>';
+  h+='<div class="where">'+esc(e.venue||'venue not listed')+(e.venue_city?' · '+esc(e.venue_city):'')+'</div>';
+  h+='<div class="badges"><span class="badge cat" style="--c:'+c+'">'+(CAT_ICON[e.category]||'')+' '+esc(e.category)+'</span>';
+  if(e.drive_minutes!=null) h+='<span class="badge drive">🚗 '+tm.fmtMin(e.drive_minutes)+(e.drive_miles!=null?' · '+e.drive_miles+' mi':'')+'</span>';
+  if(e.genre) h+='<span class="badge">'+esc(e.genre)+'</span>';
+  if(e.price) h+='<span class="badge">'+esc(e.price)+'</span>';
+  h+='</div>';
+  var urls=e.urls||[]; if(urls.length>1) h+='<div class="esrc">Also on: '+urls.slice(1).map(function(u){return su(u.url)?'<a href="'+esc(u.url)+'" target="_blank" rel="noopener">'+esc(u.name)+'</a>':'';}).join('')+'</div>';
+  h+='<div class="btns">'+(su(e.url)?'<a class="btn info" href="'+esc(e.url)+'" target="_blank" rel="noopener">Tickets / info</a>':'')+
+     '<a class="btn" href="'+esc(gm(e))+'" target="_blank" rel="noopener">Google Maps</a><a class="btn apple" href="'+esc(am(e))+'" target="_blank" rel="noopener">Apple Maps</a></div>';
+  return h+'</article>';
+}
+function daySec(d,evs,nsrc){
+  var h='<div class="day">'+DAYN[(d.getDay()+6)%7]+' <small>'+nice(d)+'</small></div>';
+  h+= evs.length? evs.map(card).join('') : '<div class="nothing">Nothing found — sources checked: '+nsrc+'</div>';
+  return h;
+}
+function wrender(){
+  if(!W) return;
+  var ws=pd(W.week_start), all=W.events.filter(vis), nsrc=W.sources.filter(function(s){return s.status!=='blocked'&&s.status!=='skipped';}).length;
+  var wk='',we='',nwe=0;
+  for(var i=0;i<7;i++){ var d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i), evs=all.filter(function(e){return e.date===ymd(d);});
+    if(i<5) wk+=daySec(d,evs,nsrc); else { we+=daySec(d,evs,nsrc); nwe+=evs.length; } }
+  document.getElementById('wDays').innerHTML=wk; document.getElementById('wWkDays').innerHTML=we;
+  document.getElementById('wWkCount').textContent='('+nwe+')';
+  document.getElementById('wCount').textContent=all.length;
+  if(wmap&&layer){ layer.clearLayers(); wmarkers={};
+    all.forEach(function(e){ if(e.lat==null) return; var c=CC[e.category]||'#777';
+      var m=L.marker([e.lat+(Math.random()-.5)*0.0006,e.lon+(Math.random()-.5)*0.0006],{title:e.title,icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],popupAnchor:[0,-10],html:'<div class="evpin'+(e.id===selId?' sel':'')+'" style="--c:'+c+'"></div>'})});
+      m.bindPopup('<b>'+esc(e.title)+'</b><br>'+esc(e.venue||'')+'<br>'+esc(nice(pd(e.date)))+(e.start_time?' · '+t12(e.start_time):''));
+      m.on('click',function(){ sel(e.id,true); }); layer.addLayer(m); wmarkers[e.id]=m; }); }
+}
+function sel(id,fromMap){
+  selId=id; var o=document.querySelectorAll('.ev.sel'); for(var i=0;i<o.length;i++) o[i].classList.remove('sel');
+  var el=document.getElementById('ev-'+id); if(el){ el.classList.add('sel'); var det=el.closest('details'); if(det) det.open=true; el.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  var m=wmarkers[id]; if(m&&wmap&&!fromMap){ wmap.flyTo(m.getLatLng(),Math.max(wmap.getZoom(),11),{duration:.6}); m.openPopup(); }
+}
+document.getElementById('wside').addEventListener('click',function(e){ if(e.target.closest('a')) return; var a=e.target.closest('.ev'); if(a) sel(a.getAttribute('data-id')); });
+function build(){
+  var cats=[],cities=[]; W.events.forEach(function(e){ if(cats.indexOf(e.category)<0) cats.push(e.category); if(cities.indexOf(cityOf(e))<0) cities.push(cityOf(e)); }); cities.sort();
+  var cc=document.getElementById('wCat'), ci=document.getElementById('wCity'), tc=document.getElementById('wTime');
+  cats.forEach(function(c){ tm.chip(cc,c,true,function(b){ fCat[c]=fCat[c]===false; b.setAttribute('aria-pressed',fCat[c]!==false); wrender(); },CC[c]||'#777'); });
+  cities.forEach(function(c){ tm.chip(ci,c,true,function(b){ fCity[c]=fCity[c]===false; b.setAttribute('aria-pressed',fCity[c]!==false); wrender(); }); });
+  var tb=[]; TT.forEach(function(t){ tb.push(tm.chip(tc,t.l,t.k===tKey,function(){ tKey=t.k; tb.forEach(function(x,i){x.setAttribute('aria-pressed',TT[i].k===tKey);}); wrender(); })); });
+  document.getElementById('wkRange').textContent='This Week · '+nice(pd(W.week_start))+' – '+nice(pd(W.week_end))+', '+pd(W.week_end).getFullYear();
+  var g=new Date(W.generated_at); document.getElementById('wkUpd').textContent='updated '+(isNaN(g)?W.generated_at:g.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))+' · '+W.events.length+' events found';
+  var ok=W.sources.filter(function(s){return s.status==='ok';}).length;
+  document.getElementById('wSrcSum').textContent='— '+ok+' of '+W.sources.length+' returned events'+(W.llm&&W.llm.used?' (some read by a local AI model)':'');
+  document.getElementById('wSrc').innerHTML='<table>'+W.sources.map(function(s){ return '<tr><td><span class="st '+esc(s.status)+'">'+esc(s.status)+'</span></td><td>'+(su(s.url)?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>':esc(s.name))+'</td><td>'+(s.events_found||0)+' ev'+(s.http_code?' · HTTP '+esc(Array.isArray(s.http_code)?s.http_code.join('/'):s.http_code):'')+(s.note?'<br><span style="color:var(--muted)">'+esc(s.note)+'</span>':'')+'</td></tr>'; }).join('')+'</table>';
+}
+function loadData(cb){
+  function done(d){ W=d; cb(); }
+  function inl(){ var sc=document.createElement('script'); sc.src='events/this_week.js'; sc.onload=function(){ if(typeof EVENTS!=='undefined') done(EVENTS); }; sc.onerror=function(){ document.getElementById('wkUpd').textContent='No events data found (events/this_week.json missing).'; }; document.head.appendChild(sc); }
+  if(location.protocol==='file:') return inl();
+  fetch('events/this_week.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(done).catch(inl);
+}
+function show(week){
+  window.__weekTab=week; document.body.classList.toggle('tab-week',week);
+  document.getElementById('wside').hidden=!week;
+  document.getElementById('tabWeek').setAttribute('aria-selected',week); document.getElementById('tabPlaces').setAttribute('aria-selected',!week);
+  var map=tm.map(); if(map&&!wmap&&typeof L!=='undefined') { wmap=map; layer=L.layerGroup(); }
+  if(map&&layer){ if(week) layer.addTo(map); else map.removeLayer(layer); }
+  tm.render();
+  if(week){ if(!loaded){ loaded=true; loadData(function(){ build(); wrender(); fit(); }); } else { wrender(); fit(); } }
+  if(map) setTimeout(function(){ map.invalidateSize(); },50);
+  try{ history.replaceState(null,'',week?'#week':location.pathname+location.search); }catch(e){}
+}
+function fit(){ var pts=Object.keys(wmarkers).map(function(k){return wmarkers[k].getLatLng();}); if(wmap&&pts.length){ pts.push(L.latLng(tm.home.lat,tm.home.lon)); wmap.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:11}); } }
+document.getElementById('tabPlaces').addEventListener('click',function(){ show(false); });
+document.getElementById('tabWeek').addEventListener('click',function(){ show(true); });
+if(location.hash==='#week') show(true);
 })();
 </script>
 </body>

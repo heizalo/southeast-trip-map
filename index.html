@@ -333,7 +333,7 @@ function creditHtml(s,cls){ var c=s.photo_credit; if(!s.photo||!c||c.license==='
   return '<div class="'+cls+'">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':t)+'</div>'; }
 function photoBlock(s){
   if(s.photo) return '<div class="ph"><img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" loading="lazy" decoding="async">'+creditHtml(s,'cr')+'</div>';
-  return '<div class="ph"><div class="phold" aria-hidden="true">'+(CAT_EMOJI[s.category]||'📍')+'</div></div>'; }
+  return ''; }
 function card(s){
   var c=color(s.category), unver=(s.hours==null||s.cost==null);
   var h='<article id="card-'+esc(s.id)+'" data-id="'+esc(s.id)+'" class="'+(isVisited(s)?'visited ':'')+(inRoute(s.id)?'inroute ':'')+(s.id===selectedId?'sel':'')+'" style="--c:'+c+'">';
