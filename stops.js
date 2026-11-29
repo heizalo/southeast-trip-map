@@ -48,7 +48,9 @@ const STOPS = [
       "http://threestarvando.com",
       "https://m.yelp.com/biz/three-star-vineyard-johnston"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "jumpingoat-coffee-roasters-tasting-room",
@@ -82,7 +84,9 @@ const STOPS = [
       "https://gamountainsguide.com/jumpingoat-coffee-roasters-and-tasting-room",
       "https://www.youtube.com/watch?v=deeZ_qIpZis"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "jumpingoat-coffee-roasters",
@@ -115,7 +119,9 @@ const STOPS = [
       "https://www.jumpingoatcoffeeroasters.com/pages/locations",
       "https://nacoocheevillage.com/pf/jumpingoat-coffee"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "central-carolina-comic-con",
@@ -148,7 +154,9 @@ const STOPS = [
       "https://www.centralcarolinacomiccon.com/tickets",
       "https://www.centralcarolinacomiccon.com/faq"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "atlanta-christkindl-market",
@@ -181,7 +189,9 @@ const STOPS = [
       "https://www.lawrencevillega.org/CivicAlerts.aspx?AID=579",
       "https://wonderfulwanderings.com/united-states/atlanta/christmas-markets"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "providence-canyon-state-park",
@@ -215,7 +225,13 @@ const STOPS = [
       "https://itsgeorgia.com/places/providence-canyon-state-park",
       "https://www.americasstateparks.org/state-park/providence-canyon"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/providence-canyon-state-park.jpg",
+    "photo_credit": {
+      "author": "Robbie Honerkamp",
+      "license": "CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Providence_Canyon_from_rim.jpg"
+    }
   },
   {
     "id": "tallulah-gorge-state-park",
@@ -248,7 +264,13 @@ const STOPS = [
       "https://exploregeorgia.org/tallulah-falls/outdoors-nature/fall-color/tallulah-gorge-state-park",
       "https://traveltheparks.com/tallulah-gorge-state-park-georgias-grand-canyon-adventure"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/tallulah-gorge-state-park.jpg",
+    "photo_credit": {
+      "author": "Thomson200",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tallulah_Gorge_view_from_an_overlook,_May_2017_1.jpg"
+    }
   },
   {
     "id": "lula-lake-land-trust",
@@ -281,7 +303,13 @@ const STOPS = [
       "https://noogafinder.com/events/open-gate-days-lula-lake-land-trust-december-2026",
       "https://www.walkerrocks.com/event-details/lula-lake-land-trust-open-gate-days-2026-06-07-09-00"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/lula-lake-land-trust.jpg",
+    "photo_credit": {
+      "author": "Creator:Isaac H. Bonsall",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lulah_Falls,_Lookout_Mountain,_Georgia_MET_DP161903.jpg"
+    }
   },
   {
     "id": "cloudland-canyon-state-park",
@@ -314,7 +342,13 @@ const STOPS = [
       "https://itsgeorgia.com/places/cloudland-canyon-state-park",
       "https://traveltheparks.com/cloudland-canyon-state-park-complete-guide-for-everything-you-need-to-know-before-you-go"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/cloudland-canyon-state-park.jpg",
+    "photo_credit": {
+      "author": "Ronmacal at English Wikipedia",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cloudland_Waterfall_2.jpg"
+    }
   },
   {
     "id": "mount-le-conte-via-alum-cave",
@@ -348,7 +382,13 @@ const STOPS = [
     "source_urls": [
       "https://mysmokymountainguide.com/gsmnp/alum-cave-trail-mt-leconte"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/mount-le-conte-via-alum-cave.jpg",
+    "photo_credit": {
+      "author": "Bneu2013",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mt._LeConte_Clingmans_Dome_05-31-20.jpg"
+    }
   },
   {
     "id": "the-pink-house",
@@ -381,7 +421,13 @@ const STOPS = [
       "https://www.charlestonshistory.com/charleston-pink-house",
       "https://historicalcityguide.com/historical-content/pink-house-charleston-preservation-and-the-true-history-of-17-chalmers-street"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/the-pink-house.jpg",
+    "photo_credit": {
+      "author": "Brian Stansberry",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pink-house-charleston-sc1.jpg"
+    }
   },
   {
     "id": "dock-street-theatre",
@@ -412,7 +458,13 @@ const STOPS = [
     "source_urls": [
       "https://buytickets.com/venues/dock-street-theatre"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/dock-street-theatre.jpg",
+    "photo_credit": {
+      "author": "Brian Stansberry",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dock-street-theatre-facade-sc2.jpg"
+    }
   },
   {
     "id": "old-city-jail",
@@ -445,7 +497,13 @@ const STOPS = [
       "https://www.bulldogtours.com/tours/charleston-haunted-jail-tour/3",
       "https://nightlyspirits.com/the-old-charleston-jail"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/old-city-jail.jpg",
+    "photo_credit": {
+      "author": "Fayerweather Friend",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Old_Charleston_Jail_2024.jpg"
+    }
   },
   {
     "id": "the-pelican-inn",
@@ -477,7 +535,9 @@ const STOPS = [
       "https://www.pawleyspelican.com/our-story-1",
       "https://www.outerbanks.com/the-pelican-inn.html"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "crybaby-bridge",
@@ -508,7 +568,9 @@ const STOPS = [
     "source_urls": [
       "https://www.southcarolinahauntedhouses.com/real-haunt/cry-baby-bridge.html"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "caesars-head-state-park-overlook",
@@ -540,7 +602,13 @@ const STOPS = [
     "source_urls": [
       "https://southcarolinaparks.com/caesars-head"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/caesars-head-state-park-overlook.jpg",
+    "photo_credit": {
+      "author": "Thomson200",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Caesars_Head_State_Park_overlook,_June_2019_1.JPG"
+    }
   },
   {
     "id": "emery-creek-falls",
@@ -573,7 +641,9 @@ const STOPS = [
       "https://www.hikingproject.com/trail/7088014/emery-creek-falls",
       "https://www.atlantatrails.com?p=1618"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "fort-mountain-state-park",
@@ -606,7 +676,13 @@ const STOPS = [
       "https://gastateparks.org/Fortmountain",
       "https://exploregeorgia.org/chatsworth/outdoors-nature/hiking/fort-mountain-state-park"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/fort-mountain-state-park.jpg",
+    "photo_credit": {
+      "author": "Thomson200",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fort_mountain,_Georgia_wall_2016.JPG"
+    }
   },
   {
     "id": "anna-ruby-falls",
@@ -638,7 +714,13 @@ const STOPS = [
       "https://gofindoutdoors.org/anna-ruby-admissions/",
       "https://helenga.org/anna-ruby-falls-visitor-center/"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/anna-ruby-falls.jpg",
+    "photo_credit": {
+      "author": "Jsnimtz",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lower_Falss.jpg"
+    }
   },
   {
     "id": "brasstown-bald",
@@ -672,7 +754,13 @@ const STOPS = [
       "http://www.cfaia.org/visitor-centers-gift-shops/georgia-visitor-centers-gift-shops/brasstown-bald-recreation-area-visitor-centers-in-georgia",
       "https://stayblackember.com/blog/brasstown-bald-from-blue-ridge"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/brasstown-bald.jpg",
+    "photo_credit": {
+      "author": "Thomson200",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Brasstown_Bald_from_Hogpen_Gap_view,_Oct_2018.jpg"
+    }
   },
   {
     "id": "bell-mountain",
@@ -706,7 +794,9 @@ const STOPS = [
       "https://katiegadventures.com/bell-mountain-in-hiawassee-georgia-a-scenic-day-trip-from-atlanta",
       "https://deandrandmiketravel.com/bell-mountain-park-hiawassee-guide"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "amicalola-falls-state-park",
@@ -740,7 +830,13 @@ const STOPS = [
       "https://www.n-georgia.com/amicalola-falls-state-park.html",
       "https://itsgeorgia.com/destinations/north-georgia/amicalola-falls-state-park-guide"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/amicalola-falls-state-park.jpg",
+    "photo_credit": {
+      "author": "BakedintheHole",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:GA_Falls.jpg"
+    }
   },
   {
     "id": "phinizy-swamp-nature-park",
@@ -774,7 +870,9 @@ const STOPS = [
       "https://www.visitaugusta.com/listing/phinizy-swamp-nature-park/23",
       "https://exploregeorgia.org/augusta/outdoors-nature/trails-tours/phinizy-swamp-nature-park"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "blood-mountain",
@@ -806,7 +904,13 @@ const STOPS = [
     "source_urls": [
       "https://www.fs.usda.gov/r08/chattahoochee-oconee/recreation/trails/byron-herbert-reece-trail"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/blood-mountain.jpg",
+    "photo_credit": {
+      "author": "Username11236",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Blood_mountain_from_Brasstown_bald,_GA.jpg"
+    }
   },
   {
     "id": "solo-vino-marchand-de-vin",
@@ -839,7 +943,9 @@ const STOPS = [
       "https://www.yelp.com/biz/solo-vino-marchand-aiken",
       "https://www.facebook.com/p/Solo-Vino-Marchand-de-Vin-100090303526778"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "the-backyard-aiken",
@@ -872,7 +978,9 @@ const STOPS = [
       "https://thebackyardaiken.com/visit",
       "https://www.yelp.com/biz/the-backyard-aiken"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "be-banh-mi",
@@ -904,7 +1012,9 @@ const STOPS = [
       "https://www.yelp.com/biz/be-banh-mi-augusta-2",
       "https://maps.apple.com/place?place-id=IFCFB8E074ABBDDAE"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "sassafras-mountain",
@@ -937,7 +1047,13 @@ const STOPS = [
       "https://www.co.pickens.sc.us/departments/parks,_recreation,___tourism/sassafras_mountain_overlook.php",
       "http://discoversouthcarolina.com/articles/enjoy-spectacular-views-from-the-sassafras-mountain-observation-tower"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/sassafras-mountain.jpg",
+    "photo_credit": {
+      "author": "Fredlyfish4",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sassafras_Mountain_South_Carolina_2020_6.jpg"
+    }
   },
   {
     "id": "jumping-off-rock-overlook",
@@ -970,7 +1086,9 @@ const STOPS = [
       "https://www.dnr.sc.gov/assets/maps/LowResJocasseeMap.pdf",
       "https://www.lakehartwellcountry.com/scenic-overlooks"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "dreher-island-state-park",
@@ -1003,7 +1121,9 @@ const STOPS = [
     "source_urls": [
       "https://southcarolinaparks.com/dreher-island"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "high-falls-state-park",
@@ -1037,7 +1157,13 @@ const STOPS = [
       "https://gastateparks.org/HighFalls",
       "https://www.jamarexploresgeorgia.com/blog/high-falls-state-park-guide"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/high-falls-state-park.jpg",
+    "photo_credit": {
+      "author": "Ysabella Escalona",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:High_Falls_State_Park_in_Georgia._Summer_2019.jpg"
+    }
   },
   {
     "id": "okefenokee-swamp",
@@ -1070,7 +1196,13 @@ const STOPS = [
       "https://charltoncountyga.us/240/Okefenokee-National-Wildlife-Refuge",
       "https://www.facebook.com/okefenokeewildliferefuge/posts/planning-a-trip-to-the-okefenokee-this-summer-please-be-aware-that-due-to-budget/1935161259837110"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/okefenokee-swamp.jpg",
+    "photo_credit": {
+      "author": "Ryan Hagerty",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_wetlands_in_Okefenokee.jpg"
+    }
   },
   {
     "id": "angel-oak-tree",
@@ -1103,7 +1235,13 @@ const STOPS = [
       "https://charleston-sc.gov/Facilities/Facility/Details/Angel-Oak-Park-7",
       "https://maps.roadtrippers.com/us/johns-island-sc/nature/angel-oak-park"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/angel-oak-tree.jpg",
+    "photo_credit": {
+      "author": "MadeYourReadThis",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Angel_Oak,_Johns_Island,_South_Carolina.jpg"
+    }
   },
   {
     "id": "beaufort-waterfront",
@@ -1136,7 +1274,9 @@ const STOPS = [
       "https://www.nps.gov/places/henry-c-chambers-waterfront-park.htm",
       "https://www.beaufort.com/henry-c-chambers-waterfront-park/"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "congaree-national-park",
@@ -1169,7 +1309,9 @@ const STOPS = [
       "https://www.nps.gov/cong/planyourvisit/fees.htm",
       "https://www.nps.gov/cong/index.htm"
     ],
-    "visited": false
+    "visited": false,
+    "photo": null,
+    "photo_credit": null
   },
   {
     "id": "falls-park-on-the-reedy",
@@ -1202,7 +1344,13 @@ const STOPS = [
       "https://greenvillelocaltoday.com/falls-park-on-the-reedy/",
       "https://exa.ai/library/place/h6jgkps3q1b"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/falls-park-on-the-reedy.jpg",
+    "photo_credit": {
+      "author": "CantoV",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2024-4-12-Falls_Park_Waterfall_Greenville_South_Carolina_by_Yousef_AbdulHusain.jpg"
+    }
   },
   {
     "id": "folly-beach",
@@ -1236,7 +1384,13 @@ const STOPS = [
       "https://visitfolly.com/directory/edwin-s-taylor-folly-beach-fishing-pier/",
       "https://www.charlestoncvb.com/plan-your-trip/tours-attractions~204/aquariums-parks~1145/folly-beach-pier~5751.html"
     ],
-    "visited": false
+    "visited": false,
+    "photo": "photos/folly-beach.jpg",
+    "photo_credit": {
+      "author": "Brian Stansberry",
+      "license": "CC BY 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Folly-Beach-from-pier-sc.jpg"
+    }
   },
   {
     "id": "rock-city-gardens",
@@ -1274,6 +1428,12 @@ const STOPS = [
       "https://www.seerockcity.com/hours-calendar/"
     ],
     "visited": false,
-    "added_on": "2026-11-29"
+    "added_on": "2026-11-29",
+    "photo": "photos/rock-city-gardens.jpg",
+    "photo_credit": {
+      "author": "Asdaiang14453",
+      "license": "CC BY 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Lover%27s_Leap_at_Rock_City_from_the_Observation_Deck.png"
+    }
   }
 ];

@@ -44,6 +44,13 @@ article.sel{box-shadow:0 0 0 2px var(--accent),0 6px 16px rgba(80,50,20,.18)}
 article.visited h2{text-decoration:line-through;text-decoration-color:var(--green);text-decoration-thickness:1.5px}
 article.visited{opacity:.78}
 .top{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start}
+.ph{position:relative;margin:-.8rem -.9rem .6rem;border-radius:6px 6px 0 0;overflow:hidden}
+.ph img,.ph .phold{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e8e4da}
+.phold{display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:linear-gradient(135deg,var(--c,#999),#ffffffcc 220%) !important;opacity:.85}
+.ph .cr{font-size:.62rem;line-height:1.2;color:#666;padding:.2rem .9rem 0;margin:0}
+.ph .cr a{color:inherit}
+.pimg{display:block;width:200px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:.35rem}
+.pcr{font-size:.6rem;color:#666;margin:-.2rem 0 .3rem}.pcr a{color:inherit}
 article h2{font-family:var(--serif);font-size:1.12rem;line-height:1.25;margin:0}
 .town{font-size:.8rem;color:var(--muted);margin-top:.1rem}
 .badges{display:flex;gap:.3rem;flex-wrap:wrap;margin:.5rem 0 .1rem}
@@ -236,7 +243,7 @@ function initMap(){
     .addTo(map).bindPopup('<b>'+esc(HOME.name)+'</b><br>Start point');
   STOPS.forEach(function(s){
     var m = L.marker([s.lat,s.lon],{icon:pinIcon(s,false),title:s.name});
-    m.bindPopup(function(){ return '<b>'+esc(s.name)+'</b><br>'+esc(s.town||'')+'<br>'+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':'')+
+    m.bindPopup(function(){ return (s.photo?'<img class="pimg" src="'+esc(s.photo)+'" alt="" loading="lazy">'+creditHtml(s,'pcr'):'')+'<b>'+esc(s.name)+'</b><br>'+esc(s.town||'')+'<br>'+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':'')+
       (planOn?'<br><label class="addroute" style="display:flex"><input type="checkbox" class="rchk" data-id="'+esc(s.id)+'" '+(inRoute(s.id)?'checked':'')+'> Add to route</label>':''); });
     m.on('click',function(){ select(s.id,{fromMap:true}); });
     markers[s.id]=m;
@@ -274,9 +281,17 @@ function filtered(){
 function evRange(){ var v=parseInt(localStorage.getItem('tripmap.evRange')||'200',10); return (v>0?v:200); }
 /* charges needed en route for home->stop->home, starting full: ceil(roundTrip/range)-1, min 0 */
 function evCharges(s){ return Math.max(0, Math.ceil((2*s.drive_miles)/evRange())-1); }
+var CAT_EMOJI={'Food & Drink':'🍽️','Event':'🎟️','State Park':'🌲','Hike/Nature':'🥾','Historic':'🏛️','Scenic Overlook':'🏞️','Beach/Coast':'🏖️'};
+function creditHtml(s,cls){ var c=s.photo_credit; if(!s.photo||!c||c.license==='own photo') return '';
+  var t='© '+esc(c.author||'Unknown')+' · '+esc(c.license||''), u=safeUrl(c.source_url);
+  return '<div class="'+cls+'">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':t)+'</div>'; }
+function photoBlock(s){
+  if(s.photo) return '<div class="ph"><img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" loading="lazy" decoding="async">'+creditHtml(s,'cr')+'</div>';
+  return '<div class="ph"><div class="phold" aria-hidden="true">'+(CAT_EMOJI[s.category]||'📍')+'</div></div>'; }
 function card(s){
   var c=color(s.category), unver=(s.hours==null||s.cost==null);
   var h='<article id="card-'+esc(s.id)+'" data-id="'+esc(s.id)+'" class="'+(isVisited(s)?'visited ':'')+(inRoute(s.id)?'inroute ':'')+(s.id===selectedId?'sel':'')+'" style="--c:'+c+'">';
+  h+=photoBlock(s);
   h+='<div class="top"><div><h2>'+esc(s.name)+'</h2><div class="town">'+esc(s.town||'')+'</div></div></div>';
   h+='<div class="badges"><span class="badge drive" title="'+(s.drive_source==='osrm'?'Driving time via OSRM':'Rough estimate (OSRM unavailable)')+'">🚗 '+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':'')+'</span>';
   if(s.drive_miles!=null){ var ev=evCharges(s); h+='<span class="badge ev" title="Round trip '+Math.round(2*s.drive_miles)+' mi at '+evRange()+' mi per charge, leaving home full">⚡ '+(ev===0?'no charge':ev+' charge'+(ev>1?'s':''))+' · RT '+Math.round(2*s.drive_miles)+' mi</span>'; }

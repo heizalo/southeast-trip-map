@@ -39,6 +39,7 @@ const kml=await ev('buildKML()'); console.log('KML Placemarks',(kml.match(/<Plac
 const gpx=await ev('buildGPX()'); console.log('GPX wpt',(gpx.match(/<wpt /g)||[]).length);
 console.log('dl click ->', await ev(`(()=>{document.getElementById('dlKml').click();return 'ok'})()`));
 console.log('sample link', await ev(`document.querySelector('article .btn').href`), await ev(`document.querySelector('article .btn.apple').href`));
+console.log('card photos', await ev('document.querySelectorAll("article .ph img").length'), 'placeholders', await ev('document.querySelectorAll("article .phold").length'));
 // export area
 console.log('export details ->', await ev(`(()=>{const d=document.getElementById('exportBox');return [d.tagName, d.open, /Google Earth/.test(d.textContent)]})()`));
 // plan a day

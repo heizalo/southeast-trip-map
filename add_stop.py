@@ -4,8 +4,10 @@
   python3 add_stop.py stop.json        add a stop from a JSON file
   cat stop.json | python3 add_stop.py  ... or from stdin ("-" also works)
   python3 add_stop.py --remove <id>
+  python3 add_stop.py --photo <id> <image>   use your own photo (resized to <=1200px jpeg q80)
   python3 add_stop.py --list
   python3 add_stop.py stop.json --no-osrm   skip the OSRM lookup (drive_* = null)
+  python3 add_stop.py stop.json --no-photo  skip the Wikipedia/Commons photo fetch
 
 Required keys: name, town, address, lat, lon, category, description.
 """
@@ -19,7 +21,7 @@ REQUIRED = ['name', 'town', 'address', 'lat', 'lon', 'category', 'description']
 CATEGORIES = ['Food & Drink', 'Event', 'State Park', 'Hike/Nature', 'Historic', 'Scenic Overlook', 'Beach/Coast']
 KEY_ORDER = ['id', 'name', 'town', 'state', 'address', 'lat', 'lon', 'category', 'description', 'highlights',
              'hours', 'cost', 'website', 'phone', 'best_time', 'tips', 'drive_estimate', 'drive_minutes',
-             'drive_miles', 'drive_source', 'source_urls', 'visited', 'added_on']
+             'drive_miles', 'drive_source', 'photo', 'photo_credit', 'source_urls', 'visited', 'added_on']
 
 
 def die(msg, code=1):
@@ -120,9 +122,45 @@ def cmd_add(raw, use_osrm):
     stops.append(ordered)
     save(src, m, stops); rebuild_single()
     print(f"added {sid}: {d['name']} ({d['state']}) {d['drive_minutes']} min / {d['drive_miles']} mi [{d['drive_source']}]; {len(stops)} stops")
+    return sid
+
+
+def add_photo(sid):
+    try:
+        import fetch_photos
+        for row in fetch_photos.run({sid}, quiet=True):
+            print(f'photo {row[0]}: {row[1]} {row[2]}')
+    except Exception as e:
+        print(f'warning: photo fetch failed ({e}); run fetch_photos.py --only {sid}', file=sys.stderr)
+
+
+def cmd_photo(sid, path):
+    src, m, stops, _ = load()
+    s = next((x for x in stops if x['id'] == sid), None)
+    if not s: die(f"no stop with id '{sid}'")
+    if not os.path.isfile(path): die(f'no such file: {path}')
+    os.makedirs(os.path.join(HERE, 'photos'), exist_ok=True)
+    dest = os.path.join(HERE, 'photos', sid + '.jpg')
+    try:
+        from PIL import Image, ImageOps
+        im = ImageOps.exif_transpose(Image.open(path)).convert('RGB')
+        if im.width > 1200: im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
+        im.save(dest, 'JPEG', quality=80, optimize=True)
+    except ImportError:
+        ff = '/Users/sol/clipper/bin/ffmpeg'
+        r = subprocess.run([ff, '-y', '-loglevel', 'error', '-i', path, '-vf', "scale='min(1200,iw)':-2", '-q:v', '4', '-frames:v', '1', dest])
+        if r.returncode: die('ffmpeg failed')
+    s['photo'] = f'photos/{sid}.jpg'
+    s['photo_credit'] = {'author': 'Sol', 'license': 'own photo', 'source_url': None}
+    save(src, m, stops); rebuild_single()
+    print(f'photo set for {sid} from {path}')
 
 
 def main(a):
+    if '--photo' in a:
+        i = a.index('--photo')
+        if i + 2 >= len(a): die('--photo needs <id> <image-path>')
+        return cmd_photo(a[i + 1], os.path.expanduser(a[i + 2]))
     if '--list' in a: return cmd_list()
     if '--remove' in a:
         i = a.index('--remove')
@@ -134,7 +172,8 @@ def main(a):
         except OSError as e: die(str(e))
     elif sys.stdin.isatty(): die(__doc__)
     else: raw = sys.stdin.read()
-    cmd_add(raw, '--no-osrm' not in a)
+    sid = cmd_add(raw, '--no-osrm' not in a)
+    if '--no-photo' not in a: add_photo(sid)
 
 
 if __name__ == '__main__':
