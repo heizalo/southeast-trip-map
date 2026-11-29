@@ -58,14 +58,14 @@ await ev(`document.getElementById('planBtn').click()`);
 await ev(`document.getElementById('tabWeek').click()`); await sleep(2500);
 const wk = await ev(`(()=>({side:getComputedStyle(document.getElementById('side')).display, wside:getComputedStyle(document.getElementById('wside')).display,
   events:document.querySelectorAll('#wside .ev').length, days:document.querySelectorAll('#wDays .day').length, nothing:document.querySelectorAll('#wside .nothing').length,
-  weekend:!!document.getElementById('wWeekend'), srcRows:document.querySelectorAll('#wSrc tr').length, evpins:document.querySelectorAll('.evpin').length, stoppins:document.querySelectorAll('.pin').length,
+  weekend:!!document.getElementById('wWeekend'), srcRows:document.querySelectorAll('#wSrc li').length, scanOpen:document.getElementById('wScan').open, evpins:document.querySelectorAll('.evpin').length, stoppins:document.querySelectorAll('.pin').length,
   range:document.getElementById('wkRange').textContent, upd:document.getElementById('wkUpd').textContent}))()`);
 console.log('WEEK', JSON.stringify(wk));
 const dataN = await ev(`fetch('events/this_week.json').then(r=>r.json()).then(d=>d.events.length)`);
 console.log('week json events', dataN);
-if(wk.side!=='none' || wk.wside!=='block' || wk.days!==5 || wk.srcRows<1 || !wk.weekend || wk.events!==dataN || wk.stoppins!==0) console.log('FAIL week tab render');
+if(wk.side!=='none' || wk.wside!=='block' || wk.days!==5 || wk.srcRows<1 || wk.scanOpen || !wk.weekend || wk.events!==dataN || wk.stoppins!==0) console.log('FAIL week tab render');
 await ev(`document.querySelectorAll('#wDays .ev, #wWkDays .ev')[0]?.click()`);
-console.log('week filter ->', await ev(`(()=>{[...document.querySelectorAll('#wTime .chip')].find(x=>/30 min/.test(x.textContent)).click();const n=document.querySelectorAll('#wside .ev').length;[...document.querySelectorAll('#wTime .chip')][0].click();return [n,document.querySelectorAll('#wside .ev').length]})()`));
+console.log('week filter ->', await ev(`(()=>{[...document.querySelectorAll('#wNear .chip')].find(x=>/20 mi/.test(x.textContent)).click();const n=document.querySelectorAll('#wside .ev').length;[...document.querySelectorAll('#wNear .chip')].find(x=>x.textContent==='All').click();return [n,document.querySelectorAll('#wside .ev').length]})()`));
 await shot(process.argv[3]+'/week-desktop.png',1366,850,false);
 await shot(process.argv[3]+'/week-mobile.png',390,844,true);
 await ev(`document.getElementById('tabPlaces').click()`); await sleep(500);
