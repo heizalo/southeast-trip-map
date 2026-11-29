@@ -1,0 +1,210 @@
+{
+ "miller theater": {
+  "name": "Miller Theater",
+  "lat": 33.4744368,
+  "lon": -81.9636703,
+  "drive_minutes": 5,
+  "drive_miles": 2.5,
+  "tries": 1
+ },
+ "imperial theatre": {
+  "name": "Imperial Theatre",
+  "lat": 33.4754858,
+  "lon": -81.9644811,
+  "drive_minutes": 5,
+  "drive_miles": 2.4,
+  "tries": 1
+ },
+ "bell auditorium": {
+  "name": "Bell Auditorium",
+  "lat": 33.4712729,
+  "lon": -81.9660715,
+  "drive_minutes": 6,
+  "drive_miles": 2.8,
+  "tries": 1
+ },
+ "savannah river brewing co": {
+  "name": "Savannah River Brewing Co",
+  "lat": 33.4645793,
+  "lon": -81.9636924,
+  "drive_minutes": 6,
+  "drive_miles": 3.3,
+  "tries": 1
+ },
+ "joes underground cafe": {
+  "name": "Joe's Underground Cafe",
+  "lat": 33.4754895,
+  "lon": -81.9650723,
+  "drive_minutes": 5,
+  "drive_miles": 2.4,
+  "tries": 1
+ },
+ "stillwater taproom": {
+  "name": "Stillwater Taproom",
+  "lat": 33.4763378,
+  "lon": -81.9691644,
+  "drive_minutes": 5,
+  "drive_miles": 2.2,
+  "tries": 1
+ },
+ "southbound smokehouse": {
+  "name": "Southbound Smokehouse",
+  "lat": 33.4859017,
+  "lon": -81.9746431,
+  "drive_minutes": 4,
+  "drive_miles": 1.3,
+  "tries": 1
+ },
+ "augusta common": {
+  "name": "Augusta Common",
+  "lat": 33.4763413,
+  "lon": -81.9660031,
+  "drive_minutes": 5,
+  "drive_miles": 2.3,
+  "tries": 1
+ },
+ "columbia county performing arts center": {
+  "name": "Columbia County Performing Arts Center",
+  "lat": 33.54385,
+  "lon": -82.1275797,
+  "drive_minutes": 23,
+  "drive_miles": 13.1,
+  "tries": 1
+ },
+ "whiskey alley": {
+  "name": "Whiskey Alley",
+  "lat": 33.5601648,
+  "lon": -81.7223141,
+  "drive_minutes": 27,
+  "drive_miles": 16.6,
+  "tries": 1
+ },
+ "aiken center for the arts": {
+  "name": "Aiken Center for the Arts",
+  "lat": 33.5606909,
+  "lon": -81.722578,
+  "drive_minutes": 27,
+  "drive_miles": 16.6,
+  "tries": 1
+ },
+ "koger center for the arts": {
+  "name": "Koger Center for the Arts",
+  "lat": 33.9957145,
+  "lon": -81.0342494,
+  "drive_minutes": 83,
+  "drive_miles": 67.8,
+  "tries": 1
+ },
+ "township auditorium": {
+  "name": "Township Auditorium",
+  "lat": 34.0094742,
+  "lon": -81.0276102,
+  "drive_minutes": 83,
+  "drive_miles": 67.9,
+  "tries": 1
+ },
+ "the senate": {
+  "name": "The Senate",
+  "lat": 33.9984379,
+  "lon": -81.0353714,
+  "drive_minutes": 83,
+  "drive_miles": 67.6,
+  "tries": 1
+ },
+ "tin roof": {
+  "name": "Tin Roof",
+  "lat": 33.9988251,
+  "lon": -81.0354299,
+  "drive_minutes": 82,
+  "drive_miles": 67.6,
+  "tries": 1
+ },
+ "new brookland tavern": {
+  "name": "New Brookland Tavern",
+  "lat": 33.9980218,
+  "lon": -81.0153891,
+  "drive_minutes": 87,
+  "drive_miles": 69.2,
+  "tries": 1
+ },
+ "the treehouse": {
+  "name": "The TREEHOUSE",
+  "lat": 33.474098,
+  "lon": -81.96613049999999,
+  "drive_minutes": 6,
+  "drive_miles": 2.5,
+  "tries": 1
+ },
+ "grace fellowship of augusta": {
+  "name": "Grace Fellowship of Augusta",
+  "lat": 33.4660077,
+  "lon": -82.0657246,
+  "drive_minutes": 15,
+  "drive_miles": 7.8,
+  "tries": 1
+ },
+ "the patio bar and grille": {
+  "name": "The Patio Bar and Grille",
+  "lat": 33.4465581,
+  "lon": -82.0131552,
+  "drive_minutes": 10,
+  "drive_miles": 5.4,
+  "tries": 1
+ },
+ "harbison theatre at midlands technical college": {
+  "name": "Harbison Theatre at Midlands Technical College",
+  "lat": 34.0856416,
+  "lon": -81.17295739999997,
+  "drive_minutes": 84,
+  "drive_miles": 70.2,
+  "tries": 1
+ },
+ "421 bush river rd unit 168": {
+  "name": "421 Bush River Rd unit 168",
+  "lat": 34.0329994,
+  "lon": -81.0921942,
+  "drive_minutes": 78,
+  "drive_miles": 65.5,
+  "tries": 1
+ },
+ "steel hands vista distilling and brewing": {
+  "name": "Steel Hands Vista Distilling and Brewing",
+  "lat": 33.9993666,
+  "lon": -81.0412645,
+  "drive_minutes": 82,
+  "drive_miles": 67.3,
+  "tries": 1
+ },
+ "ekko bar  and  lounge": {
+  "name": "Ekko Bar & Lounge",
+  "lat": 34.033151,
+  "lon": -81.0910689,
+  "drive_minutes": 78,
+  "drive_miles": 65.4,
+  "tries": 1
+ },
+ "kroc center of augusta": {
+  "name": "Kroc Center of Augusta",
+  "lat": 33.4857018,
+  "lon": -81.9950729,
+  "drive_minutes": 7,
+  "drive_miles": 3.1,
+  "tries": 1
+ },
+ "soultry sounds": {
+  "name": "Soultry Sounds",
+  "lat": 33.4763562,
+  "lon": -81.9713156,
+  "drive_minutes": 5,
+  "drive_miles": 2.1,
+  "tries": 1
+ },
+ "9221 two notch rd": {
+  "name": "9221 Two Notch Rd",
+  "lat": 34.0964859,
+  "lon": -80.92378769999999,
+  "drive_minutes": 92,
+  "drive_miles": 76.3,
+  "tries": 1
+ }
+}

@@ -1,0 +1,1150 @@
+{
+ "generated_at": "2026-11-29T16:45:53-05:00",
+ "week_start": "2026-11-30",
+ "week_end": "2026-12-06",
+ "home": {
+  "lat": 33.5018,
+  "lon": -81.9651
+ },
+ "llm": {
+  "used": true,
+  "note": "model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"
+ },
+ "events": [
+  {
+   "title": "Board Game Night with Cardboard Castle",
+   "performer": null,
+   "date": "2026-11-30",
+   "start_time": "17:00",
+   "end_time": "21:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "We’ve teamed up with Cardboard Castle to bring in games from their local store. Join us for a fun & social way to ease into the week Enjoy 15% off draft beer for steinclub members, f&b workers, first responders, teachers, medical workers, a",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "263f07e1f2"
+  },
+  {
+   "title": "Sip-2-Stitch",
+   "performer": null,
+   "date": "2026-11-30",
+   "start_time": "17:00",
+   "end_time": "20:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "Bring in a project you’ve been working on, grab a beer, & enjoy an evening with friends! View Event →",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "86e9a6ed07"
+  },
+  {
+   "title": "Pints & Putts",
+   "performer": null,
+   "date": "2026-11-30",
+   "start_time": "18:00",
+   "end_time": "21:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "All skill levels are welcome for Disc Golf Putting League! Join us in the brew house for random draw doubles(or triples) teams to participate in a round robin play style. There is a $5 buy in with a 100% payout to the winner every night.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "8f93c22784"
+  },
+  {
+   "title": "The Unauthorized Hallmark(ish) Pardoy Musical",
+   "performer": null,
+   "date": "2026-11-30",
+   "start_time": "19:00",
+   "end_time": "22:00",
+   "category": "theater/concert",
+   "genre": null,
+   "price": "$91",
+   "url": "https://americanarenas.com/events/the-unauthorized-hallmarkish-pardoy-musical-augusta-miller-theater-ga-monday-november-30-2026-7-00-pm/",
+   "venue": "Miller Theater",
+   "venue_city": "Augusta",
+   "description": "Show: The Unauthorized Hallmark(ish) Pardoy Musical at Miller Theater - GA in Augusta, GA on Mon, November 30, 2026 at 7:00 PM.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4744368,
+   "lon": -81.9636703,
+   "source_name": "Miller Theater + Greater Augusta Arts Calendar",
+   "methods": [
+    "jsonld",
+    "llm"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 5,
+   "drive_miles": 2.5,
+   "urls": [
+    {
+     "name": "Miller Theater",
+     "url": "https://americanarenas.com/events/the-unauthorized-hallmarkish-pardoy-musical-augusta-miller-theater-ga-monday-november-30-2026-7-00-pm/"
+    },
+    {
+     "name": "Greater Augusta Arts Calendar",
+     "url": "https://events.augustaarts.com/venues/joes-underground-2/"
+    }
+   ],
+   "id": "1df8391ce7"
+  },
+  {
+   "title": "Motown Christmas — Holiday Spectacular",
+   "performer": "Motown Christmas",
+   "date": "2026-12-01",
+   "start_time": "19:00",
+   "end_time": "21:30",
+   "category": "theater/concert",
+   "genre": null,
+   "price": null,
+   "url": "https://thetownship.org/events/motown-christmas-2026-12-01/",
+   "venue": "Township Auditorium",
+   "venue_city": "Columbia",
+   "description": "A Motown Christmas features a world-class vocal group, assembled from past and present members of Motown's most legendary groups...The Miracles and The Contours and features the music and memories of Motown’s most legendary artists. A Motow",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0094742,
+   "lon": -81.0276102,
+   "source_name": "Township Auditorium",
+   "methods": [
+    "jsonld"
+   ],
+   "venue_state": "SC",
+   "drive_minutes": 83,
+   "drive_miles": 67.9,
+   "urls": [
+    {
+     "name": "Township Auditorium",
+     "url": "https://thetownship.org/events/motown-christmas-2026-12-01/"
+    }
+   ],
+   "id": "65ddfc43a4"
+  },
+  {
+   "title": "Winter Wonderland Spectacular",
+   "performer": null,
+   "date": "2026-12-01",
+   "start_time": "19:30",
+   "end_time": "21:00",
+   "category": "theater/concert",
+   "genre": null,
+   "price": null,
+   "url": "https://events.augustaarts.com/venues/joes-underground-2/",
+   "venue": null,
+   "venue_city": "Augusta",
+   "description": null,
+   "recurring": false,
+   "date_inferred": false,
+   "lat": null,
+   "lon": null,
+   "source_name": "Greater Augusta Arts Calendar",
+   "methods": [
+    "llm"
+   ],
+   "urls": [
+    {
+     "name": "Greater Augusta Arts Calendar",
+     "url": "https://events.augustaarts.com/venues/joes-underground-2/"
+    }
+   ],
+   "id": "e07e4d8f09"
+  },
+  {
+   "title": "SC SoundBites Annual Fundraiser",
+   "performer": null,
+   "date": "2026-12-02",
+   "start_time": null,
+   "end_time": null,
+   "category": "fundraiser",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/sc-soundbites-annual-fundraiser-tickets-2003379874133",
+   "venue": "Steel Hands Vista Distilling and Brewing",
+   "venue_city": "Columbia",
+   "description": "Join us on December 2nd for a very special night of music, community, and support for SC SoundBites!",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.9993666,
+   "lon": -81.0412645,
+   "source_name": "Eventbrite — Augusta GA music p2",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 82,
+   "drive_miles": 67.3,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music p2",
+     "url": "https://www.eventbrite.com/e/sc-soundbites-annual-fundraiser-tickets-2003379874133"
+    }
+   ],
+   "id": "e1eb2cb4bc"
+  },
+  {
+   "title": "WINE DOWN WEDNESDAY",
+   "performer": null,
+   "date": "2026-12-02",
+   "start_time": null,
+   "end_time": null,
+   "category": "other",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325219336",
+   "venue": "The Patio Bar and Grille",
+   "venue_city": "Augusta",
+   "description": "The workday is over, now it’s time to pour up and unwind! Join us every Wednesday at The Patio Bar & Grille for an evening of smooth vibes",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4465581,
+   "lon": -82.0131552,
+   "source_name": "Eventbrite — Augusta GA music",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 10,
+   "drive_miles": 5.4,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music",
+     "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325219336"
+    }
+   ],
+   "id": "4ed68a2b41"
+  },
+  {
+   "title": "Aiken in the Exchange - A Holiday Musical Performance",
+   "performer": null,
+   "date": "2026-12-03",
+   "start_time": null,
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.visitaikensc.com/events/",
+   "venue": null,
+   "venue_city": "Aiken",
+   "description": null,
+   "recurring": false,
+   "date_inferred": false,
+   "lat": null,
+   "lon": null,
+   "source_name": "Visit Aiken SC events",
+   "methods": [
+    "llm"
+   ],
+   "urls": [
+    {
+     "name": "Visit Aiken SC events",
+     "url": "https://www.visitaikensc.com/events/"
+    }
+   ],
+   "id": "1b21e870cf"
+  },
+  {
+   "title": "How to Choose a (New) Career Fast",
+   "performer": null,
+   "date": "2026-12-03",
+   "start_time": null,
+   "end_time": null,
+   "category": "other",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.co.uk/e/how-to-choose-a-new-career-fast-tickets-1993681331531",
+   "venue": null,
+   "venue_city": null,
+   "description": null,
+   "recurring": false,
+   "date_inferred": false,
+   "lat": null,
+   "lon": null,
+   "source_name": "Eventbrite — North Augusta SC events",
+   "methods": [
+    "jsonld"
+   ],
+   "urls": [
+    {
+     "name": "Eventbrite — North Augusta SC events",
+     "url": "https://www.eventbrite.co.uk/e/how-to-choose-a-new-career-fast-tickets-1993681331531"
+    }
+   ],
+   "id": "7732803968"
+  },
+  {
+   "title": "Augusta Ballet presents The Nutcracker",
+   "performer": null,
+   "date": "2026-12-04",
+   "start_time": "19:00",
+   "end_time": null,
+   "category": "theater/concert",
+   "genre": null,
+   "price": null,
+   "url": "https://thecenterofcc.com/events-tickets/",
+   "venue": "Columbia County Performing Arts Center",
+   "venue_city": "Evans",
+   "description": null,
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.54385,
+   "lon": -82.1275797,
+   "source_name": "Columbia County Performing Arts Center (Evans)",
+   "methods": [
+    "llm"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 23,
+   "drive_miles": 13.1,
+   "urls": [
+    {
+     "name": "Columbia County Performing Arts Center (Evans)",
+     "url": "https://thecenterofcc.com/events-tickets/"
+    }
+   ],
+   "id": "e80ac0eb8e"
+  },
+  {
+   "title": "John Mulaney — Mister Whatever Tour",
+   "performer": "John Mulaney",
+   "date": "2026-12-04",
+   "start_time": "19:30",
+   "end_time": "22:00",
+   "category": "theater/concert",
+   "genre": null,
+   "price": null,
+   "url": "https://thetownship.org/events/john-mulaney-2026-12-04/",
+   "venue": "Township Auditorium",
+   "venue_city": "Columbia",
+   "description": "John Mulaney is a four-time Emmy Award, Critics’ Choice Award and WGA Award-winning writer, comedian and actor. Mulaney is currently performing across the world on his latest stand-up tour, JOHN MULANEY: MISTER WHATEVER. Last year, Mulaney ",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0094742,
+   "lon": -81.0276102,
+   "source_name": "Township Auditorium",
+   "methods": [
+    "jsonld"
+   ],
+   "venue_state": "SC",
+   "drive_minutes": 83,
+   "drive_miles": 67.9,
+   "urls": [
+    {
+     "name": "Township Auditorium",
+     "url": "https://thetownship.org/events/john-mulaney-2026-12-04/"
+    }
+   ],
+   "id": "0c90905e6b"
+  },
+  {
+   "title": "The Sunkicks: Home for the Holidays",
+   "performer": "The Sunkicks",
+   "date": "2026-12-04",
+   "start_time": "19:30",
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": "$105",
+   "url": "https://americanarenas.com/events/the-sunkicks-home-for-the-holidays-augusta-miller-theater-ga-friday-december-4-2026-7-30-pm/",
+   "venue": "Miller Theater",
+   "venue_city": "Augusta",
+   "description": "Concert: The Sunkicks: Home for the Holidays at Miller Theater - GA in Augusta, GA on Fri, December 4, 2026 at 7:30 PM.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4744368,
+   "lon": -81.9636703,
+   "source_name": "Miller Theater",
+   "methods": [
+    "jsonld"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 5,
+   "drive_miles": 2.5,
+   "urls": [
+    {
+     "name": "Miller Theater",
+     "url": "https://americanarenas.com/events/the-sunkicks-home-for-the-holidays-augusta-miller-theater-ga-friday-december-4-2026-7-30-pm/"
+    }
+   ],
+   "id": "5037d791fc"
+  },
+  {
+   "title": "JOHN LEVIN MEMORIAL CONFERENCE ON ALZHEIMER'S: BRAIN HEALTH REIMAGINED",
+   "performer": null,
+   "date": "2026-12-04",
+   "start_time": null,
+   "end_time": null,
+   "category": "other",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/john-levin-memorial-conference-on-alzheimers-brain-health-reimagined-tickets-2001775831398",
+   "venue": null,
+   "venue_city": null,
+   "description": "Join us for a free teleconference with leading researchers on brain health on how to reduce the risk of dementia disease.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": null,
+   "lon": null,
+   "source_name": "Eventbrite — North Augusta SC events",
+   "methods": [
+    "jsonld"
+   ],
+   "urls": [
+    {
+     "name": "Eventbrite — North Augusta SC events",
+     "url": "https://www.eventbrite.com/e/john-levin-memorial-conference-on-alzheimers-brain-health-reimagined-tickets-2001775831398"
+    }
+   ],
+   "id": "b50a9ac060"
+  },
+  {
+   "title": "Martin Lawrence: Y’all Still Know What It Is Tour",
+   "performer": null,
+   "date": "2026-12-04",
+   "start_time": null,
+   "end_time": null,
+   "category": "theater/concert",
+   "genre": null,
+   "price": null,
+   "url": "https://augustaentertainmentcomplex.com/events/",
+   "venue": "Bell Auditorium",
+   "venue_city": "Augusta",
+   "description": null,
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4712729,
+   "lon": -81.9660715,
+   "source_name": "Bell Auditorium / Augusta Entertainment Complex",
+   "methods": [
+    "text_datefirst"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 2.8,
+   "urls": [
+    {
+     "name": "Bell Auditorium / Augusta Entertainment Complex",
+     "url": "https://augustaentertainmentcomplex.com/events/"
+    }
+   ],
+   "id": "574be31dca"
+  },
+  {
+   "title": "Motion Party Bossman Dlow Performing Live",
+   "performer": null,
+   "date": "2026-12-04",
+   "start_time": null,
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/motion-party-bossman-dlow-performing-live-tickets-2005511881023",
+   "venue": "Ekko Bar & Lounge",
+   "venue_city": "Columbia",
+   "description": "Join Motion Party in person for Bossman Dlow performing live.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.033151,
+   "lon": -81.0910689,
+   "source_name": "Eventbrite — Augusta GA music p2",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 78,
+   "drive_miles": 65.4,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music p2",
+     "url": "https://www.eventbrite.com/e/motion-party-bossman-dlow-performing-live-tickets-2005511881023"
+    }
+   ],
+   "id": "612523e8e8"
+  },
+  {
+   "title": "Sharp Dressed",
+   "performer": null,
+   "date": "2026-12-05",
+   "start_time": "20:00",
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": "$82",
+   "url": "https://americanarenas.com/events/sharp-dressed-augusta-miller-theater-ga-saturday-december-5-2026-8-00-pm/",
+   "venue": "Miller Theater",
+   "venue_city": "Augusta",
+   "description": "Concert: Sharp Dressed at Miller Theater - GA in Augusta, GA on Sat, December 5, 2026 at 8:00 PM.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4744368,
+   "lon": -81.9636703,
+   "source_name": "Miller Theater",
+   "methods": [
+    "jsonld"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 5,
+   "drive_miles": 2.5,
+   "urls": [
+    {
+     "name": "Miller Theater",
+     "url": "https://americanarenas.com/events/sharp-dressed-augusta-miller-theater-ga-saturday-december-5-2026-8-00-pm/"
+    }
+   ],
+   "id": "038c56e37b"
+  },
+  {
+   "title": "Steve Martin & Martin Short — The Best of",
+   "performer": "Steve Martin & Martin Short",
+   "date": "2026-12-05",
+   "start_time": "20:00",
+   "end_time": "22:30",
+   "category": "theater/concert",
+   "genre": null,
+   "price": null,
+   "url": "https://thetownship.org/events/steve-martin-and-martin-short-2026-12-05/",
+   "venue": "Township Auditorium",
+   "venue_city": "Columbia",
+   "description": "The Best of Steve Martin & Martin Short is a show that redefines the form in unexpected and profound ways, from two of the funniest, most influential and acclaimed talents of the past century. Their humor is often subversive, but it is alwa",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0094742,
+   "lon": -81.0276102,
+   "source_name": "Township Auditorium",
+   "methods": [
+    "jsonld"
+   ],
+   "venue_state": "SC",
+   "drive_minutes": 83,
+   "drive_miles": 67.9,
+   "urls": [
+    {
+     "name": "Township Auditorium",
+     "url": "https://thetownship.org/events/steve-martin-and-martin-short-2026-12-05/"
+    }
+   ],
+   "id": "61d7c06c74"
+  },
+  {
+   "title": "MENistry of Wellness - Living Well: A Man's Perspective Part II",
+   "performer": null,
+   "date": "2026-12-05",
+   "start_time": null,
+   "end_time": null,
+   "category": "other",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/menistry-of-wellness-living-well-a-mans-perspective-part-ii-tickets-2003640638085",
+   "venue": "Kroc Center of Augusta",
+   "venue_city": "Augusta",
+   "description": null,
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4857018,
+   "lon": -81.9950729,
+   "source_name": "Eventbrite — North Augusta SC events",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 7,
+   "drive_miles": 3.1,
+   "urls": [
+    {
+     "name": "Eventbrite — North Augusta SC events",
+     "url": "https://www.eventbrite.com/e/menistry-of-wellness-living-well-a-mans-perspective-part-ii-tickets-2003640638085"
+    }
+   ],
+   "id": "628431faed"
+  },
+  {
+   "title": "PROJECT X 26'",
+   "performer": null,
+   "date": "2026-12-05",
+   "start_time": null,
+   "end_time": null,
+   "category": "other",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/project-x-26-tickets-1996009718800",
+   "venue": "9221 Two Notch Rd",
+   "venue_city": "Columbia",
+   "description": "Get ready to dive into the unknown and make some magic happen at PROJECT X!",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0964859,
+   "lon": -80.92378769999999,
+   "source_name": "Eventbrite — Columbia SC music",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 92,
+   "drive_miles": 76.3,
+   "urls": [
+    {
+     "name": "Eventbrite — Columbia SC music",
+     "url": "https://www.eventbrite.com/e/project-x-26-tickets-1996009718800"
+    }
+   ],
+   "id": "1487394e68"
+  },
+  {
+   "title": "Patrick Davis Toys 4 Tots",
+   "performer": null,
+   "date": "2026-12-05",
+   "start_time": null,
+   "end_time": null,
+   "category": "fundraiser",
+   "genre": null,
+   "price": null,
+   "url": "https://thesenatecolumbia.com/shows/",
+   "venue": "The Senate",
+   "venue_city": "Columbia",
+   "description": null,
+   "recurring": false,
+   "date_inferred": true,
+   "lat": 33.9984379,
+   "lon": -81.0353714,
+   "source_name": "The Senate (Columbia)",
+   "methods": [
+    "text_titledate"
+   ],
+   "venue_state": "SC",
+   "drive_minutes": 83,
+   "drive_miles": 67.6,
+   "urls": [
+    {
+     "name": "The Senate (Columbia)",
+     "url": "https://thesenatecolumbia.com/shows/"
+    }
+   ],
+   "id": "a162c996f5"
+  },
+  {
+   "title": "Red Velvet Cake Showdown",
+   "performer": null,
+   "date": "2026-12-05",
+   "start_time": null,
+   "end_time": null,
+   "category": "other",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/red-velvet-cake-showdown-tickets-2004169157902",
+   "venue": "Soultry Sounds",
+   "venue_city": "Augusta",
+   "description": null,
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4763562,
+   "lon": -81.9713156,
+   "source_name": "Eventbrite — North Augusta SC events",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 5,
+   "drive_miles": 2.1,
+   "urls": [
+    {
+     "name": "Eventbrite — North Augusta SC events",
+     "url": "https://www.eventbrite.com/e/red-velvet-cake-showdown-tickets-2004169157902"
+    }
+   ],
+   "id": "5855d9b3cf"
+  },
+  {
+   "title": "Sorted Live: A Food Nightmare Before Christmas",
+   "performer": null,
+   "date": "2026-12-05",
+   "start_time": null,
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.co.uk/e/sorted-live-a-food-nightmare-before-christmas-tickets-2003030292525",
+   "venue": null,
+   "venue_city": null,
+   "description": "Help the boys survive the nightmare!",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": null,
+   "lon": null,
+   "source_name": "Eventbrite — North Augusta SC events",
+   "methods": [
+    "jsonld"
+   ],
+   "urls": [
+    {
+     "name": "Eventbrite — North Augusta SC events",
+     "url": "https://www.eventbrite.co.uk/e/sorted-live-a-food-nightmare-before-christmas-tickets-2003030292525"
+    }
+   ],
+   "id": "addfdc1fad"
+  },
+  {
+   "title": "THE DIRTY SOUTH DAY PARTY - with DJ B-LORD at EKKO! Saturday December 5th!",
+   "performer": null,
+   "date": "2026-12-05",
+   "start_time": null,
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/the-dirty-south-day-party-with-dj-b-lord-at-ekko-saturday-december-5th-tickets-2005397765701",
+   "venue": "421 Bush River Rd unit 168",
+   "venue_city": "Columbia",
+   "description": "Aunties & Unks! DJ B-LORD is back Saturday DECEMBER 5TH in Columbia at EKKO! 4-9PM! Dirty South classics all day!",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0329994,
+   "lon": -81.0921942,
+   "source_name": "Eventbrite — Augusta GA music p2",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 78,
+   "drive_miles": 65.5,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music p2",
+     "url": "https://www.eventbrite.com/e/the-dirty-south-day-party-with-dj-b-lord-at-ekko-saturday-december-5th-tickets-2005397765701"
+    }
+   ],
+   "id": "22d58dbec4"
+  },
+  {
+   "title": "A Cup of Soul vol. 2",
+   "performer": null,
+   "date": "2026-12-06",
+   "start_time": null,
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/a-cup-of-soul-vol-2-tickets-2004696863283",
+   "venue": "The TREEHOUSE",
+   "venue_city": "Augusta",
+   "description": "An intimate evening of live music, spoken word, coffee, & culture",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.474098,
+   "lon": -81.96613049999999,
+   "source_name": "Eventbrite — Augusta GA music",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 6,
+   "drive_miles": 2.5,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music",
+     "url": "https://www.eventbrite.com/e/a-cup-of-soul-vol-2-tickets-2004696863283"
+    }
+   ],
+   "id": "f6786a58f8"
+  },
+  {
+   "title": "SWINGIN' HOLIDAYS",
+   "performer": null,
+   "date": "2026-12-06",
+   "start_time": null,
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/swingin-holidays-tickets-1994623872697",
+   "venue": "Harbison Theatre at Midlands Technical College",
+   "venue_city": "Irmo",
+   "description": "A VERY MERRY BIG BAND CELEBRATION! Holiday tunes and big band swing!",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0856416,
+   "lon": -81.17295739999997,
+   "source_name": "Eventbrite — Augusta GA music p2",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 84,
+   "drive_miles": 70.2,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music p2",
+     "url": "https://www.eventbrite.com/e/swingin-holidays-tickets-1994623872697"
+    }
+   ],
+   "id": "2359b2dcaf"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Miller Theater",
+   "type": "venue",
+   "url": "https://americanarenas.com/venue/miller-theater-ga/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 3,
+   "method": "jsonld",
+   "note": "Venue site millertheateraugusta.com has no JSON-LD; ticketing mirrors do."
+  },
+  {
+   "name": "Imperial Theatre",
+   "type": "venue",
+   "url": "https://imperialtheatre.com/events/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": null
+  },
+  {
+   "name": "Bell Auditorium / Augusta Entertainment Complex",
+   "type": "venue",
+   "url": "https://augustaentertainmentcomplex.com/events/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 1,
+   "method": "text_datefirst",
+   "note": null
+  },
+  {
+   "name": "Savannah River Brewing Co",
+   "type": "venue",
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 3,
+   "method": "text_srb",
+   "note": null
+  },
+  {
+   "name": "Joe's Underground Cafe",
+   "type": "venue",
+   "url": "https://events.augustaarts.com/venues/joes-underground-2/",
+   "status": "skipped",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": "200, but Augusta Arts venue page shows the UNFILTERED regional calendar (not this venue); events come via the arts-calendar aggregator instead"
+  },
+  {
+   "name": "Stillwater Taproom",
+   "type": "venue",
+   "url": "https://events.augustaarts.com/venues/stillwater-taproom/",
+   "status": "skipped",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": "200, but Augusta Arts venue page shows the UNFILTERED regional calendar (not this venue); events come via the arts-calendar aggregator instead"
+  },
+  {
+   "name": "Southbound Smokehouse (North Augusta)",
+   "type": "venue",
+   "url": "https://southboundsmokehouse.com/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": null
+  },
+  {
+   "name": "Augusta Common / City of Augusta events",
+   "type": "aggregator",
+   "url": "https://www.augustaga.gov/3194/Events",
+   "status": "skipped",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": "200, City of Augusta calendar = senior aerobics/line dancing programs, not music; skipped"
+  },
+  {
+   "name": "Columbia County Performing Arts Center (Evans)",
+   "type": "venue",
+   "url": "https://thecenterofcc.com/events-tickets/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 1,
+   "method": "llm",
+   "note": null
+  },
+  {
+   "name": "Whiskey Alley (Aiken)",
+   "type": "venue",
+   "url": "https://whiskeyalley.com/events",
+   "status": "skipped",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": "200, but /events only has a daily \"tasting dinner\" promo (no dated shows)"
+  },
+  {
+   "name": "Aiken Center for the Arts",
+   "type": "venue",
+   "url": "https://aikencenterforthearts.org/events",
+   "status": "error",
+   "http_code": 404,
+   "events_found": 0,
+   "method": null,
+   "note": null
+  },
+  {
+   "name": "Koger Center for the Arts",
+   "type": "venue",
+   "url": "https://www.kogercenterforthearts.com/calendar/",
+   "status": "skipped",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": "200 (needs short UA; long Chrome UA gets an HTTP/2 reset), but the calendar is a one-month grid (days/titles interleaved) — LLM mis-assigns dates, so not extracted"
+  },
+  {
+   "name": "Township Auditorium",
+   "type": "venue",
+   "url": "https://thetownship.org/events",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 3,
+   "method": "jsonld",
+   "note": null
+  },
+  {
+   "name": "The Senate (Columbia)",
+   "type": "venue",
+   "url": "https://thesenatecolumbia.com/shows/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 1,
+   "method": "text_titledate",
+   "note": null
+  },
+  {
+   "name": "Tin Roof Columbia",
+   "type": "venue",
+   "url": "https://tinroofcolumbia.com/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": null
+  },
+  {
+   "name": "New Brookland Tavern",
+   "type": "venue",
+   "url": "https://www.newbrooklandtavern.com/events",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": "Venue relocated to Five Points (old Cotton Gin); The State (Mar 2026) says it may move again — verify."
+  },
+  {
+   "name": "Visit Augusta events",
+   "type": "aggregator",
+   "url": "https://www.visitaugusta.com/events/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": null
+  },
+  {
+   "name": "Greater Augusta Arts Calendar",
+   "type": "aggregator",
+   "url": "https://events.augustaarts.com/venues/joes-underground-2/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 2,
+   "method": "llm",
+   "note": null
+  },
+  {
+   "name": "Visit Aiken SC events",
+   "type": "aggregator",
+   "url": "https://www.visitaikensc.com/events/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 2,
+   "method": "llm",
+   "note": null
+  },
+  {
+   "name": "Eventbrite — Augusta GA music",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/ga--augusta/music/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 2,
+   "method": "jsonld",
+   "note": null
+  },
+  {
+   "name": "Eventbrite — Augusta GA music p2",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/ga--augusta/music/?page=2",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 4,
+   "method": "jsonld",
+   "note": null
+  },
+  {
+   "name": "Eventbrite — North Augusta SC events",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/sc--north-augusta/events/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 5,
+   "method": "jsonld",
+   "note": null
+  },
+  {
+   "name": "Eventbrite — Aiken SC music",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/sc--aiken/music/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 2,
+   "method": "jsonld",
+   "note": null
+  },
+  {
+   "name": "Eventbrite — Columbia SC music",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/sc--columbia/music/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 5,
+   "method": "jsonld",
+   "note": null
+  },
+  {
+   "name": "Eventbrite — Columbia SC music p2",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/sc--columbia/music/?page=2",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "method": null,
+   "note": null
+  },
+  {
+   "name": "Steel Hands Brewing (Cayce)",
+   "type": "venue",
+   "url": "https://steelhandsbrewing.com/cayce/",
+   "status": "blocked",
+   "http_code": 403,
+   "events_found": 0,
+   "method": null,
+   "note": "403 bot wall"
+  },
+  {
+   "name": "Bandsintown Augusta",
+   "type": "aggregator",
+   "url": "https://www.bandsintown.com/c/augusta-ga",
+   "status": "blocked",
+   "http_code": 403,
+   "events_found": 0,
+   "method": null,
+   "note": "403 bot wall"
+  },
+  {
+   "name": "Songkick Augusta metro",
+   "type": "aggregator",
+   "url": "https://www.songkick.com/metro-areas/38429-us-augusta",
+   "status": "blocked",
+   "http_code": 406,
+   "events_found": 0,
+   "method": null,
+   "note": "406 bot wall"
+  },
+  {
+   "name": "JamBase Augusta",
+   "type": "aggregator",
+   "url": "https://www.jambase.com/shows/augusta-ga",
+   "status": "blocked",
+   "http_code": 403,
+   "events_found": 0,
+   "method": null,
+   "note": "403 bot wall"
+  }
+ ],
+ "dropped_sources": [
+  {
+   "name": "The Country Club Dance Hall & Saloon (Augusta)",
+   "reason": "Yelp lists it CLOSED (2026); site DNS fails"
+  },
+  {
+   "name": "Sky City (Augusta)",
+   "reason": "Yelp lists CLOSED; skycityaugusta.com 404"
+  },
+  {
+   "name": "Main Street Public House (Columbia)",
+   "reason": "Yelp lists CLOSED; no events page"
+  },
+  {
+   "name": "Riverwatch Brewery (Augusta)",
+   "reason": "Augusta location closed (Post & Courier); site returns 526"
+  },
+  {
+   "name": "Aiken Brewing Company",
+   "reason": "Closed 2023 (Aiken Standard); site 523"
+  },
+  {
+   "name": "Aiken Live / Discover Aiken series",
+   "reason": "Covered via Visit Aiken events"
+  },
+  {
+   "name": "Famously Hot / Columbia tourism calendar",
+   "reason": "famouslyhot.com/events 404; no working URL found"
+  }
+ ]
+}

@@ -54,7 +54,25 @@ console.log('apple list items', await ev(`document.querySelectorAll('#planApple 
 await ev(`document.getElementById('planClear').click()`);
 console.log('after clear', await ev(`document.getElementById('planCount').textContent`));
 await ev(`document.getElementById('planBtn').click()`);
-await ev('document.querySelectorAll("article")[0].click()');
+// ---- This Week tab
+await ev(`document.getElementById('tabWeek').click()`); await sleep(2500);
+const wk = await ev(`(()=>({side:getComputedStyle(document.getElementById('side')).display, wside:getComputedStyle(document.getElementById('wside')).display,
+  events:document.querySelectorAll('#wside .ev').length, days:document.querySelectorAll('#wDays .day').length, nothing:document.querySelectorAll('#wside .nothing').length,
+  weekend:!!document.getElementById('wWeekend'), srcRows:document.querySelectorAll('#wSrc tr').length, evpins:document.querySelectorAll('.evpin').length, stoppins:document.querySelectorAll('.pin').length,
+  range:document.getElementById('wkRange').textContent, upd:document.getElementById('wkUpd').textContent}))()`);
+console.log('WEEK', JSON.stringify(wk));
+const dataN = await ev(`fetch('events/this_week.json').then(r=>r.json()).then(d=>d.events.length)`);
+console.log('week json events', dataN);
+if(wk.side!=='none' || wk.wside!=='block' || wk.days!==5 || wk.srcRows<1 || !wk.weekend || wk.events!==dataN || wk.stoppins!==0) console.log('FAIL week tab render');
+await ev(`document.querySelectorAll('#wDays .ev, #wWkDays .ev')[0]?.click()`);
+console.log('week filter ->', await ev(`(()=>{[...document.querySelectorAll('#wTime .chip')].find(x=>/30 min/.test(x.textContent)).click();const n=document.querySelectorAll('#wside .ev').length;[...document.querySelectorAll('#wTime .chip')][0].click();return [n,document.querySelectorAll('#wside .ev').length]})()`));
+await shot(process.argv[3]+'/week-desktop.png',1366,850,false);
+await shot(process.argv[3]+'/week-mobile.png',390,844,true);
+await ev(`document.getElementById('tabPlaces').click()`); await sleep(500);
+const back = await ev(`[document.querySelectorAll('#list article').length, getComputedStyle(document.getElementById('side')).display, document.querySelectorAll('.evpin').length]`);
+console.log('back to places', JSON.stringify(back));
+if(back[1]==='none' || back[2]!==0) console.log('FAIL places tab restore');
+await ev('document.querySelectorAll("#list article")[0].click()');
 await shot(process.argv[3]+'/desktop.png',1366,850,false);
 await ev('document.getElementById("side").scrollTop=0');
 await shot(process.argv[3]+'/mobile.png',390,844,true);

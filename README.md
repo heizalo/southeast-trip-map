@@ -66,3 +66,15 @@ The **Plan a day** header button shows an *Add to route* checkbox on every card 
 The header **Export** menu offers KML/GPX. On phones that support Web Share with files (iOS Safari) it opens the share sheet (Save to Files, Google Earth…); otherwise it downloads the file. Files: `north-augusta-trips.kml` (one folder per category) and `.gpx`. Import KML into Google My Maps (Create new map → Import) or open it on a Mac/iPhone for Apple Maps/Guides.
 
 Info gathered Nov 2026 — verify hours before driving.
+
+## This Week tab (live music + events)
+
+`index.html` has two tabs: **Places** (stops) and **This Week** (events Mon–Sun of the current week, Sat/Sun collapsed, map diamonds, category/city/drive-time filters, a Sources status footer). Data: `events/this_week.json` (fetched over http) with `events/this_week.js` (`const EVENTS=...`) as the file:// fallback — both are written by the scanner.
+
+**Run:** `python3 events/scan_events.py` (flags: `--no-llm`, `--only id1,id2` dry-run print, `--today YYYY-MM-DD`). Weekly job: `events/weekly_scan.sh` = scan → `publish.sh` (verifies, pushes) → short summary on stdout. Check the page locally without pushing: `./verify_local.sh`.
+
+**Layers per source** (`methods` in `events/sources.json`, tried in order, first with in-window events wins): `jsonld` (schema.org Event) → `ics` → `text_srb|text_datefirst|text_titledate` (known per-site patterns) → `llm` (last resort: visible text, ~6k chars, to the local llama-server found via `ps`; `enable_thinking:false`, JSON-schema output; every event's title must appear in the page text and its day number must sit near the title, else dropped). No llama-server → LLM layer skipped, noted in `this_week.json.llm`. Recurring-only listings get `recurring:true`; year-less dates get `date_inferred:true`. Cross-source dupes are merged (same date + fuzzy title) keeping all links.
+
+**Add a source:** append to `events/sources.json` `sources`: `{id,name,type:venue|aggregator,urls:[...],methods:[...],venue:{name,address,lat,lon,city,state}|null,default_category,verified,notes,status}`. Venue coords: geocode once with Nominatim (1 req/s, UA `tripmap/1.0 (github heizalo/southeast-trip-map)`), verify the street address from the venue's own site. Aggregator events are geocoded from their JSON-LD location and cached in `events/venues_cache.json` (drive time/miles via OSRM, curl fallback). Test with `scan_events.py --only <id>`. For a new HTML pattern, add a `text_<name>(h, src, url)` function returning `mk(...)` events.
+
+**Failure modes:** bot walls (403/406: Bandsintown, Songkick, JamBase, Steel Hands) are recorded as `blocked`, never bypassed; Facebook/Instagram are not scraped. Sources with JS-rendered calendars (visitaugusta.com) come back `empty`. Month-grid calendars (Koger) confuse the LLM and are disabled. Site redesigns make a pattern go `empty` — check the Sources footer / `events/scan_log.jsonl`. Koger needs a short UA (long Chrome UA → HTTP/2 reset; `curl()` retries with `Mozilla/5.0`). Dropped/closed venues are listed under `dropped` in sources.json. Eventbrite JSON-LD usually has dates but no times.

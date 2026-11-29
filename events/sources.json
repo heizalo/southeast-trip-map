@@ -1,0 +1,629 @@
+{
+ "home": {
+  "lat": 33.5018,
+  "lon": -81.9651
+ },
+ "user_agent_geocode": "tripmap/1.0 (github heizalo/southeast-trip-map)",
+ "max_miles": 90,
+ "sources": [
+  {
+   "id": "miller",
+   "name": "Miller Theater",
+   "type": "venue",
+   "city": "Augusta",
+   "venue": {
+    "name": "Miller Theater",
+    "address": "708 Broad St, Augusta, GA 30901",
+    "lat": 33.4744368,
+    "lon": -81.9636703,
+    "city": "Augusta",
+    "state": "GA"
+   },
+   "urls": [
+    "https://americanarenas.com/venue/miller-theater-ga/",
+    "https://miller-theater-ga.augustatickets.net/"
+   ],
+   "methods": [
+    "jsonld"
+   ],
+   "default_category": "theater/concert",
+   "verified": "200, JSON-LD Event blocks (americanarenas + augustatickets ticketing mirror)",
+   "notes": "Venue site millertheateraugusta.com has no JSON-LD; ticketing mirrors do.",
+   "status": "active"
+  },
+  {
+   "id": "imperial",
+   "name": "Imperial Theatre",
+   "type": "venue",
+   "city": "Augusta",
+   "venue": {
+    "name": "Imperial Theatre",
+    "address": "749 Broad St, Augusta, GA 30901",
+    "lat": 33.4754858,
+    "lon": -81.9644811,
+    "city": "Augusta",
+    "state": "GA"
+   },
+   "urls": [
+    "https://imperialtheatre.com/events/"
+   ],
+   "methods": [
+    "jsonld"
+   ],
+   "default_category": "theater/concert",
+   "verified": "200, JSON-LD",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "aec",
+   "name": "Bell Auditorium / Augusta Entertainment Complex",
+   "type": "venue",
+   "city": "Augusta",
+   "venue": {
+    "name": "Bell Auditorium",
+    "address": "712 Telfair St, Augusta, GA 30901",
+    "lat": 33.4712729,
+    "lon": -81.9660715,
+    "city": "Augusta",
+    "state": "GA"
+   },
+   "urls": [
+    "https://augustaentertainmentcomplex.com/events/"
+   ],
+   "methods": [
+    "text_datefirst"
+   ],
+   "default_category": "theater/concert",
+   "verified": "200, server-rendered 'Month D, YYYY / Title' list",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "srb",
+   "name": "Savannah River Brewing Co",
+   "type": "venue",
+   "city": "Augusta",
+   "venue": {
+    "name": "Savannah River Brewing Co",
+    "address": "813 5th St, Augusta, GA 30901",
+    "lat": 33.4645793,
+    "lon": -81.9636924,
+    "city": "Augusta",
+    "state": "GA"
+   },
+   "urls": [
+    "https://www.savannahriverbrew.com/events-calendar"
+   ],
+   "methods": [
+    "text_srb"
+   ],
+   "default_category": "brewery event",
+   "verified": "200, server-rendered event blocks with weekday/date/time",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "joes",
+   "name": "Joe's Underground Cafe",
+   "type": "venue",
+   "city": "Augusta",
+   "venue": {
+    "name": "Joe's Underground Cafe",
+    "address": "144 8th St, Augusta, GA 30901",
+    "lat": 33.4754895,
+    "lon": -81.9650723,
+    "city": "Augusta",
+    "state": "GA"
+   },
+   "urls": [
+    "https://events.augustaarts.com/venues/joes-underground-2/"
+   ],
+   "methods": [],
+   "default_category": "live music",
+   "verified": "200, but Augusta Arts venue page shows the UNFILTERED regional calendar (not this venue); events come via the arts-calendar aggregator instead",
+   "notes": "Venue has no site of its own found; Songkick 406; Facebook not scraped.",
+   "status": "weak"
+  },
+  {
+   "id": "stillwater",
+   "name": "Stillwater Taproom",
+   "type": "venue",
+   "city": "Augusta",
+   "venue": {
+    "name": "Stillwater Taproom",
+    "address": "974 Broad St, Augusta, GA 30901",
+    "lat": 33.4763378,
+    "lon": -81.9691644,
+    "city": "Augusta",
+    "state": "GA"
+   },
+   "urls": [
+    "https://events.augustaarts.com/venues/stillwater-taproom/"
+   ],
+   "methods": [],
+   "default_category": "brewery event",
+   "verified": "200, but Augusta Arts venue page shows the UNFILTERED regional calendar (not this venue); events come via the arts-calendar aggregator instead",
+   "notes": "Venue has no site of its own found; Songkick 406; Facebook not scraped.",
+   "status": "weak"
+  },
+  {
+   "id": "southbound",
+   "name": "Southbound Smokehouse (North Augusta)",
+   "type": "venue",
+   "city": "North Augusta",
+   "venue": {
+    "name": "Southbound Smokehouse",
+    "address": "1009 Center St, North Augusta, SC 29841",
+    "lat": 33.4859017,
+    "lon": -81.9746431,
+    "city": "North Augusta",
+    "state": "SC"
+   },
+   "urls": [
+    "https://southboundsmokehouse.com/"
+   ],
+   "methods": [
+    "llm"
+   ],
+   "default_category": "live music",
+   "verified": "200; home page only, no dedicated events page found",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "augustacommon",
+   "name": "Augusta Common / City of Augusta events",
+   "type": "aggregator",
+   "city": "Augusta",
+   "venue": {
+    "name": "Augusta Common",
+    "address": "836 Reynolds St, Augusta, GA 30901",
+    "lat": 33.4763413,
+    "lon": -81.9660031,
+    "city": "Augusta",
+    "state": "GA"
+   },
+   "urls": [
+    "https://www.augustaga.gov/3194/Events"
+   ],
+   "methods": [],
+   "default_category": "festival",
+   "verified": "200, City of Augusta calendar = senior aerobics/line dancing programs, not music; skipped",
+   "notes": "",
+   "status": "weak"
+  },
+  {
+   "id": "cccpac",
+   "name": "Columbia County Performing Arts Center (Evans)",
+   "type": "venue",
+   "city": "Evans",
+   "venue": {
+    "name": "Columbia County Performing Arts Center",
+    "address": "1000 Market St, Evans, GA 30809",
+    "lat": 33.54385,
+    "lon": -82.1275797,
+    "city": "Evans",
+    "state": "GA"
+   },
+   "urls": [
+    "https://thecenterofcc.com/events-tickets/"
+   ],
+   "methods": [
+    "llm"
+   ],
+   "default_category": "theater/concert",
+   "verified": "200",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "whiskeyalley",
+   "name": "Whiskey Alley (Aiken)",
+   "type": "venue",
+   "city": "Aiken",
+   "venue": {
+    "name": "Whiskey Alley",
+    "address": "227 The Alley, Aiken, SC 29801",
+    "lat": 33.5601648,
+    "lon": -81.7223141,
+    "city": "Aiken",
+    "state": "SC"
+   },
+   "urls": [
+    "https://whiskeyalley.com/events"
+   ],
+   "methods": [],
+   "default_category": "live music",
+   "verified": "200, but /events only has a daily \"tasting dinner\" promo (no dated shows)",
+   "notes": "",
+   "status": "weak"
+  },
+  {
+   "id": "aikenarts",
+   "name": "Aiken Center for the Arts",
+   "type": "venue",
+   "city": "Aiken",
+   "venue": {
+    "name": "Aiken Center for the Arts",
+    "address": "122 Laurens St SW, Aiken, SC 29801",
+    "lat": 33.5606909,
+    "lon": -81.722578,
+    "city": "Aiken",
+    "state": "SC"
+   },
+   "urls": [
+    "https://aikencenterforthearts.org/events"
+   ],
+   "methods": [
+    "llm"
+   ],
+   "default_category": "other",
+   "verified": "URL returns 404 on /events (home 200) \u2014 kept as candidate",
+   "notes": "",
+   "status": "weak"
+  },
+  {
+   "id": "koger",
+   "name": "Koger Center for the Arts",
+   "type": "venue",
+   "city": "Columbia",
+   "venue": {
+    "name": "Koger Center for the Arts",
+    "address": "1051 Greene St, Columbia, SC 29201",
+    "lat": 33.9957145,
+    "lon": -81.0342494,
+    "city": "Columbia",
+    "state": "SC"
+   },
+   "urls": [
+    "https://www.kogercenterforthearts.com/calendar/"
+   ],
+   "methods": [],
+   "default_category": "theater/concert",
+   "verified": "200 (needs short UA; long Chrome UA gets an HTTP/2 reset), but the calendar is a one-month grid (days/titles interleaved) \u2014 LLM mis-assigns dates, so not extracted",
+   "notes": "Revisit with an ICS/JSON feed if Koger publishes one.",
+   "status": "weak"
+  },
+  {
+   "id": "township",
+   "name": "Township Auditorium",
+   "type": "venue",
+   "city": "Columbia",
+   "venue": {
+    "name": "Township Auditorium",
+    "address": "1703 Taylor St, Columbia, SC 29201",
+    "lat": 34.0094742,
+    "lon": -81.0276102,
+    "city": "Columbia",
+    "state": "SC"
+   },
+   "urls": [
+    "https://thetownship.org/events"
+   ],
+   "methods": [
+    "jsonld"
+   ],
+   "default_category": "theater/concert",
+   "verified": "200, JSON-LD",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "senate",
+   "name": "The Senate (Columbia)",
+   "type": "venue",
+   "city": "Columbia",
+   "venue": {
+    "name": "The Senate",
+    "address": "1022 Senate St, Columbia, SC 29201",
+    "lat": 33.9984379,
+    "lon": -81.0353714,
+    "city": "Columbia",
+    "state": "SC"
+   },
+   "urls": [
+    "https://thesenatecolumbia.com/shows/"
+   ],
+   "methods": [
+    "text_titledate"
+   ],
+   "default_category": "live music",
+   "verified": "200, 'Title / Mon D' list (no year)",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "tinroof",
+   "name": "Tin Roof Columbia",
+   "type": "venue",
+   "city": "Columbia",
+   "venue": {
+    "name": "Tin Roof",
+    "address": "1022 Senate St, Columbia, SC 29201",
+    "lat": 33.9988251,
+    "lon": -81.0354299,
+    "city": "Columbia",
+    "state": "SC"
+   },
+   "urls": [
+    "https://tinroofcolumbia.com/"
+   ],
+   "methods": [
+    "llm"
+   ],
+   "default_category": "live music",
+   "verified": "200; home page promos only (/events 404)",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "newbrookland",
+   "name": "New Brookland Tavern",
+   "type": "venue",
+   "city": "Columbia",
+   "venue": {
+    "name": "New Brookland Tavern",
+    "address": "632 Harden St, Columbia, SC 29205",
+    "lat": 33.9980218,
+    "lon": -81.0153891,
+    "city": "Columbia",
+    "state": "SC"
+   },
+   "urls": [
+    "https://www.newbrooklandtavern.com/events"
+   ],
+   "methods": [
+    "text_titledate"
+   ],
+   "default_category": "live music",
+   "verified": "200, 'Title / Ddd, Mon D' list (no year)",
+   "notes": "Venue relocated to Five Points (old Cotton Gin); The State (Mar 2026) says it may move again \u2014 verify.",
+   "status": "active"
+  },
+  {
+   "id": "visitaugusta",
+   "name": "Visit Augusta events",
+   "type": "aggregator",
+   "city": "Augusta",
+   "venue": null,
+   "urls": [
+    "https://www.visitaugusta.com/events/"
+   ],
+   "methods": [
+    "jsonld",
+    "llm"
+   ],
+   "default_category": null,
+   "verified": "200 but the events list is JS-rendered (page has no event markup) \u2014 will stay empty without a headless browser",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "augustaarts",
+   "name": "Greater Augusta Arts Calendar",
+   "type": "aggregator",
+   "city": "Augusta",
+   "venue": null,
+   "urls": [
+    "https://events.augustaarts.com/venues/joes-underground-2/"
+   ],
+   "methods": [
+    "llm"
+   ],
+   "default_category": null,
+   "verified": "200; server-rendered date-sorted list (no venue per event); a few multi-day exhibits slip in",
+   "notes": "",
+   "status": "weak"
+  },
+  {
+   "id": "visitaiken",
+   "name": "Visit Aiken SC events",
+   "type": "aggregator",
+   "city": "Aiken",
+   "venue": null,
+   "urls": [
+    "https://www.visitaikensc.com/events/"
+   ],
+   "methods": [
+    "llm"
+   ],
+   "default_category": null,
+   "verified": "200; server-rendered list; no JSON-LD on list page",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "eb_augusta",
+   "name": "Eventbrite \u2014 Augusta GA music",
+   "type": "aggregator",
+   "city": null,
+   "venue": null,
+   "urls": [
+    "https://www.eventbrite.com/d/ga--augusta/music/"
+   ],
+   "methods": [
+    "jsonld"
+   ],
+   "default_category": null,
+   "verified": "200, JSON-LD itemList of Event",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "eb_augusta2",
+   "name": "Eventbrite \u2014 Augusta GA music p2",
+   "type": "aggregator",
+   "city": null,
+   "venue": null,
+   "urls": [
+    "https://www.eventbrite.com/d/ga--augusta/music/?page=2"
+   ],
+   "methods": [
+    "jsonld"
+   ],
+   "default_category": null,
+   "verified": "200, JSON-LD itemList of Event",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "eb_northaugusta",
+   "name": "Eventbrite \u2014 North Augusta SC events",
+   "type": "aggregator",
+   "city": null,
+   "venue": null,
+   "urls": [
+    "https://www.eventbrite.com/d/sc--north-augusta/events/"
+   ],
+   "methods": [
+    "jsonld"
+   ],
+   "default_category": null,
+   "verified": "200, JSON-LD itemList of Event",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "eb_aiken",
+   "name": "Eventbrite \u2014 Aiken SC music",
+   "type": "aggregator",
+   "city": null,
+   "venue": null,
+   "urls": [
+    "https://www.eventbrite.com/d/sc--aiken/music/"
+   ],
+   "methods": [
+    "jsonld"
+   ],
+   "default_category": null,
+   "verified": "200, JSON-LD itemList of Event",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "eb_columbia",
+   "name": "Eventbrite \u2014 Columbia SC music",
+   "type": "aggregator",
+   "city": null,
+   "venue": null,
+   "urls": [
+    "https://www.eventbrite.com/d/sc--columbia/music/"
+   ],
+   "methods": [
+    "jsonld"
+   ],
+   "default_category": null,
+   "verified": "200, JSON-LD itemList of Event",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "eb_columbia2",
+   "name": "Eventbrite \u2014 Columbia SC music p2",
+   "type": "aggregator",
+   "city": null,
+   "venue": null,
+   "urls": [
+    "https://www.eventbrite.com/d/sc--columbia/music/?page=2"
+   ],
+   "methods": [
+    "jsonld"
+   ],
+   "default_category": null,
+   "verified": "200, JSON-LD itemList of Event",
+   "notes": "",
+   "status": "active"
+  },
+  {
+   "id": "steelhands",
+   "name": "Steel Hands Brewing (Cayce)",
+   "type": "venue",
+   "city": null,
+   "venue": null,
+   "urls": [
+    "https://steelhandsbrewing.com/cayce/"
+   ],
+   "methods": [],
+   "default_category": null,
+   "verified": "403 bot wall",
+   "notes": "Checked only; not scanned (no bot-wall bypass).",
+   "status": "blocked"
+  },
+  {
+   "id": "bandsintown",
+   "name": "Bandsintown Augusta",
+   "type": "aggregator",
+   "city": null,
+   "venue": null,
+   "urls": [
+    "https://www.bandsintown.com/c/augusta-ga"
+   ],
+   "methods": [],
+   "default_category": null,
+   "verified": "403 bot wall",
+   "notes": "Checked only; not scanned (no bot-wall bypass).",
+   "status": "blocked"
+  },
+  {
+   "id": "songkick",
+   "name": "Songkick Augusta metro",
+   "type": "aggregator",
+   "city": null,
+   "venue": null,
+   "urls": [
+    "https://www.songkick.com/metro-areas/38429-us-augusta"
+   ],
+   "methods": [],
+   "default_category": null,
+   "verified": "406 bot wall",
+   "notes": "Checked only; not scanned (no bot-wall bypass).",
+   "status": "blocked"
+  },
+  {
+   "id": "jambase",
+   "name": "JamBase Augusta",
+   "type": "aggregator",
+   "city": null,
+   "venue": null,
+   "urls": [
+    "https://www.jambase.com/shows/augusta-ga"
+   ],
+   "methods": [],
+   "default_category": null,
+   "verified": "403 bot wall",
+   "notes": "Checked only; not scanned (no bot-wall bypass).",
+   "status": "blocked"
+  }
+ ],
+ "dropped": [
+  {
+   "name": "The Country Club Dance Hall & Saloon (Augusta)",
+   "reason": "Yelp lists it CLOSED (2026); site DNS fails"
+  },
+  {
+   "name": "Sky City (Augusta)",
+   "reason": "Yelp lists CLOSED; skycityaugusta.com 404"
+  },
+  {
+   "name": "Main Street Public House (Columbia)",
+   "reason": "Yelp lists CLOSED; no events page"
+  },
+  {
+   "name": "Riverwatch Brewery (Augusta)",
+   "reason": "Augusta location closed (Post & Courier); site returns 526"
+  },
+  {
+   "name": "Aiken Brewing Company",
+   "reason": "Closed 2023 (Aiken Standard); site 523"
+  },
+  {
+   "name": "Aiken Live / Discover Aiken series",
+   "reason": "Covered via Visit Aiken events"
+  },
+  {
+   "name": "Famously Hot / Columbia tourism calendar",
+   "reason": "famouslyhot.com/events 404; no working URL found"
+  }
+ ]
+}

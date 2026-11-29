@@ -1,2 +1,4 @@
 shots_single/
 *.bak
+events/.cache/
+events/scan_stderr.log
