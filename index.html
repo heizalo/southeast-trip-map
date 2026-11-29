@@ -83,6 +83,31 @@ footer{font-size:.74rem;color:var(--muted);text-align:center;padding:.9rem .5rem
 .home{font-size:24px;line-height:30px;text-align:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 .leaflet-popup-content{font-family:var(--sans);margin:.6rem .8rem}
 .leaflet-popup-content b{font-family:var(--serif);font-size:1rem}
+.hbtns{align-items:flex-start;flex-wrap:wrap}
+.hbtn[aria-pressed=true]{background:var(--accent);color:#fff}
+details.export{position:relative}
+details.export summary{list-style:none}
+details.export summary::-webkit-details-marker{display:none}
+details.export .panel{position:absolute;right:0;top:calc(100% + .4rem);z-index:2000;width:250px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.6rem;box-shadow:0 6px 18px rgba(0,0,0,.3);display:grid;gap:.4rem}
+details.export .panel .hbtn{background:var(--accent);color:#fff;text-align:center}
+details.export .help{font-size:.74rem;color:var(--muted);line-height:1.35;margin:0}
+.addroute{display:none;align-items:center;gap:.4rem;font-size:.85rem;font-weight:600;margin-top:.5rem;min-height:2rem;cursor:pointer}
+.addroute input{width:1.2rem;height:1.2rem;accent-color:var(--accent)}
+body.plan .addroute{display:flex}
+article.inroute{border-color:var(--accent)}
+.pin.inroute{box-shadow:0 0 0 3px #2e7d32,0 1px 4px rgba(0,0,0,.45)}
+#planbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:3000;background:#3b2f25;color:#f7ead2;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));border-top:3px solid var(--accent);max-height:45vh;overflow-y:auto;box-shadow:0 -4px 14px rgba(0,0,0,.35)}
+body.plan #planbar{display:block}
+body.plan #side{padding-bottom:7rem}
+#planbar .prow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+#planbar .cnt{font-weight:700;margin-right:auto}
+#planbar .btn{border:0;cursor:pointer}
+#planbar .btn.clear{background:#6b5d4d}
+#planbar .btn[disabled]{opacity:.4;pointer-events:none}
+#planbar .note{font-size:.78rem;margin:.5rem 0 0;line-height:1.4}
+#planbar .note.warn{color:#ffd37a}
+#planbar ol{margin:.3rem 0 0;padding-left:1.4rem;font-size:.85rem}
+#planbar ol a{color:#f1d9a8}
 @media (max-width:760px){
   header{padding:.5rem .8rem}
   header h1{font-size:1.1rem}
@@ -97,8 +122,15 @@ footer{font-size:.74rem;color:var(--muted);text-align:center;padding:.9rem .5rem
 <header>
   <h1>Road Trips from North Augusta<small>Day-trip &amp; weekend notebook</small></h1>
   <div class="hbtns">
-    <button class="hbtn" id="dlKml" type="button">Download KML</button>
-    <button class="hbtn" id="dlGpx" type="button">Download GPX</button>
+    <button class="hbtn" id="planBtn" type="button" aria-pressed="false">🗺️ Plan a day</button>
+    <details class="export" id="exportBox">
+      <summary class="hbtn">Export ▾</summary>
+      <div class="panel">
+        <button class="hbtn" id="dlKml" type="button">Download KML</button>
+        <button class="hbtn" id="dlGpx" type="button">Download GPX</button>
+        <p class="help">KML opens in Google Earth / Google My Maps; GPX in hiking apps. On phones this opens the share sheet (Save to Files, Google Earth…).</p>
+      </div>
+    </details>
   </div>
 </header>
 <main>
@@ -127,6 +159,16 @@ footer{font-size:.74rem;color:var(--muted);text-align:center;padding:.9rem .5rem
     <div class="legend" id="legend"></div>
   </section>
 </main>
+<div id="planbar" role="region" aria-label="Day route">
+  <div class="prow">
+    <span class="cnt"><span id="planCount">0</span> selected</span>
+    <button class="btn" id="gRoute" type="button">Google Maps route</button>
+    <button class="btn apple" id="aRoute" type="button">Apple Maps route</button>
+    <button class="btn clear" id="planClear" type="button">Clear</button>
+  </div>
+  <p class="note warn" id="planWarn" hidden></p>
+  <div id="planApple" hidden></div>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="stops.js"></script>
@@ -162,6 +204,12 @@ try{ visited = JSON.parse(localStorage.getItem(LS_KEY)||'{}')||{}; }catch(e){ vi
 function isVisited(s){ return s.id in visited ? !!visited[s.id] : !!s.visited; }
 function setVisited(s,v){ visited[s.id]=v; try{ localStorage.setItem(LS_KEY,JSON.stringify(visited)); }catch(e){} }
 
+/* ---------- route selection (Plan a day) ---------- */
+var RK='tripmap.route.v1', route=[], planOn=false;
+try{ route=JSON.parse(localStorage.getItem(RK)||'[]')||[]; }catch(e){ route=[]; }
+function inRoute(id){ return route.indexOf(id)>=0; }
+function saveRoute(){ try{ localStorage.setItem(RK,JSON.stringify(route)); }catch(e){} }
+
 /* ---------- state ---------- */
 var cats = [], states = [];
 STOPS.forEach(function(s){ if(cats.indexOf(s.category)<0) cats.push(s.category); if(states.indexOf(s.state)<0) states.push(s.state); });
@@ -174,7 +222,7 @@ states.forEach(function(c){ activeStates[c]=true; });
 var map=null, markers={}, haveLeaflet = (typeof L!=='undefined');
 function pinIcon(s,sel){
   return L.divIcon({className:'', iconSize:sel?[30,30]:[22,22], iconAnchor:sel?[15,30]:[11,22], popupAnchor:[0,-24],
-    html:'<div class="pin'+(isVisited(s)?' visited':'')+(sel?' sel':'')+'" style="--c:'+color(s.category)+'"></div>'});
+    html:'<div class="pin'+(isVisited(s)?' visited':'')+(sel?' sel':'')+(inRoute(s.id)?' inroute':'')+'" style="--c:'+color(s.category)+'"></div>'});
 }
 function initMap(){
   if(!haveLeaflet){ document.getElementById('map').innerHTML='<p class="empty">Map library could not load (offline?). The list still works.</p>'; return; }
@@ -184,7 +232,8 @@ function initMap(){
     .addTo(map).bindPopup('<b>'+esc(HOME.name)+'</b><br>Start point');
   STOPS.forEach(function(s){
     var m = L.marker([s.lat,s.lon],{icon:pinIcon(s,false),title:s.name});
-    m.bindPopup('<b>'+esc(s.name)+'</b><br>'+esc(s.town||'')+'<br>'+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':''));
+    m.bindPopup(function(){ return '<b>'+esc(s.name)+'</b><br>'+esc(s.town||'')+'<br>'+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':'')+
+      (planOn?'<br><label class="addroute" style="display:flex"><input type="checkbox" class="rchk" data-id="'+esc(s.id)+'" '+(inRoute(s.id)?'checked':'')+'> Add to route</label>':''); });
     m.on('click',function(){ select(s.id,{fromMap:true}); });
     markers[s.id]=m;
   });
@@ -220,7 +269,7 @@ function filtered(){
 /* ---------- rendering ---------- */
 function card(s){
   var c=color(s.category), unver=(s.hours==null||s.cost==null);
-  var h='<article id="card-'+esc(s.id)+'" data-id="'+esc(s.id)+'" class="'+(isVisited(s)?'visited ':'')+(s.id===selectedId?'sel':'')+'" style="--c:'+c+'">';
+  var h='<article id="card-'+esc(s.id)+'" data-id="'+esc(s.id)+'" class="'+(isVisited(s)?'visited ':'')+(inRoute(s.id)?'inroute ':'')+(s.id===selectedId?'sel':'')+'" style="--c:'+c+'">';
   h+='<div class="top"><div><h2>'+esc(s.name)+'</h2><div class="town">'+esc(s.town||'')+'</div></div></div>';
   h+='<div class="badges"><span class="badge drive" title="'+(s.drive_source==='osrm'?'Driving time via OSRM':'Rough estimate (OSRM unavailable)')+'">🚗 '+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':'')+'</span>';
   h+='<span class="badge cat">'+esc(s.category)+'</span><span class="badge">'+esc(s.state)+'</span>';
@@ -244,6 +293,7 @@ function card(s){
   h+='</div>';
   h+='<div class="btns"><a class="btn" href="'+esc(gmaps(s))+'" target="_blank" rel="noopener">Google Maps</a>'+
      '<a class="btn apple" href="'+esc(amaps(s))+'" target="_blank" rel="noopener">Apple Maps</a>'+
+     '<label class="addroute"><input type="checkbox" class="rchk" '+(inRoute(s.id)?'checked':'')+'> Add to route</label>'+
      '<label class="vis"><input type="checkbox" class="vchk" '+(isVisited(s)?'checked':'')+'> Visited</label></div>';
   return h+'</article>';
 }
@@ -310,6 +360,61 @@ document.getElementById('list').addEventListener('click',function(e){
 document.getElementById('q').addEventListener('input',render);
 document.getElementById('sort').addEventListener('change',render);
 
+/* ---------- plan a day ---------- */
+function routeStops(){
+  var out=route.map(function(id){return STOPS.filter(function(s){return s.id===id;})[0];}).filter(Boolean);
+  out.sort(function(a,b){ var av=a.drive_minutes==null?1e9:a.drive_minutes, bv=b.drive_minutes==null?1e9:b.drive_minutes; return av-bv || a.name.localeCompare(b.name); });
+  return out;
+}
+var MAX_WP=9;
+function googleRouteUrl(list){
+  var use=list.slice(0,MAX_WP+1), dest=use[use.length-1], wps=use.slice(0,-1);
+  var u='https://www.google.com/maps/dir/?api=1&origin=North+Augusta,+SC&destination='+dest.lat+','+dest.lon;
+  if(wps.length) u+='&waypoints='+wps.map(function(s){return s.lat+','+s.lon;}).join('%7C');
+  return u+'&travelmode=driving';
+}
+function appleRouteUrl(list){ return 'https://maps.apple.com/?saddr=North+Augusta,+SC&daddr='+list[0].lat+','+list[0].lon+'&dirflg=d'; }
+function refreshPlan(){
+  var list=routeStops(), n=list.length;
+  document.getElementById('planCount').textContent=n;
+  document.getElementById('gRoute').disabled=!n; document.getElementById('aRoute').disabled=!n; document.getElementById('planClear').disabled=!n;
+  var w=document.getElementById('planWarn');
+  if(n>MAX_WP+1){ w.hidden=false; w.textContent='Google Maps allows 9 waypoints + destination (10 stops). Only the first 10 by drive time will be used — remove '+(n-MAX_WP-1)+'.'; } else { w.hidden=true; w.textContent=''; }
+}
+function syncRouteUI(){
+  var cards=document.querySelectorAll('article');
+  for(var i=0;i<cards.length;i++){ var id=cards[i].getAttribute('data-id'), on=inRoute(id); cards[i].classList.toggle('inroute',on); var c=cards[i].querySelector('.rchk'); if(c) c.checked=on; }
+  if(map) STOPS.forEach(function(s){ if(map.hasLayer(markers[s.id])) markers[s.id].setIcon(pinIcon(s,s.id===selectedId)); });
+  refreshPlan();
+}
+function setRoute(id,on){
+  var i=route.indexOf(id);
+  if(on&&i<0) route.push(id); if(!on&&i>=0) route.splice(i,1);
+  saveRoute(); syncRouteUI();
+}
+document.addEventListener('change',function(e){
+  var c=e.target.closest&&e.target.closest('.rchk'); if(!c) return;
+  var id=c.getAttribute('data-id')||(c.closest('article')||{getAttribute:function(){}}).getAttribute('data-id');
+  if(id) setRoute(id,c.checked);
+});
+document.getElementById('planBtn').addEventListener('click',function(){
+  planOn=!planOn; document.body.classList.toggle('plan',planOn); this.setAttribute('aria-pressed',planOn);
+  document.getElementById('planApple').hidden=true; refreshPlan();
+});
+document.getElementById('planClear').addEventListener('click',function(){ route=[]; saveRoute(); document.getElementById('planApple').hidden=true; syncRouteUI(); });
+document.getElementById('gRoute').addEventListener('click',function(){
+  var l=routeStops(); if(l.length) window.open(googleRouteUrl(l),'_blank','noopener');
+});
+document.getElementById('aRoute').addEventListener('click',function(){
+  var l=routeStops(); if(!l.length) return;
+  var box=document.getElementById('planApple'), h='<p class="note">Apple Maps: opens first stop; remaining stops listed below</p>';
+  h+='<ol>'+l.map(function(s){ return '<li><a href="'+esc(amaps(s))+'" target="_blank" rel="noopener">'+esc(s.name)+'</a> · '+fmtMin(s.drive_minutes)+'</li>'; }).join('')+'</ol>';
+  box.innerHTML=h; box.hidden=false;
+  window.open(appleRouteUrl(l),'_blank','noopener');
+});
+window.routeUrls=function(){ var l=routeStops(); return l.length?{google:googleRouteUrl(l),apple:appleRouteUrl(l),ids:l.map(function(s){return s.id;})}:null; };
+window.setRoute=setRoute;
+
 /* ---------- export ---------- */
 function xesc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function plainDesc(s){
@@ -352,14 +457,28 @@ function download(name,mime,text){
   a.href=url; a.download=name; document.body.appendChild(a); a.click();
   setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); },500);
 }
-function downloadKML(){ download('north-augusta-trips.kml','application/vnd.google-earth.kml+xml',buildKML()); }
-function downloadGPX(){ download('north-augusta-trips.gpx','application/gpx+xml',buildGPX()); }
+function shareOrDownload(name,mime,text){
+  try{
+    if(navigator.canShare && window.File){
+      var f=new File([text],name,{type:mime});
+      if(navigator.canShare({files:[f]})){
+        return navigator.share({files:[f],title:'Road Trips from North Augusta'}).catch(function(err){
+          if(err && err.name==='AbortError') return;  // user closed the share sheet
+          download(name,mime,text);
+        });
+      }
+    }
+  }catch(e){}
+  download(name,mime,text);
+}
+function downloadKML(){ shareOrDownload('north-augusta-trips.kml','application/vnd.google-earth.kml+xml',buildKML()); }
+function downloadGPX(){ shareOrDownload('north-augusta-trips.gpx','application/gpx+xml',buildGPX()); }
 document.getElementById('dlKml').addEventListener('click',downloadKML);
 document.getElementById('dlGpx').addEventListener('click',downloadGPX);
 window.buildKML=buildKML; window.buildGPX=buildGPX; window.downloadKML=downloadKML; window.downloadGPX=downloadGPX;
 
 /* ---------- go ---------- */
-buildChips(); initMap(); render();
+buildChips(); initMap(); render(); refreshPlan();
 })();
 </script>
 </body>
