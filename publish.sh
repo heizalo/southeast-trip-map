@@ -15,6 +15,8 @@ trap cleanup EXIT
 # repo-local git identity (idempotent)
 git config --local user.name heizalo
 git config --local user.email heizalo@users.noreply.github.com
+# push auth via gh keyring login (no interactive prompt)
+git config --local --replace-all credential.helper ''; git config --local --add credential.helper "!$HOME/.local/bin/gh auth git-credential"
 
 # 1. headless verify
 python3 -m http.server $PORT >/dev/null 2>&1 & PIDS+=($!)
