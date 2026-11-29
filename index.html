@@ -52,6 +52,7 @@ article h2{font-family:var(--serif);font-size:1.12rem;line-height:1.25;margin:0}
 .badge.cat{color:#fff;background:var(--c)}
 .badge.warn{background:#fde9c0;color:#8a5a00}
 .badge.est{background:#eee;color:#666;font-weight:400}
+.badge.ev{background:#e8f3ff;color:#174a8c}
 .desc{font-size:.9rem;line-height:1.45;margin:.5rem 0 0}
 .more{display:none;margin-top:.6rem}
 article.sel .more{display:block}
@@ -148,6 +149,9 @@ body.plan #side{padding-bottom:7rem}
             <option value="dist">Distance</option>
             <option value="name">Name</option>
           </select>
+        </label>
+        <label title="Charges needed for the round trip, assuming you leave home full">⚡ EV range
+          <input id="evRange" type="number" min="50" max="600" step="10" value="200" style="width:5em"> mi
         </label>
       </div>
     </div>
@@ -267,11 +271,15 @@ function filtered(){
 }
 
 /* ---------- rendering ---------- */
+function evRange(){ var v=parseInt(localStorage.getItem('tripmap.evRange')||'200',10); return (v>0?v:200); }
+/* charges needed en route for home->stop->home, starting full: ceil(roundTrip/range)-1, min 0 */
+function evCharges(s){ return Math.max(0, Math.ceil((2*s.drive_miles)/evRange())-1); }
 function card(s){
   var c=color(s.category), unver=(s.hours==null||s.cost==null);
   var h='<article id="card-'+esc(s.id)+'" data-id="'+esc(s.id)+'" class="'+(isVisited(s)?'visited ':'')+(inRoute(s.id)?'inroute ':'')+(s.id===selectedId?'sel':'')+'" style="--c:'+c+'">';
   h+='<div class="top"><div><h2>'+esc(s.name)+'</h2><div class="town">'+esc(s.town||'')+'</div></div></div>';
   h+='<div class="badges"><span class="badge drive" title="'+(s.drive_source==='osrm'?'Driving time via OSRM':'Rough estimate (OSRM unavailable)')+'">🚗 '+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':'')+'</span>';
+  if(s.drive_miles!=null){ var ev=evCharges(s); h+='<span class="badge ev" title="Round trip '+Math.round(2*s.drive_miles)+' mi at '+evRange()+' mi per charge, leaving home full">⚡ '+(ev===0?'no charge':ev+' charge'+(ev>1?'s':''))+' · RT '+Math.round(2*s.drive_miles)+' mi</span>'; }
   h+='<span class="badge cat">'+esc(s.category)+'</span><span class="badge">'+esc(s.state)+'</span>';
   if(s.drive_source && s.drive_source!=='osrm') h+='<span class="badge est">estimate</span>';
   if(unver) h+='<span class="badge warn" title="'+(s.hours==null?'hours ':'')+(s.hours==null&&s.cost==null?'and ':'')+(s.cost==null?'cost ':'')+'not found">⚠ unverified</span>';
@@ -478,7 +486,8 @@ document.getElementById('dlGpx').addEventListener('click',downloadGPX);
 window.buildKML=buildKML; window.buildGPX=buildGPX; window.downloadKML=downloadKML; window.downloadGPX=downloadGPX;
 
 /* ---------- go ---------- */
-buildChips(); initMap(); render(); refreshPlan();
+buildChips(); initMap(); render();
+(function(){ var i=document.getElementById('evRange'); if(!i) return; i.value=evRange(); i.addEventListener('change',function(){ var v=parseInt(i.value,10); if(v>0){ localStorage.setItem('tripmap.evRange',String(v)); render(); } }); })(); refreshPlan();
 })();
 </script>
 </body>
