@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T18:37:43-05:00",
+ "generated_at": "2026-11-30T07:17:36-05:00",
  "week_start": "2026-11-30",
  "week_end": "2026-12-06",
  "home": {
@@ -7,8 +7,8 @@
   "lon": -81.9651
  },
  "llm": {
-  "used": false,
-  "note": null
+  "used": true,
+  "note": "model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"
  },
  "events": [
   {
@@ -342,6 +342,37 @@
     }
    ],
    "id": "045ade1d96"
+  },
+  {
+   "title": "WINE DOWN WEDNESDAY",
+   "performer": null,
+   "date": "2026-12-02",
+   "start_time": "12:00",
+   "end_time": null,
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325219336",
+   "venue": "The Patio Bar and Grille",
+   "venue_city": "Augusta",
+   "description": "The workday is over, now it’s time to pour up and unwind! Join us every Wednesday at The Patio Bar & Grille for an evening of smooth vibes",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4465581,
+   "lon": -82.0131552,
+   "source_name": "Eventbrite — Augusta GA music",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 10,
+   "drive_miles": 5.4,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music",
+     "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325219336"
+    }
+   ],
+   "id": "4ed68a2b41"
   },
   {
    "title": "Live Music: Salt + Marrow Parlor Bar",
@@ -1323,37 +1354,6 @@
    "id": "da5e58c5a5"
   },
   {
-   "title": "SOLDOUT - Athens Inside/Out Reunion concert @ 40 Watt Club (Night 2)",
-   "performer": null,
-   "date": "2026-12-04",
-   "start_time": "19:00",
-   "end_time": null,
-   "category": "live music",
-   "genre": null,
-   "price": null,
-   "url": "https://www.eventbrite.com/e/soldout-athens-insideout-reunion-concert-40-watt-club-night-2-tickets-1998960242897",
-   "venue": "40 Watt Club",
-   "venue_city": "Athens",
-   "description": "Get ready to rock out with old friends at the ultimate Athens Inside/Out throwback reunion concert night 2 on Friday Dec 4th @ 40 Watt Club!",
-   "recurring": false,
-   "date_inferred": false,
-   "lat": 33.9581242,
-   "lon": -83.37989879999999,
-   "source_name": "Eventbrite — Augusta GA music",
-   "methods": [
-    "jsonld"
-   ],
-   "drive_minutes": 123,
-   "drive_miles": 99.8,
-   "urls": [
-    {
-     "name": "Eventbrite — Augusta GA music",
-     "url": "https://www.eventbrite.com/e/soldout-athens-insideout-reunion-concert-40-watt-club-night-2-tickets-1998960242897"
-    }
-   ],
-   "id": "620b47f741"
-  },
-  {
    "title": "Tommy Emmanuel @ Newberry Opera House",
    "performer": "Tommy Emmanuel",
    "date": "2026-12-04",
@@ -1591,41 +1591,6 @@
    "id": "dc91bf273a"
   },
   {
-   "title": "Loni Love @ William B. Bell Memorial Auditorium",
-   "performer": "Loni Love",
-   "date": "2026-12-04",
-   "start_time": "20:00",
-   "end_time": null,
-   "category": "comedy",
-   "genre": null,
-   "price": null,
-   "url": "https://www.bandsintown.com/e/1039792725-loni-love-at-william-b.-bell-memorial-auditorium?came_from=209",
-   "venue": "William B. Bell Memorial Auditorium",
-   "venue_city": "Augusta",
-   "description": "Loni Love",
-   "recurring": false,
-   "date_inferred": false,
-   "lat": 33.4715601,
-   "lon": -81.9659185,
-   "source_name": "Bandsintown Augusta",
-   "methods": [
-    "jsonld"
-   ],
-   "drive_minutes": 6,
-   "drive_miles": 2.8,
-   "urls": [
-    {
-     "name": "Bandsintown Augusta",
-     "url": "https://www.bandsintown.com/e/1039792725-loni-love-at-william-b.-bell-memorial-auditorium?came_from=209"
-    },
-    {
-     "name": "Bandsintown Augusta",
-     "url": "https://www.bandsintown.com/e/1039792996-martin-lawrence-at-william-b.-bell-memorial-auditorium?came_from=209"
-    }
-   ],
-   "id": "96e59828e6"
-  },
-  {
    "title": "Martin Lawrence - Augusta",
    "performer": "Martin Lawrence",
    "date": "2026-12-04",
@@ -1637,12 +1602,12 @@
    "url": "https://www.visitaugusta.com/events/events-this-weekend/",
    "venue": "Bell Auditorium",
    "venue_city": "Augusta",
-   "description": "Martin Lawrence, Loni Love, and Benji Brown at William B. Bell Auditorium, Augusta-Richmond County Civic Center at 2026-12-04T20:00:00-0500",
+   "description": "Martin Lawrence",
    "recurring": false,
    "date_inferred": false,
    "lat": 33.4712729,
    "lon": -81.9660715,
-   "source_name": "Visit Augusta events + Songkick Augusta metro + Bell Auditorium / Augusta Entertainment Complex",
+   "source_name": "Visit Augusta events + Bandsintown · Aiken + Songkick Augusta metro + Bell Auditorium / Augusta Entertainment Complex",
    "methods": [
     "jsonld",
     "text_datefirst",
@@ -1655,6 +1620,10 @@
     {
      "name": "Visit Augusta events",
      "url": "https://www.visitaugusta.com/events/events-this-weekend/"
+    },
+    {
+     "name": "Bandsintown · Aiken",
+     "url": "https://www.bandsintown.com/e/1039792996-martin-lawrence-at-the-bell-auditorium?came_from=209"
     },
     {
      "name": "Songkick Augusta metro",
@@ -1716,7 +1685,7 @@
    "date_inferred": false,
    "lat": 34.033151,
    "lon": -81.0910689,
-   "source_name": "Eventbrite — Augusta GA music",
+   "source_name": "Eventbrite — Augusta GA music p2",
    "methods": [
     "jsonld"
    ],
@@ -1724,7 +1693,7 @@
    "drive_miles": 65.4,
    "urls": [
     {
-     "name": "Eventbrite — Augusta GA music",
+     "name": "Eventbrite — Augusta GA music p2",
      "url": "https://www.eventbrite.com/e/motion-party-bossman-dlow-performing-live-tickets-2005511881023"
     }
    ],
@@ -2250,7 +2219,7 @@
    "date_inferred": false,
    "lat": 34.0329994,
    "lon": -81.0921942,
-   "source_name": "Eventbrite — Augusta GA music",
+   "source_name": "Eventbrite — Augusta GA music p2",
    "methods": [
     "jsonld"
    ],
@@ -2258,7 +2227,7 @@
    "drive_miles": 65.5,
    "urls": [
     {
-     "name": "Eventbrite — Augusta GA music",
+     "name": "Eventbrite — Augusta GA music p2",
      "url": "https://www.eventbrite.com/e/the-dirty-south-day-party-with-dj-b-lord-at-ekko-saturday-december-5th-tickets-2005397765701"
     }
    ],
@@ -2327,6 +2296,37 @@
     }
    ],
    "id": "72224dddb8"
+  },
+  {
+   "title": "CNBN of CSRA Scholarship Gala",
+   "performer": null,
+   "date": "2026-12-05",
+   "start_time": "18:00",
+   "end_time": "22:00",
+   "category": "fundraiser",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/cnbn-of-csra-scholarship-gala-tickets-2002685615587",
+   "venue": "Saint Paul's Church",
+   "venue_city": "Augusta",
+   "description": null,
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.47601760000001,
+   "lon": -81.9613332,
+   "source_name": "Eventbrite — North Augusta SC events",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 6,
+   "drive_miles": 2.5,
+   "urls": [
+    {
+     "name": "Eventbrite — North Augusta SC events",
+     "url": "https://www.eventbrite.com/e/cnbn-of-csra-scholarship-gala-tickets-2002685615587"
+    }
+   ],
+   "id": "aae95db913"
   },
   {
    "title": "Mercy's Well @ Midlands Gospel Singing Center",
@@ -2612,6 +2612,37 @@
    "id": "de520f6ed6"
   },
   {
+   "title": "Jewlz Brown @ Hemingway's Music Pub",
+   "performer": "Jewlz Brown",
+   "date": "2026-12-05",
+   "start_time": "20:00",
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.bandsintown.com/e/109216154-jewlz-brown-at-hemingway's-music-pub?came_from=209",
+   "venue": "Hemingway's Music Pub",
+   "venue_city": "Irmo",
+   "description": "Jewlz Brown",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0868633,
+   "lon": -81.18663700000002,
+   "source_name": "Bandsintown · Aiken",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 83,
+   "drive_miles": 65.1,
+   "urls": [
+    {
+     "name": "Bandsintown · Aiken",
+     "url": "https://www.bandsintown.com/e/109216154-jewlz-brown-at-hemingway's-music-pub?came_from=209"
+    }
+   ],
+   "id": "5923c5a6c9"
+  },
+  {
    "title": "Kenny George Band @ Miller Theater",
    "performer": "Kenny George Band",
    "date": "2026-12-05",
@@ -2748,7 +2779,7 @@
    "date_inferred": false,
    "lat": 33.9984379,
    "lon": -81.0353714,
-   "source_name": "Bandsintown · Columbia + The Senate (Columbia)",
+   "source_name": "Bandsintown · Aiken + The Senate (Columbia)",
    "methods": [
     "jsonld",
     "text_titledate"
@@ -2758,7 +2789,7 @@
    "drive_miles": 67.6,
    "urls": [
     {
-     "name": "Bandsintown · Columbia",
+     "name": "Bandsintown · Aiken",
      "url": "https://www.bandsintown.com/e/1040487142-patrick-davis-at-the-senate?came_from=209"
     },
     {
@@ -3502,6 +3533,37 @@
    "id": "8a872ddc66"
   },
   {
+   "title": "Prettier Than Matt @ Mt. Tabor Lutheran Church",
+   "performer": "Prettier Than Matt",
+   "date": "2026-12-06",
+   "start_time": "18:30",
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.bandsintown.com/e/109056287-prettier-than-matt-at-mt.-tabor-lutheran-church?came_from=209",
+   "venue": "Mt. Tabor Lutheran Church",
+   "venue_city": "West Columbia",
+   "description": "Prettier Than Matt",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.9881384,
+   "lon": -81.0688961,
+   "source_name": "Bandsintown · Columbia",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 80,
+   "drive_miles": 65.3,
+   "urls": [
+    {
+     "name": "Bandsintown · Columbia",
+     "url": "https://www.bandsintown.com/e/109056287-prettier-than-matt-at-mt.-tabor-lutheran-church?came_from=209"
+    }
+   ],
+   "id": "542eb9c884"
+  },
+  {
    "title": "The Nutcracker Tea",
    "performer": null,
    "date": "2026-12-06",
@@ -3845,8 +3907,8 @@
    "url": "https://www.eventbrite.com/d/ga--augusta/music/",
    "status": "ok",
    "http_code": 200,
-   "events_found": 4,
-   "dropped_offtopic": 2,
+   "events_found": 2,
+   "dropped_offtopic": 0,
    "dropped_unplaced": 0,
    "dropped_far": 0,
    "method": "jsonld",
@@ -3875,11 +3937,11 @@
    "name": "Eventbrite — North Augusta SC events",
    "type": "aggregator",
    "url": "https://www.eventbrite.com/d/sc--north-augusta/events/",
-   "status": "empty",
+   "status": "ok",
    "http_code": 200,
-   "events_found": 0,
+   "events_found": 1,
    "dropped_offtopic": 2,
-   "dropped_unplaced": 3,
+   "dropped_unplaced": 2,
    "dropped_far": 0,
    "method": "jsonld",
    "via": "curl",
@@ -3893,8 +3955,8 @@
    "url": "https://www.eventbrite.com/d/sc--aiken/music/",
    "status": "ok",
    "http_code": 200,
-   "events_found": 3,
-   "dropped_offtopic": 1,
+   "events_found": 2,
+   "dropped_offtopic": 0,
    "dropped_unplaced": 0,
    "dropped_far": 0,
    "method": "jsonld",
@@ -3957,9 +4019,9 @@
    "url": "https://www.bandsintown.com/c/augusta-ga",
    "status": "ok",
    "http_code": 200,
-   "events_found": 12,
+   "events_found": 10,
    "dropped_offtopic": 2,
-   "dropped_unplaced": 0,
+   "dropped_unplaced": 2,
    "dropped_far": 0,
    "method": "jsonld",
    "via": "browser",
@@ -3976,7 +4038,7 @@
    "events_found": 3,
    "dropped_offtopic": 0,
    "dropped_unplaced": 0,
-   "dropped_far": 6,
+   "dropped_far": 7,
    "method": "jsonld",
    "via": "browser",
    "reason": null,
@@ -4005,9 +4067,9 @@
    "url": "https://www.bandsintown.com/c/aiken-sc",
    "status": "ok",
    "http_code": 200,
-   "events_found": 32,
-   "dropped_offtopic": 1,
-   "dropped_unplaced": 0,
+   "events_found": 33,
+   "dropped_offtopic": 2,
+   "dropped_unplaced": 1,
    "dropped_far": 0,
    "method": "jsonld",
    "via": "browser",
@@ -4021,7 +4083,7 @@
    "url": "https://www.bandsintown.com/c/columbia-sc",
    "status": "ok",
    "http_code": 200,
-   "events_found": 28,
+   "events_found": 31,
    "dropped_offtopic": 1,
    "dropped_unplaced": 3,
    "dropped_far": 1,

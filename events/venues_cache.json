@@ -1478,5 +1478,55 @@
   "drive_minutes": 144,
   "drive_miles": 116.0,
   "tries": 1
+ },
+ "saint pauls church": {
+  "name": "Saint Paul's Church",
+  "lat": 33.47601760000001,
+  "lon": -81.9613332,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 6,
+  "drive_miles": 2.5,
+  "tries": 1
+ },
+ "the bell auditorium": {
+  "name": "The Bell Auditorium",
+  "lat": 33.471683,
+  "lon": -81.965904,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 6,
+  "drive_miles": 2.8,
+  "tries": 3
+ },
+ "copacabanas sports bar garden city": {
+  "name": "Copacabana's Sports Bar, Garden City",
+  "lat": 32.09468,
+  "lon": -81.14722,
+  "city": "Savannah",
+  "state": null,
+  "drive_minutes": 163,
+  "drive_miles": 121.7,
+  "tries": 1
+ },
+ "hemingways music pub": {
+  "name": "Hemingway's Music Pub",
+  "lat": 34.0868633,
+  "lon": -81.18663700000002,
+  "city": "Irmo",
+  "state": "SC",
+  "drive_minutes": 83,
+  "drive_miles": 65.1,
+  "tries": 2
+ },
+ "mt tabor lutheran church": {
+  "name": "Mt. Tabor Lutheran Church",
+  "lat": 33.9881384,
+  "lon": -81.0688961,
+  "city": "West Columbia",
+  "state": "SC",
+  "drive_minutes": 80,
+  "drive_miles": 65.3,
+  "tries": 1
  }
 }
