@@ -1558,5 +1558,45 @@ const STOPS = [
     "added_on": "2026-11-29",
     "photo": null,
     "photo_credit": null
+  },
+  {
+    "id": "samaria-farm-and-dairy",
+    "name": "Samaria Farm & Dairy",
+    "town": "Aiken, SC",
+    "state": "SC",
+    "address": "714 Wrights Mill Rd, Aiken, SC 29801",
+    "lat": 33.5673,
+    "lon": -81.6519,
+    "category": "Food & Drink",
+    "description": "Small family-run Grade A raw-milk dairy with an on-farm store: raw Jersey cow and goat milk, eggs, pasture-raised pork and poultry, beef, local honey, goat-milk soap and fudge, bread and SC Certified seasonal produce. Kids can see the cows, goats and other farm animals near the store.",
+    "highlights": [
+      "Raw Jersey milk and goat milk (bring a cooler)",
+      "Farm animals visible from the store yard",
+      "Pastured pork, poultry, eggs, honey, fudge",
+      "Seasonal peaches, corn, tomatoes, sweet potatoes"
+    ],
+    "hours": "Farm store Tue–Sat 8 am–1 pm, year-round (closed Sun–Mon)",
+    "cost": "Free to visit; pay for goods",
+    "website": "https://agriculture.sc.gov/roadside-market/samaria-farm-dairy-llc",
+    "phone": "(803) 645-5111",
+    "best_time": "Saturday morning early for best selection; summer for produce",
+    "tips": [
+      "Morning-only hours — plan it as a breakfast run",
+      "Pairs with Aiken (Solo Vino / The Backyard) or Senn-Sational lights in December"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 35,
+    "drive_miles": 22.0,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZPNHuG6QV",
+      "https://agriculture.sc.gov/roadside-market/samaria-farm-dairy-llc",
+      "https://www.farmallegiance.com/farms/samaria-farm-and-dairy-llc",
+      "https://www.realmilk.com/farm-directory/samaria-farm-dairy-llc"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
   }
 ];
