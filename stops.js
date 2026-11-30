@@ -1598,5 +1598,44 @@ const STOPS = [
     "added_on": "2026-11-30",
     "photo": null,
     "photo_credit": null
+  },
+  {
+    "id": "lights-on-the-loop",
+    "name": "Lights on the Loop",
+    "town": "Alpharetta, GA",
+    "state": "GA",
+    "address": "2500 Northwinds Pkwy, Alpharetta, GA 30009",
+    "lat": 34.0603,
+    "lon": -84.2857,
+    "category": "Event",
+    "description": "Free walk-through holiday light trail along a one-mile stretch of the Alpha Loop greenway between Northwinds Pkwy and Old Milton Pkwy, presented by the Alpha Loop Foundation. Lit nightly Dec 4, 2026 – Jan 4, 2027, 5:30–11 pm. Themed weekends add a Christmas village with booths in the 2500 Northwinds lot: Holiday Music Showcase (Dec 4–5, Alpharetta Symphony/City Band members and local musicians) and Pet-Friendly Weekend with 'Llamas on the Loop' (Dec 18–19).",
+    "highlights": [
+      "Free, one-mile lit stroll, every night of the season",
+      "Dec 4–5 Holiday Music Showcase (opening weekend)",
+      "Dec 18–19 Llamas on the Loop, pet-friendly",
+      "Christmas village booths on themed weekends"
+    ],
+    "hours": "Nightly 5:30–11 pm, Dec 4, 2026 – Jan 4, 2027",
+    "cost": "Free; free parking at 2500 and 2520 Northwinds Pkwy",
+    "website": "https://www.awesomealpharetta.com/lights-on-the-loop-2026",
+    "phone": null,
+    "best_time": "A themed weekend (Dec 4–5 music, Dec 18–19 llamas); weeknights for a quieter walk",
+    "tips": [
+      "Make a night of it: ice skating at Avalon, Elf'd UP at UP on the Roof, Miracle on Main Street pop-ups downtown",
+      "~2.5 h from home — pair with the Atlanta Christkindl Market already on the map"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 193,
+    "drive_miles": 169.5,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZTP3v3BGK",
+      "https://www.awesomealpharetta.com/lights-on-the-loop-2026",
+      "https://alpharettalist.com/blog/christmas-lights-near-alpharetta-ga-2026"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
   }
 ];
