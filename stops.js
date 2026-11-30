@@ -1556,11 +1556,7 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-29",
-    "photo": "photos/magnolia-cemetery.jpg",
-    "photo_credit": {
-      "author": "Gwringle",
-      "license": "CC BY-SA 3.0",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Pinched_Gut,_near_131_Broad_Street,_photographer_facing_NW.JPG"
-    }
+    "photo": null,
+    "photo_credit": null
   }
 ];
