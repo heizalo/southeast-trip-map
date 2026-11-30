@@ -145,10 +145,12 @@ body.tab-week #wside{display:block} body.tab-week #side{display:none} body.tab-w
 .ev .btn.info{background:var(--green)}
 .nothing{font-size:.85rem;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:.55rem .8rem;margin:.4rem 0}
 details.wkend{margin-top:1rem}details.wkend>summary{cursor:pointer;font-family:var(--serif);font-weight:700;padding:.4rem 0}
-.srcs{font-size:.78rem;margin-top:1.2rem;border-top:2px solid var(--line);padding-top:.6rem}
-.srcs table{width:100%;border-collapse:collapse}.srcs td{padding:.2rem .3rem;border-bottom:1px solid var(--line);vertical-align:top}
-.st{font-weight:700;font-size:.7rem;border-radius:5px;padding:.05rem .4rem;color:#fff;background:#999;text-transform:uppercase}
-.st.ok{background:var(--green)}.st.blocked,.st.error{background:#a33}.st.empty{background:#b58a2d}
+.srcs{font-size:.78rem;margin-top:1.2rem;border-top:2px solid var(--line);padding-top:.5rem}
+.srcs>summary{cursor:pointer;font-weight:700;color:var(--muted);list-style:none;padding:.2rem 0}.srcs>summary::-webkit-details-marker{display:none}
+.srcs ul{list-style:none;margin:.4rem 0 0;padding:0}.srcs li{padding:.2rem 0;border-bottom:1px solid var(--line);display:flex;gap:.5rem;justify-content:space-between;align-items:baseline}
+.srcs li .nm{min-width:0}.srcs li .res{color:var(--muted);text-align:right;flex:none;max-width:55%}.srcs li.hasev .res{color:var(--green);font-weight:700}
+.srcs h4{margin:.7rem 0 .1rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.band{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:.7rem 0 -.2rem}
 .evpin{width:18px;height:18px;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);background:var(--c);border-radius:3px}
 .evpin.sel{width:24px;height:24px;box-shadow:0 0 0 3px var(--accent),0 2px 8px rgba(0,0,0,.5)}
 body.tab-week .legend{display:none}
@@ -203,12 +205,12 @@ body.tab-week .legend{display:none}
     <div class="controls">
       <div class="row" id="wCat"><span class="lbl">Category</span></div>
       <div class="row" id="wCity"><span class="lbl">City</span></div>
-      <div class="row" id="wTime"><span class="lbl">Drive time</span></div>
+      <div class="row" id="wNear"><span class="lbl">Near me</span></div>
       <div class="sortrow"><span><span id="wCount">0</span> events</span></div>
     </div>
     <div id="wDays"></div>
     <details class="wkend" id="wWeekend"><summary>Saturday &amp; Sunday <span id="wWkCount"></span></summary><div id="wWkDays"></div></details>
-    <div class="srcs"><b>Sources</b> <span id="wSrcSum"></span><div id="wSrc"></div></div>
+    <details class="srcs" id="wScan"><summary id="wScanSum">Scan report ▾</summary><div id="wSrc"></div></details>
     <footer>Auto-scanned from public venue &amp; calendar pages — dates/times can be wrong, check the link before driving</footer>
   </section>
   <section id="mapwrap">
@@ -1666,6 +1668,50 @@ const STOPS = [
       "license": "CC BY 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Lover%27s_Leap_at_Rock_City_from_the_Observation_Deck.png"
     }
+  },
+  {
+    "id": "whiteside-mountain",
+    "name": "Whiteside Mountain",
+    "town": "Highlands, NC",
+    "state": "NC",
+    "address": "Whiteside Mountain Rd (off US-64 between Highlands and Cashiers), Highlands, NC 28741",
+    "lat": 35.0809,
+    "lon": -83.1382,
+    "category": "Hike/Nature",
+    "description": "4,930-ft landmark on the Eastern Continental Divide in Nantahala National Forest with 750-ft sheer cliffs — the tallest bare rock face east of the Rockies. The 2-mile loop climbs a wide old road to the summit ridge, then follows a cable-railed cliff edge with view after view east, south and west. Famous sunrise spot; the TikTok hike was a dawn start.",
+    "highlights": [
+      "Go counterclockwise (right at the fork) to reach the first overlook sooner",
+      "Several cliff-edge overlooks along the top — keep going past the first",
+      "Sunrise over the Blue Ridge; peregrine falcons nest on the cliffs",
+      "'Standing on a Pluton' geology signs along the ridge"
+    ],
+    "hours": "Dawn to dusk; day-use trailhead. Lot fills early near holidays and fall weekends",
+    "cost": "$3 per vehicle day pass (pay on site by license plate or buy ahead on recreation.gov)",
+    "website": "https://www.fs.usda.gov/r08/northcarolina/recreation/whiteside-mountain",
+    "phone": "(828) 524-6441",
+    "best_time": "Early morning (sunrise) weekdays; October for fall color. Cliff edges are slick with rain/ice",
+    "tips": [
+      "Whiteside Mountain Rd is tight and narrow — drive slow",
+      "Pairs with Highlands/Cashiers waterfalls (Dry Falls, Bridal Veil) and is ~1 h from Caesars Head already on the map",
+      "Cold and windy on top even in summer; headlamp for a sunrise start"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 246,
+    "drive_miles": 183.9,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZPNHB7765",
+      "https://www.recreation.gov/activitypass/1c8a73a2-5429-11eb-b7f8-9297c1168129",
+      "https://ashevilletrails.com/cashiers-highlands-nc/whiteside-mountain-trail/"
+    ],
+    "visited": false,
+    "added_on": "2026-11-29",
+    "photo": "photos/whiteside-mountain.jpg",
+    "photo_credit": {
+      "author": "U.S. Department of Agriculture",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Whiteside_Mountain_North_Carolina_USDA.jpg"
+    }
   }
 ];
 
@@ -1998,8 +2044,8 @@ buildChips(); initMap(); render();
 (function(){
 'use strict';
 var tm=window.__tm, esc=tm.esc, W=null, wmap=null, layer=null, wmarkers={}, selId=null;
-var CC={'live music':'#c0392b','brewery event':'#d68910','festival':'#8e44ad','theater/concert':'#1e6fa8','fundraiser':'#2e7d32','other':'#777'};
-var CAT_ICON={'live music':'🎸','brewery event':'🍺','festival':'🎪','theater/concert':'🎭','fundraiser':'🤝','other':'📌'};
+var CC={'live music':'#c0392b','brewery event':'#d68910','market/festival':'#8e44ad','festival':'#8e44ad','theater/concert':'#1e6fa8','comedy':'#16a085','fundraiser':'#2e7d32','other':'#777'};
+var CAT_ICON={'live music':'🎸','brewery event':'🍺','market/festival':'🎪','festival':'🎪','theater/concert':'🎭','comedy':'🎤','fundraiser':'🤝','other':'📌'};
 var fCat={}, fCity={}, tKey='all', loaded=false;
 var DAYN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
@@ -2010,9 +2056,12 @@ function su(u){ return /^https?:\/\//i.test(u||'')?u:null; }
 function host(u){ try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return u;} }
 function gm(e){ var d=(e.lat!=null)?e.lat+','+e.lon:encodeURIComponent([e.venue,e.venue_city,'SC/GA'].filter(Boolean).join(' ')); return 'https://www.google.com/maps/dir/?api=1&origin=North+Augusta,+SC&destination='+d+'&travelmode=driving'; }
 function am(e){ var d=(e.lat!=null)?e.lat+','+e.lon:encodeURIComponent([e.venue,e.venue_city].filter(Boolean).join(' ')); return 'https://maps.apple.com/?saddr=North+Augusta,+SC&daddr='+d+'&dirflg=d'; }
-function cityOf(e){ return e.venue_city||'Unknown'; }
-var TT=[{k:'all',l:'Any',f:function(){return true;}},{k:'30',l:'Under 30 min',f:function(m){return m!=null&&m<30;}},{k:'60',l:'Under 1 h',f:function(m){return m!=null&&m<60;}}];
-function vis(e){ if(fCat[e.category]===false||fCity[cityOf(e)]===false) return false; return TT.filter(function(t){return t.k===tKey;})[0].f(e.drive_minutes); }
+function cityOf(e){ return e.venue_city||null; }
+function miles(e){ if(e.drive_miles!=null) return e.drive_miles; if(e.lat==null) return null; var r=Math.PI/180,a=tm.home.lat*r,b=e.lat*r,dl=(e.lon-tm.home.lon)*r; var x=Math.sin((b-a)/2)*Math.sin((b-a)/2)+Math.cos(a)*Math.cos(b)*Math.sin(dl/2)*Math.sin(dl/2); return 3958.8*2*Math.asin(Math.sqrt(x))*1.25; }
+var BANDS=[{max:20,l:'Near · within 20 mi'},{max:50,l:'20–50 mi'},{max:1e9,l:'Farther out'},{max:null,l:'Distance unknown'}];
+function band(e){ var m=miles(e); if(m==null) return 3; return m<=20?0:m<=50?1:2; }
+var TT=[{k:'20mi',l:'≤ 20 mi',f:function(e){ var m=miles(e); return m!=null&&m<=20; }},{k:'45min',l:'≤ 45 min',f:function(e){ return e.drive_minutes!=null&&e.drive_minutes<=45; }},{k:'all',l:'All',f:function(){return true;}}];
+function vis(e){ var c=cityOf(e); if(fCat[e.category]===false||(c&&fCity[c]===false)) return false; return TT.filter(function(t){return t.k===tKey;})[0].f(e); }
 function card(e){
   var c=CC[e.category]||'#777', h='<article class="ev'+(e.id===selId?' sel':'')+'" id="ev-'+esc(e.id)+'" data-id="'+esc(e.id)+'" style="--c:'+c+'">';
   h+='<div class="when">'+(e.start_time?t12(e.start_time)+(e.end_time?' – '+t12(e.end_time):''):'time not listed')+(e.recurring?' · recurring':'')+(e.date_inferred&&!e.recurring?' · <span title="year/day inferred from the listing">date inferred</span>':'')+'</div>';
@@ -2029,17 +2078,21 @@ function card(e){
      '<a class="btn" href="'+esc(gm(e))+'" target="_blank" rel="noopener">Google Maps</a><a class="btn apple" href="'+esc(am(e))+'" target="_blank" rel="noopener">Apple Maps</a></div>';
   return h+'</article>';
 }
-function daySec(d,evs,nsrc){
+function byDist(a,b){ var x=miles(a),y=miles(b); x=x==null?1e9:x; y=y==null?1e9:y; return (x-y)||((a.start_time||'99')<(b.start_time||'99')?-1:1); }
+function daySec(d,evs){
   var h='<div class="day">'+DAYN[(d.getDay()+6)%7]+' <small>'+nice(d)+'</small></div>';
-  h+= evs.length? evs.map(card).join('') : '<div class="nothing">Nothing found — sources checked: '+nsrc+'</div>';
+  if(!evs.length) return h+'<div class="nothing">Nothing listed for this day'+(tKey!=='all'?' within this distance':'')+'.</div>';
+  var bs=[[],[],[],[]]; evs.slice().sort(byDist).forEach(function(e){ bs[band(e)].push(e); });
+  var used=bs.filter(function(b){return b.length;}).length;
+  bs.forEach(function(b,i){ if(!b.length) return; if(used>1) h+='<div class="band">'+BANDS[i].l+'</div>'; h+=b.map(card).join(''); });
   return h;
 }
 function wrender(){
   if(!W) return;
-  var ws=pd(W.week_start), all=W.events.filter(vis), nsrc=W.sources.filter(function(s){return s.status!=='blocked'&&s.status!=='skipped';}).length;
+  var ws=pd(W.week_start), all=W.events.filter(vis);
   var wk='',we='',nwe=0;
   for(var i=0;i<7;i++){ var d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i), evs=all.filter(function(e){return e.date===ymd(d);});
-    if(i<5) wk+=daySec(d,evs,nsrc); else { we+=daySec(d,evs,nsrc); nwe+=evs.length; } }
+    if(i<5) wk+=daySec(d,evs); else { we+=daySec(d,evs); nwe+=evs.length; } }
   document.getElementById('wDays').innerHTML=wk; document.getElementById('wWkDays').innerHTML=we;
   document.getElementById('wWkCount').textContent='('+nwe+')';
   document.getElementById('wCount').textContent=all.length;
@@ -2056,16 +2109,31 @@ function sel(id,fromMap){
 }
 document.getElementById('wside').addEventListener('click',function(e){ if(e.target.closest('a')) return; var a=e.target.closest('.ev'); if(a) sel(a.getAttribute('data-id')); });
 function build(){
-  var cats=[],cities=[]; W.events.forEach(function(e){ if(cats.indexOf(e.category)<0) cats.push(e.category); if(cities.indexOf(cityOf(e))<0) cities.push(cityOf(e)); }); cities.sort();
-  var cc=document.getElementById('wCat'), ci=document.getElementById('wCity'), tc=document.getElementById('wTime');
+  var cats=[],cities=[]; W.events.forEach(function(e){ if(cats.indexOf(e.category)<0) cats.push(e.category); var c=cityOf(e); if(c&&cities.indexOf(c)<0) cities.push(c); }); cities.sort();
+  var cc=document.getElementById('wCat'), ci=document.getElementById('wCity'), tc=document.getElementById('wNear');
   cats.forEach(function(c){ tm.chip(cc,c,true,function(b){ fCat[c]=fCat[c]===false; b.setAttribute('aria-pressed',fCat[c]!==false); wrender(); },CC[c]||'#777'); });
   cities.forEach(function(c){ tm.chip(ci,c,true,function(b){ fCity[c]=fCity[c]===false; b.setAttribute('aria-pressed',fCity[c]!==false); wrender(); }); });
   var tb=[]; TT.forEach(function(t){ tb.push(tm.chip(tc,t.l,t.k===tKey,function(){ tKey=t.k; tb.forEach(function(x,i){x.setAttribute('aria-pressed',TT[i].k===tKey);}); wrender(); })); });
   document.getElementById('wkRange').textContent='This Week · '+nice(pd(W.week_start))+' – '+nice(pd(W.week_end))+', '+pd(W.week_end).getFullYear();
   var g=new Date(W.generated_at); document.getElementById('wkUpd').textContent='updated '+(isNaN(g)?W.generated_at:g.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))+' · '+W.events.length+' events found';
-  var ok=W.sources.filter(function(s){return s.status==='ok';}).length;
-  document.getElementById('wSrcSum').textContent='— '+ok+' of '+W.sources.length+' returned events'+(W.llm&&W.llm.used?' (some read by a local AI model)':'');
-  document.getElementById('wSrc').innerHTML='<table>'+W.sources.map(function(s){ return '<tr><td><span class="st '+esc(s.status)+'">'+esc(s.status)+'</span></td><td>'+(su(s.url)?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>':esc(s.name))+'</td><td>'+(s.events_found||0)+' ev'+(s.http_code?' · HTTP '+esc(Array.isArray(s.http_code)?s.http_code.join('/'):s.http_code):'')+(s.note?'<br><span style="color:var(--muted)">'+esc(s.note)+'</span>':'')+'</td></tr>'; }).join('')+'</table>';
+  scanReport();
+}
+function scanReport(){
+  var S=W.sources, g=new Date(W.generated_at), ds=isNaN(g)?'':g.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  function kind(s){ return s.status==='ok'?'ev':s.status==='empty'?'none':s.status==='skipped'?'skip':'down'; }
+  var n={ev:0,none:0,skip:0,down:0}; S.forEach(function(s){ n[kind(s)]++; });
+  var scanned=S.length-n.skip;
+  var sum='Scanned '+scanned+' sources on '+ds+': '+n.ev+' with events, '+n.none+' nothing this week, '+n.down+' unreachable'+(n.skip?' (+'+n.skip+' skipped)':'');
+  document.getElementById('wScanSum').innerHTML='Scan report ▾ <span style="font-weight:400">· '+esc(sum)+'</span>';
+  function row(s){
+    var k=kind(s), res=k==='ev'?s.events_found+' event'+(s.events_found===1?'':'s'):k==='none'?'nothing this week':k==='skip'?'skipped: '+(s.reason||'not scanned'):'unreachable';
+    return '<li class="'+(k==='ev'?'hasev':'')+'"><span class="nm">'+(su(s.url)?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>':esc(s.name))+(s.via==='browser'?' <span title="read with a headless browser">🌐</span>':'')+'</span><span class="res">'+esc(res)+'</span></li>';
+  }
+  var order=[['ev','With events'],['none','Nothing this week'],['down','Unreachable'],['skip','Skipped']], h='';
+  order.forEach(function(o){ var rs=S.filter(function(s){return kind(s)===o[0];}); if(rs.length) h+='<h4>'+o[1]+' ('+rs.length+')</h4><ul>'+rs.map(row).join('')+'</ul>'; });
+  var dr=W.dropped_sources||[]; if(dr.length) h+='<h4>Retired ('+dr.length+')</h4><ul>'+dr.map(function(d){ return '<li><span class="nm">'+esc(d.name)+'</span><span class="res">'+esc(d.reason)+'</span></li>'; }).join('')+'</ul>';
+  h+='<p style="color:var(--muted);margin:.5rem 0 0">🌐 = read with a headless browser (JS-rendered or bot-walled page). Public pages only; no logins, no captchas.'+(W.llm&&W.llm.used?' Some pages were read by a local AI model.':'')+'</p>';
+  document.getElementById('wSrc').innerHTML=h;
 }
 function loadData(cb){
   function done(d){ W=d; cb(); }

@@ -1435,5 +1435,49 @@ const STOPS = [
       "license": "CC BY 4.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Lover%27s_Leap_at_Rock_City_from_the_Observation_Deck.png"
     }
+  },
+  {
+    "id": "whiteside-mountain",
+    "name": "Whiteside Mountain",
+    "town": "Highlands, NC",
+    "state": "NC",
+    "address": "Whiteside Mountain Rd (off US-64 between Highlands and Cashiers), Highlands, NC 28741",
+    "lat": 35.0809,
+    "lon": -83.1382,
+    "category": "Hike/Nature",
+    "description": "4,930-ft landmark on the Eastern Continental Divide in Nantahala National Forest with 750-ft sheer cliffs — the tallest bare rock face east of the Rockies. The 2-mile loop climbs a wide old road to the summit ridge, then follows a cable-railed cliff edge with view after view east, south and west. Famous sunrise spot; the TikTok hike was a dawn start.",
+    "highlights": [
+      "Go counterclockwise (right at the fork) to reach the first overlook sooner",
+      "Several cliff-edge overlooks along the top — keep going past the first",
+      "Sunrise over the Blue Ridge; peregrine falcons nest on the cliffs",
+      "'Standing on a Pluton' geology signs along the ridge"
+    ],
+    "hours": "Dawn to dusk; day-use trailhead. Lot fills early near holidays and fall weekends",
+    "cost": "$3 per vehicle day pass (pay on site by license plate or buy ahead on recreation.gov)",
+    "website": "https://www.fs.usda.gov/r08/northcarolina/recreation/whiteside-mountain",
+    "phone": "(828) 524-6441",
+    "best_time": "Early morning (sunrise) weekdays; October for fall color. Cliff edges are slick with rain/ice",
+    "tips": [
+      "Whiteside Mountain Rd is tight and narrow — drive slow",
+      "Pairs with Highlands/Cashiers waterfalls (Dry Falls, Bridal Veil) and is ~1 h from Caesars Head already on the map",
+      "Cold and windy on top even in summer; headlamp for a sunrise start"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 246,
+    "drive_miles": 183.9,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZPNHB7765",
+      "https://www.recreation.gov/activitypass/1c8a73a2-5429-11eb-b7f8-9297c1168129",
+      "https://ashevilletrails.com/cashiers-highlands-nc/whiteside-mountain-trail/"
+    ],
+    "visited": false,
+    "added_on": "2026-11-29",
+    "photo": "photos/whiteside-mountain.jpg",
+    "photo_credit": {
+      "author": "U.S. Department of Agriculture",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Whiteside_Mountain_North_Carolina_USDA.jpg"
+    }
   }
 ];
