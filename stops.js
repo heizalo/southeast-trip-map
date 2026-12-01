@@ -1681,5 +1681,87 @@ const STOPS = [
       "license": "CC BY-SA 3.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Mountain_Chattahoochee_Forest_Georgia_-_panoramio.jpg"
     }
+  },
+  {
+    "id": "ruby-falls",
+    "name": "Ruby Falls",
+    "town": "Chattanooga, TN",
+    "state": "TN",
+    "address": "1720 Scenic Hwy, Chattanooga, TN 37409",
+    "lat": 35.019,
+    "lon": -85.3395,
+    "category": "Hike/Nature",
+    "description": "145-ft underground waterfall 1,120 ft inside Lookout Mountain, discovered in 1928. Guided Cave Walk: 260-ft elevator down, then just under a mile round trip through the cavern past formations to the lit falls (light show at the end). Castle-style entrance building with the Lookout Mountain Tower overlook and Castle Cafe. Holiday decor and cozy cafe moments in the TikTok.",
+    "highlights": [
+      "145-ft waterfall deep inside the mountain",
+      "Guided Cave Walk ~60–90 min, easy",
+      "Lookout Mountain Tower overlook of Chattanooga",
+      "Castle Cafe; seasonal Lantern Tours and holiday decor"
+    ],
+    "hours": "Daily 8 am–8 pm (seasonal variations; last tour ~1 h before close)",
+    "cost": "Cave Walk adult $29.95, child 3–12 $19.95, senior $28.95; Lantern/Extreme tours up to $42.95. Timed tickets — buy ahead at rubyfalls.com",
+    "website": "https://www.rubyfalls.com/",
+    "phone": "(423) 821-2544",
+    "best_time": "First tours of the morning or evening slots to avoid lines; cave is 60°F year-round",
+    "tips": [
+      "Same mountain as Rock City Gardens (already on the map) — combo tickets exist; do both plus Incline Railway in one day",
+      "Cave is wet and 60°F; closed-toe shoes"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 302,
+    "drive_miles": 267.0,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZPNxGHJrc",
+      "https://www.rubyfalls.com/tickets/",
+      "https://www.rubyfalls.com/plan-your-visit/"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": "photos/ruby-falls.jpg",
+    "photo_credit": {
+      "author": "Oydman (talk)",
+      "license": "CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RubyExt2.JPG"
+    }
+  },
+  {
+    "id": "garden-lights-holiday-nights-atlanta-botanical-garden",
+    "name": "Garden Lights, Holiday Nights (Atlanta Botanical Garden)",
+    "town": "Atlanta, GA",
+    "state": "GA",
+    "address": "1345 Piedmont Ave NE, Atlanta, GA 30309",
+    "lat": 33.79,
+    "lon": -84.3729,
+    "category": "Event",
+    "description": "Atlanta's signature holiday light show: millions of lights across the Botanical Garden with synchronized musical shows (Nature's Wonders), the Tunnel of Light, oversized glowing sculptures, outdoor Garden Bars with cocktails and hot chocolate, and s'mores stations. Runs nightly Nov 14, 2026 – Jan 10, 2027; new this year it stays open until midnight (last entry 11 pm).",
+    "highlights": [
+      "Tunnel of Light and Nature's Wonders light show",
+      "Garden Bars, hot chocolate, s'mores stations",
+      "Open until midnight — Night Light tickets after 9:30 pm from ~$19",
+      "Great date night or family tradition"
+    ],
+    "hours": "Nightly 5 pm–midnight, Nov 14, 2026 – Jan 10, 2027; last entry 11 pm. Timed tickets",
+    "cost": "Adult GA from ~$30 (value/regular/peak nights vary); Night Light after 9:30 pm from $19; Premium VIP more. Members save $5. Parking extra (SAGE deck)",
+    "website": "https://atlantabg.org/calendar/garden-lights-holiday-nights/",
+    "phone": "(404) 876-5859",
+    "best_time": "A weeknight 'value' date, or Night Light after 9:30 pm for cheaper + thinner crowds. Peak weekends sell out — book early",
+    "tips": [
+      "~2.5 h from home; pair with Atlanta Christkindl Market or Lights on the Loop (Alpharetta) already on the map",
+      "Dress warm, it's all outdoors; cocktails are the move"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 173,
+    "drive_miles": 152.1,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZTPwvW3Xn",
+      "https://atlantabg.org/calendar/garden-lights-holiday-nights/",
+      "https://www.atlantanewsfirst.com/2026/11/12/atlanta-botanical-gardens-garden-lights-holiday-nights-begins-this-weekend"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
   }
 ];
