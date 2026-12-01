@@ -2162,5 +2162,45 @@ const STOPS = [
     "added_on": "2026-11-30",
     "photo": null,
     "photo_credit": null
+  },
+  {
+    "id": "cowabunga-fluffy-cow-ranch-crawford-double-o-farm",
+    "name": "Cowabunga Fluffy Cow Ranch (Crawford Double O Farm)",
+    "town": "Thomson, GA",
+    "state": "GA",
+    "address": "4579 Wrightsboro Rd, Thomson, GA 30824",
+    "lat": 33.4844,
+    "lon": -82.5058,
+    "category": "Hike/Nature",
+    "description": "Working Scottish Highland cattle farm 40 min from home with free-roaming fluffy cows, llamas, alpacas, goats, sheep and lambs you can pet, brush and feed. Stay overnight in a decorated glamping yurt (heat/AC, sleeps up to 5) or book a day visit / 'Cowabunga Café' hangout on Eventbrite. Add-ons: bottle-feeding baby animals, Moo-rning milk & honey buns, Games with Goats, outdoor movie night, s'mores, hot-chocolate bar. Birthday parties and seasonal events too.",
+    "highlights": [
+      "Pet and feed Highland cows, llamas, goats, lambs",
+      "Glamping yurt (Dolly's Disco Yurt) via Airbnb",
+      "Day visits / Cowabunga Café hangouts on Eventbrite",
+      "Add-ons: bottle feeding, movie night, s'mores"
+    ],
+    "hours": "By reservation only — day visits via Eventbrite, stays via Airbnb; yurt nights listed on their Facebook",
+    "cost": "Day experiences from ~$25–80 per add-on; yurt roughly $100–200+/night (Airbnb, varies)",
+    "website": "https://crawford.thehavenfieldexperience.com/",
+    "phone": null,
+    "best_time": "Spring for lambs/calves; cool evenings for fire pit + movie night",
+    "tips": [
+      "Closest 'getaway' on the map — 40 min, no charge needed",
+      "Book ahead; weekend yurt nights sell out. Check their Facebook for open dates"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 44,
+    "drive_miles": 36.2,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZPNxGE18T",
+      "https://crawford.thehavenfieldexperience.com/",
+      "https://www.eventbrite.com/e/cowabunga-cafe-crawfords-double-o-farm-georgia-tickets-1983543237218",
+      "https://www.airbnb.com/rooms/1390751555091649585"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
   }
 ];
