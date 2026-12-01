@@ -1763,5 +1763,126 @@ const STOPS = [
     "added_on": "2026-11-30",
     "photo": null,
     "photo_credit": null
+  },
+  {
+    "id": "fireflies-holiday-lights-segra-park",
+    "name": "Fireflies Holiday Lights (Segra Park)",
+    "town": "Columbia, SC",
+    "state": "SC",
+    "address": "1640 Freed St, Columbia, SC 29201",
+    "lat": 34.01,
+    "lon": -81.029,
+    "category": "Event",
+    "description": "The Columbia Fireflies' ballpark in the BullStreet District turned into a walk-through winter wonderland — 5th year, over 2 million lights across the concourse and field, with light tunnels, photo spots, concessions and holiday treats. Runs nightly Nov 20, 2026 – Jan 3, 2027.",
+    "highlights": [
+      "2+ million lights, walk-through on the field and concourse",
+      "Light tunnels and photo ops",
+      "Ballpark concessions, cocoa and treats",
+      "Cheap: $10 (Nov) / $12 (Dec–Jan) per person"
+    ],
+    "hours": "Nightly 6–9 pm, Nov 20, 2026 – Jan 3, 2027 (closed Thanksgiving, Christmas Day, New Year's Day; NYE 5–8 pm)",
+    "cost": "$10 per person November, $12 December–January; +$2 if bought day-of. Under 2 free; military/first responder/senior discounts",
+    "website": "https://www.milb.com/columbia/news/261009-fireflies-holiday-lights-tickets-on-sale-now",
+    "phone": "(803) 726-4487",
+    "best_time": "Weeknight after dinner; buy online ahead to skip the $2 day-of bump",
+    "tips": [
+      "~1 h 15 from home — easy evening trip; pair with Columbia's Main Street or Riverbanks Zoo Lights Before Christmas",
+      "Dress warm — it's all outdoors"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 84,
+    "drive_miles": 68.0,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZTPwvgNv3",
+      "https://www.mlb.com/milb/columbia/news/261009-fireflies-holiday-lights-tickets-on-sale-now",
+      "https://www.southcarolinaexplorer.com/fireflies-holiday-lights-at-segra-park"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
+  },
+  {
+    "id": "gibbs-gardens",
+    "name": "Gibbs Gardens",
+    "town": "Ball Ground, GA",
+    "state": "GA",
+    "address": "1987 Gibbs Dr, Ball Ground, GA 30107",
+    "lat": 34.36,
+    "lon": -84.415,
+    "category": "Hike/Nature",
+    "description": "336-acre private estate garden in the north Georgia foothills — one of the largest residential gardens in the US. Japanese Gardens, Manor House gardens, a 40-acre Daffodil hill (Feb–Mar), waterlily ponds, and the seasonal Wildflower Meadow planted each year with zinnias/cosmos to draw monarch butterflies during the fall migration (the TikTok). Fall color peaks late Oct–Nov.",
+    "highlights": [
+      "Wildflower Meadow + monarchs (Sep–Oct)",
+      "Japanese Gardens fall color (Nov)",
+      "Daffodils by the millions (late Feb–Mar)",
+      "Easy paved paths, cafe, golf-cart tours"
+    ],
+    "hours": "Seasonal (roughly March – mid-December), closed Monday (site lists Wed–Sun; some seasons Tue–Sun), ~9 am–4 pm. Closed in winter — check gibbsgardens.com before driving",
+    "cost": "Adult $20–25, senior $18, child 3–17 $10, under 3 free. No reservations needed",
+    "website": "https://gibbsgardens.com/",
+    "phone": "(770) 893-1880",
+    "best_time": "Late Sept–Oct for wildflowers/monarchs, early Nov for fall color, March for daffodils",
+    "tips": [
+      "~3 h from home; pair with Amicalola Falls (already on the map, ~45 min away)",
+      "Wear walking shoes — miles of paths across hills"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 245,
+    "drive_miles": 206.7,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZTPwvxtgW",
+      "https://gibbsgardens.com/",
+      "https://www.fox5atlanta.com/news/wild-fall-colors-bloom-at-ball-grounds-gibbs-gardens"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": "photos/gibbs-gardens.jpg",
+    "photo_credit": {
+      "author": "Thomson200",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gibbs_Gardens_pond,_Feb_2017.jpg"
+    }
+  },
+  {
+    "id": "nc-chinese-lantern-festival-koka-booth-amphitheatre",
+    "name": "NC Chinese Lantern Festival (Koka Booth Amphitheatre)",
+    "town": "Cary, NC",
+    "state": "NC",
+    "address": "8003 Regency Pkwy, Cary, NC 27518",
+    "lat": 35.7292,
+    "lon": -78.7954,
+    "category": "Event",
+    "description": "Walk-through festival of 1,000+ handcrafted Chinese silk lanterns and larger-than-life lit displays around the lake at Koka Booth Amphitheatre, with nightly cultural performances (acrobats, dancers) and food/drink stands. Nov 21, 2026 – Jan 10, 2027.",
+    "highlights": [
+      "1,000+ silk lanterns and giant lit displays",
+      "Nightly cultural performances",
+      "Twilight sessions (4:30 pm entry) on select nights",
+      "Sensory-Friendly Night Dec 1; free parking"
+    ],
+    "hours": "Nightly 6–10 pm (arrive by 9), Nov 21, 2026 – Jan 10, 2027; closed Dec 25. Twilight gates 4:30 pm on select nights",
+    "cost": "Mobile tickets via Etix (resale from ~$40; official price on boothamphitheatre.com); ages 2 and under free; free general parking",
+    "website": "https://www.boothamphitheatre.com/",
+    "phone": "(800) 514-3849",
+    "best_time": "Weeknight; twilight session to see displays in both daylight and dark",
+    "tips": [
+      "~4.5 h from home (⚡ 2 charges round trip) — makes sense as an overnight in Raleigh/Durham, not a day trip",
+      "Wheelchair accessible; food and drinks sold inside"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 331,
+    "drive_miles": 259.3,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZPNxGSKdU",
+      "https://carydaily.com/chinese-lantern-festival",
+      "https://bullcitynow.com/nc-chinese-lantern-festival"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
   }
 ];
