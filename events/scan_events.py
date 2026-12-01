@@ -662,6 +662,20 @@ def main():
             elif not any(c == 200 for c in codes): rep['status'] = 'error'; rep['reason'] = STATUS_REASON.get(codes[0], 'HTTP %s' % codes[0])
             else: rep['status'] = 'empty'
         log('%-14s %-8s http=%s via=%s found=%d kept=%d off-topic=%d unplaced=%d far=%d %s' % (s['id'], rep['status'], rep['http_code'], rep['via'], len(found), kept, rep['dropped_offtopic'], rep['dropped_unplaced'], rep['dropped_far'], rep['method']))
+    # manual_events.json: events Sol sends by hand (TikTok/flyers). Kept across scans; only those inside the current week are shown.
+    mpath = os.path.join(HERE, 'manual_events.json')
+    if os.path.exists(mpath):
+        for m in json.load(open(mpath, encoding='utf-8')):
+            try: d = dt.date.fromisoformat(m['date'])
+            except Exception: continue
+            if not (WEEK_START <= d <= WEEK_END): continue
+            e = {'title': m['title'], 'performer': m.get('performer'), 'date': m['date'], 'start_time': m.get('start_time'), 'end_time': m.get('end_time'),
+                 'category': m.get('category', 'live music'), 'genre': m.get('genre'), 'price': m.get('price'), 'url': m['url'], 'venue': m.get('venue'),
+                 'venue_city': m.get('venue_city'), 'venue_state': m.get('venue_state', 'GA'), 'description': m.get('description'), 'recurring': False, 'date_inferred': False,
+                 'lat': m.get('lat'), 'lon': m.get('lon'), 'source_id': 'manual', 'methods': ['manual'], 'urls': [{'name': m.get('source_name', 'Sent by Sol'), 'url': m['url']}]}
+            if e['lat'] is not None:
+                e['drive_minutes'], e['drive_miles'] = geo.osrm(e['lat'], e['lon'])
+            all_ev.append(e)
     final = merge(all_ev)
     for e in final:
         e['id'] = hashlib.sha1((e['date'] + tnorm(e) + norm(e.get('venue') or '')).encode()).hexdigest()[:10]
