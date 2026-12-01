@@ -1878,7 +1878,8 @@ const STOPS = [
     "source_urls": [
       "https://www.tiktok.com/t/ZPNxGSKdU",
       "https://carydaily.com/chinese-lantern-festival",
-      "https://bullcitynow.com/nc-chinese-lantern-festival"
+      "https://bullcitynow.com/nc-chinese-lantern-festival",
+      "https://www.tiktok.com/t/ZTPKt3NY4"
     ],
     "visited": false,
     "added_on": "2026-11-30",
@@ -2332,6 +2333,49 @@ const STOPS = [
       "author": "Thomson M",
       "license": "CC BY 3.0",
       "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Blue_Ridge_-_panoramio.jpg"
+    }
+  },
+  {
+    "id": "barnwell-state-park",
+    "name": "Barnwell State Park",
+    "town": "Blackville, SC",
+    "state": "SC",
+    "address": "223 State Park Rd, Blackville, SC 29817",
+    "lat": 33.3314,
+    "lon": -81.3034,
+    "category": "State Park",
+    "description": "Quiet 1930s CCC-built state park near Blackville with three small fishing lakes (bass, bream, crappie, catfish), a historic stone spillway, the 1.5-mile Dogwood Nature Trail past two ponds, the picnic area and a fishing pier, five lakeside cabins and a campground. Free admission — one of the few SC parks with no entry fee.",
+    "highlights": [
+      "Free admission",
+      "Three fishing lakes + pier (SC license required)",
+      "Dogwood Nature Trail, 1.5 mi easy loop",
+      "Five cabins and campsites a short walk from the water",
+      "Historic CCC spillway when it's flowing"
+    ],
+    "hours": "Daily 9 am–dark, year-round; office 11 am–noon and 4–5 pm",
+    "cost": "Free. Cabins/campsites extra (book on southcarolinaparks.com)",
+    "website": "https://southcarolinaparks.com/barnwell",
+    "phone": "(803) 284-2212",
+    "best_time": "Spring (dogwoods) or after heavy rain for the spillway; fall for fishing",
+    "tips": [
+      "~1 h from home — easy half-day; pair with Blackville's Healing Springs (free artesian spring water, 2 mi away)",
+      "Bring a cooler and rods; pedal boats/kayaks sometimes rentable at the office"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 74,
+    "drive_miles": 48.4,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZTPKwLXhG",
+      "https://southcarolinaparks.com/barnwell"
+    ],
+    "visited": false,
+    "added_on": "2026-12-01",
+    "photo": "photos/barnwell-state-park.jpg",
+    "photo_credit": {
+      "author": "Evanoco",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Barnwell_State_Park_SC.jpg"
     }
   }
 ];
