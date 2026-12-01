@@ -1884,5 +1884,166 @@ const STOPS = [
     "added_on": "2026-11-30",
     "photo": null,
     "photo_credit": null
+  },
+  {
+    "id": "wild-lights-at-riverbanks-zoo-and-garden",
+    "name": "Wild Lights at Riverbanks Zoo & Garden",
+    "town": "Columbia, SC",
+    "state": "SC",
+    "address": "500 Wildlife Pkwy, Columbia, SC 29210",
+    "lat": 34.008742,
+    "lon": -81.0731292,
+    "category": "Event",
+    "description": "Evening walk-through of 60+ handcrafted wildlife lanterns at Riverbanks Zoo, with nightly snowfall, activities, photo ops and Santa visits. Brew Lights (Fri Dec 4, 7–9:30pm) is a 21+ night with craft/local beer and the same lanterns.",
+    "highlights": [
+      "60+ larger-than-life lantern displays",
+      "Nightly snowfall",
+      "Santa visits through Dec 23",
+      "Private heated igloo rentals",
+      "Brew Lights 21+ night Dec 4"
+    ],
+    "hours": "Select nights Nov 20, 2026 – Jan 10, 2027, 5–9pm (check calendar for open nights); Brew Lights Dec 4, 7–9:30pm",
+    "cost": "Wild Lights ticket price unconfirmed (buy online and save; under 2 free; Twinkle Rides Pass add-on $8). Brew Lights $80 (0 members), 21+ only",
+    "website": "https://www.riverbanks.org/events/wild-lights",
+    "phone": null,
+    "best_time": "Evenings on select nights, Nov 20 – Jan 10",
+    "tips": [
+      "Capacity is limited; buy tickets online in advance",
+      "Most animals are off-exhibit at night",
+      "Brew Lights gates open 7pm on Dec 4, 21+ with ID",
+      "TikTok list said Wild Lights Nov 20 – Jan 10 — matches the official site"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 83,
+    "drive_miles": 67.3,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZPNxGXcNp/",
+      "https://www.riverbanks.org/events/wild-lights",
+      "https://www.riverbanks.org/events/brew-lights"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
+  },
+  {
+    "id": "junior-league-of-columbia-holiday-market",
+    "name": "Junior League of Columbia Holiday Market",
+    "town": "Columbia, SC",
+    "state": "SC",
+    "address": "SC State Fairgrounds, 1200 Rosewood Dr, Columbia, SC 29201",
+    "lat": 33.9794797,
+    "lon": -81.0216474,
+    "category": "Event",
+    "description": "40th annual four-day holiday shopping market in the Goodman and Cantey buildings at the SC State Fairgrounds: 140+ merchants with gifts, handcrafted goods and specialty foods, plus Ladies Night Out, the Holiday Ball and Sundaes with Santa. Dates differ from the TikTok (Dec 5–8); the organizer/listing says Dec 3–6, 2026.",
+    "highlights": [
+      "140+ merchants",
+      "Sundaes with Santa",
+      "Ladies Night Out",
+      "Proceeds fund Junior League of Columbia"
+    ],
+    "hours": "Dec 3–6, 2026. Thu Dec 3 and Fri Dec 4: 9:30am–5pm; Sun Dec 6: 12–4pm; Saturday hours unconfirmed",
+    "cost": "$10 general admission; 20-ticket package $160; kids 12 and under free during regular shopping hours",
+    "website": "https://www.jlcolumbia.org/",
+    "phone": "(803) 252-4552",
+    "best_time": "Thursday/Friday for smaller crowds",
+    "tips": [
+      "TikTok said Dec 5–8; listings say Dec 3–6 — verify at jlcolumbia.org",
+      "Separate pop-up: Azalea Coffee Bar's annual holiday market is reported for Dec 15, but a 2026 date/time could not be confirmed (earlier-year coverage listed it as a 10am–1pm Sunday); check Azalea's social pages"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 87,
+    "drive_miles": 69.3,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZPNxGXcNp/",
+      "https://www.lakemurraycountry.com/event/junior-league-of-columbia-holiday-market/2026-12-03",
+      "https://events.southcarolina.deals/e/110840/junior-league-of-columbia-holiday-market-2026"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
+  },
+  {
+    "id": "naughty-grinch-pop-up-at-publico-bullstreet",
+    "name": "Naughty Grinch Pop-Up at Publico BullStreet",
+    "town": "Columbia, SC",
+    "state": "SC",
+    "address": "2180 Boyce St, Columbia, SC 29201",
+    "lat": 34.0174561,
+    "lon": -81.0320107,
+    "category": "Event",
+    "description": "Grinch-themed holiday pop-up bar ('Naughty', 2nd year) inside Publico Kitchen & Tap in the BullStreet District: handcrafted cocktails in themed holiday mugs, all-green lights and figurines, classic holiday movies, and a patio.",
+    "highlights": [
+      "Grinch-themed cocktails in movie-character mugs",
+      "Head-to-toe green decor",
+      "Classic holiday movies playing",
+      "Patio seating"
+    ],
+    "hours": "Pop-up runs through Jan 13, 2027; restaurant Mon–Thu 11am–11pm, Fri–Sat 11am–12am, Sun 10am–10pm (event page lists 10am–10pm)",
+    "cost": "unconfirmed (menu items à la carte)",
+    "website": "https://publicoatbullstreet.com/columbia-bullstreet-publico-kitchen-and-tap-bull-street-events",
+    "phone": "803-726-6525",
+    "best_time": "Evenings; pair with a BullStreet District walk",
+    "tips": [
+      "Start date: official page says 'stay tuned', TikTok says Nov 12; a local post says Nov 14 – Jan 2, so confirm the end date (official page says Jan 13, 2027)",
+      "Publico 5 Points also runs 'Santa's Pub'"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 84,
+    "drive_miles": 69.3,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZPNxGXcNp/",
+      "https://publicoatbullstreet.com/columbia-bullstreet-publico-kitchen-and-tap-bull-street-events",
+      "https://publicokitchenandtap.com/columbia-five-points-publico-kitchen-and-tap-5-points-locations"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
+  },
+  {
+    "id": "holiday-lights-on-the-river-at-saluda-shoals-park",
+    "name": "Holiday Lights on the River at Saluda Shoals Park",
+    "town": "Columbia, SC",
+    "state": "SC",
+    "address": "6071 St Andrews Rd, Columbia, SC 29212 (east entrance)",
+    "lat": 34.0505544,
+    "lon": -81.102616,
+    "category": "Event",
+    "description": "Drive-through display of millions of lights over about 3 miles along the Saluda River, with a hayride and train ride, tube slides, a laser show on the Wetland Trail, a letter-to-Santa station, Santa photos on select dates, and a gift shop. Official dates are Nov 25 – Dec 31, 2026 (TikTok said Nov 15).",
+    "highlights": [
+      "3-mile drive-through light route",
+      "Winter Wonder tube slides",
+      "Hayride and train ride",
+      "Laser light show",
+      "Santa on select dates"
+    ],
+    "hours": "Nightly Nov 25 – Dec 31, 2026, 6–10pm; activities closed Thanksgiving, Christmas Eve and Christmas night",
+    "cost": "Per car: $25 green nights, $30 yellow, $35 red (Dec 12, Dec 18–23); $50 for 12+ passenger van/trailer/limo; $75 bus. Card fee applies",
+    "website": "https://icrc.net",
+    "phone": null,
+    "best_time": "Green nights (e.g. Sun–Thu) for lighter traffic",
+    "tips": [
+      "Advance tickets are valid only for the chosen night; no refunds or transfers",
+      "Santa dates: Nov 27–29, Dec 4–7, Dec 11–13, Dec 17–23",
+      "Coordinates approximate (road-level geocode)"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 78,
+    "drive_miles": 65.8,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZPNxGXcNp/",
+      "https://www.lakemurraycountry.com/event/holiday-lights-on-the-river-2/2026-11-25",
+      "https://kiddingaroundcolumbia.com/holiday-lights-on-the-river-columbia"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
   }
 ];
