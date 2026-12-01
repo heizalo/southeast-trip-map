@@ -2045,5 +2045,84 @@ const STOPS = [
     "added_on": "2026-11-30",
     "photo": null,
     "photo_credit": null
+  },
+  {
+    "id": "riverdance-at-river-gorge-ranch",
+    "name": "Riverdance at River Gorge Ranch",
+    "town": "Guild (Jasper), TN",
+    "state": "TN",
+    "address": "300 The Gorge Dr, Guild, TN 37340 (entrance ~10213 SR-156)",
+    "lat": 35.035,
+    "lon": -85.53,
+    "category": "Food & Drink",
+    "description": "Mountaintop restaurant on Aetna Mountain ~25 min west of Chattanooga, built on the rim of the Tennessee River Gorge — the lawn of Adirondack chairs facing the river bend at sunset is the 'dinner with a view' from the TikTok. Southern scratch kitchen: artisan pizzas, steaks, Dover sole, chicken piccata; seats 700 with bar, patio and fire pits. Opened 2025.",
+    "highlights": [
+      "Sunset over the Tennessee River Gorge from the lawn",
+      "Fire pits + Adirondack chairs, patio dining",
+      "Big menu (pizza to steaks), full bar",
+      "Central Time Zone — plan dinner an hour 'earlier'"
+    ],
+    "hours": "Mon–Thu 10 am–10 pm, Fri 10 am–11 pm, Sat 9:30 am–11 pm, Sun 10 am–10 pm (Central Time)",
+    "cost": "Entrées roughly $18–45; no cover to sit on the lawn",
+    "website": "https://www.riverdancetn.com/",
+    "phone": "(423) 602-7503",
+    "best_time": "Arrive 45 min before sunset; reserve ahead on weekends",
+    "tips": [
+      "⚠ Pin is approximate (ranch entrance off SR-156; follow signs up the mountain) — use the address in Maps",
+      "Pairs with Rock City / Ruby Falls (already on the map) — Lookout Mountain by day, Riverdance for sunset dinner"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 321,
+    "drive_miles": 284.5,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZTPwvqe7n",
+      "https://www.riverdancetn.com/contact",
+      "https://www.rivergorge.com/riverdance",
+      "https://www.visitchattanooga.com/blog/post/outdoor-eating-options"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
+  },
+  {
+    "id": "nights-of-a-thousand-candles-brookgreen-gardens",
+    "name": "Nights of a Thousand Candles (Brookgreen Gardens)",
+    "town": "Murrells Inlet, SC",
+    "state": "SC",
+    "address": "1931 Brookgreen Garden Dr, Murrells Inlet, SC 29576",
+    "lat": 33.5211,
+    "lon": -79.0922,
+    "category": "Event",
+    "description": "Brookgreen Gardens' signature holiday event: 2,700+ hand-lit candles plus thousands of lights through the historic sculpture gardens and live oaks, with carolers, live music, hot cider and wine. Select nights Nov 27, 2026 – Jan 3, 2027, 4–9 pm. Timed-entry tickets sell out.",
+    "highlights": [
+      "Candlelit sculpture gardens under live oaks",
+      "Live music, carolers, cider/wine stands",
+      "Select nights only (Thu–Sun) — see dates",
+      "Pair with a Murrells Inlet MarshWalk dinner"
+    ],
+    "hours": "4–9 pm on: Nov 27–29; Dec 3–6, 10–13, 17–20, 29–31; Jan 1–3",
+    "cost": "Adult $40, child 4–12 $20 (members $35/$15); tickets only via brookgreen.org, often sell out",
+    "website": "https://www.brookgreen.org/events/nights-thousand-candles",
+    "phone": "(843) 235-6000",
+    "best_time": "Arrive at 4 pm opening to see daylight-to-dusk; weeknights thinner",
+    "tips": [
+      "~3.5 h from home — overnight in Murrells Inlet / Pawleys Island; Huntington Beach State Park is across the road",
+      "Wear comfortable shoes, paths are long; bring a jacket"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 271,
+    "drive_miles": 213.1,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://www.tiktok.com/t/ZTPwcdymd",
+      "https://www.brookgreen.org/events/nights-thousand-candles",
+      "https://www.wmbfnews.com/2026/07/31/nights-thousand-candles-returning-brookgreen-gardens-this-holiday-season"
+    ],
+    "visited": false,
+    "added_on": "2026-11-30",
+    "photo": null,
+    "photo_credit": null
   }
 ];
