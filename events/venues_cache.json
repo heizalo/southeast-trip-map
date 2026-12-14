@@ -2418,5 +2418,385 @@
   "drive_minutes": null,
   "drive_miles": null,
   "tries": 1
+ },
+ "hub for community innovation augusta": {
+  "name": "HUB for Community Innovation Augusta",
+  "lat": 33.476872,
+  "lon": -81.989351,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 7,
+  "drive_miles": 2.8,
+  "tries": 1
+ },
+ "654 holder rd": {
+  "name": "654 Holder Rd",
+  "lat": 33.7832332,
+  "lon": -81.5024651,
+  "city": "Batesburg-Leesville",
+  "state": null,
+  "drive_minutes": 50,
+  "drive_miles": 35.9,
+  "tries": 1
+ },
+ "haynes theatre": {
+  "name": "Haynes Theatre",
+  "lat": 33.9231662,
+  "lon": -81.51574049999999,
+  "city": "Batesburg-Leesville",
+  "state": null,
+  "drive_minutes": 60,
+  "drive_miles": 47.5,
+  "tries": 1
+ },
+ "alumni music center": {
+  "name": "Alumni Music Center",
+  "lat": 34.2867002,
+  "lon": -81.61997339999999,
+  "city": "Newberry",
+  "state": null,
+  "drive_minutes": 101,
+  "drive_miles": 62.0,
+  "tries": 1
+ },
+ "brookland banquet  and  conference": {
+  "name": "Brookland Banquet & Conference",
+  "lat": 33.9991874,
+  "lon": -81.07308189999999,
+  "city": "West Columbia",
+  "state": null,
+  "drive_minutes": 81,
+  "drive_miles": 65.7,
+  "tries": 1
+ },
+ "columbia metropolitan convention center": {
+  "name": "Columbia Metropolitan Convention Center",
+  "lat": 33.9976612,
+  "lon": -81.03821239999999,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 82,
+  "drive_miles": 67.4,
+  "tries": 1
+ },
+ "trustus theatre": {
+  "name": "Trustus Theatre",
+  "lat": 33.9990976,
+  "lon": -81.04439099999999,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 81,
+  "drive_miles": 66.9,
+  "tries": 1
+ },
+ "gathercola": {
+  "name": "GatherCola",
+  "lat": 34.0181629,
+  "lon": -81.03423830000001,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 84,
+  "drive_miles": 69.3,
+  "tries": 1
+ },
+ "brothersville event center": {
+  "name": "Brothersville Event Center",
+  "lat": 33.3057375,
+  "lon": -82.0961281,
+  "city": "Hephzibah",
+  "state": null,
+  "drive_minutes": 29,
+  "drive_miles": 17.5,
+  "tries": 1
+ },
+ "cavaliers coffehouse": {
+  "name": "Cavaliers Coffehouse",
+  "lat": 33.4921383,
+  "lon": -81.971802,
+  "city": "North Augusta",
+  "state": null,
+  "drive_minutes": 2,
+  "drive_miles": 0.8,
+  "tries": 1
+ },
+ "suite sixty": {
+  "name": "Suite Sixty",
+  "lat": 34.0968837,
+  "lon": -80.9233185,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 92,
+  "drive_miles": 76.3,
+  "tries": 1
+ },
+ "7101 parklane rd suite e": {
+  "name": "7101 Parklane Rd suite e",
+  "lat": 34.0672967,
+  "lon": -80.9583524,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 89,
+  "drive_miles": 74.6,
+  "tries": 1
+ },
+ "aiken county library": {
+  "name": "Aiken County Library",
+  "lat": 33.5559737,
+  "lon": -81.7208757,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 28,
+  "drive_miles": 17.0,
+  "tries": 2
+ },
+ "georgia baptist association": {
+  "name": "Georgia Baptist Association",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "wrens church of god": {
+  "name": "Wrens Church of God",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "macie  and  milos brew pup": {
+  "name": "Macie & Milo’s Brew Pup",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "bistro on the boulevard": {
+  "name": "Bistro on the Boulevard",
+  "lat": 34.0874716,
+  "lon": -81.1776526,
+  "city": "Irmo",
+  "state": "SC",
+  "drive_minutes": 83,
+  "drive_miles": 65.5,
+  "tries": 3
+ },
+ "the spirit of lake murray": {
+  "name": "The Spirit of Lake Murray",
+  "lat": 34.1293912,
+  "lon": -81.25142079999999,
+  "city": "Irmo",
+  "state": "SC",
+  "drive_minutes": 88,
+  "drive_miles": 68.1,
+  "tries": 2
+ },
+ "one more grill  and  pub": {
+  "name": "One More Grill & Pub",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "town theatre": {
+  "name": "Town Theatre",
+  "lat": 33.9996382,
+  "lon": -81.030715,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 83,
+  "drive_miles": 67.9,
+  "tries": 1
+ },
+ "second chance fellowship church": {
+  "name": "Second Chance Fellowship Church",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "hotel everett": {
+  "name": "Hotel Everett",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "allendalefairfax high school center for the performing arts": {
+  "name": "Allendale-Fairfax High School Center for the Performing Arts",
+  "lat": null,
+  "lon": null,
+  "city": "Fairfax",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "hitchcock woods  stable on the woods entrance": {
+  "name": "Hitchcock Woods – Stable on the Woods Entrance",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "arts and heritage center of north augusta": {
+  "name": "Arts and Heritage Center of North Augusta",
+  "lat": null,
+  "lon": null,
+  "city": "North Augusta",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "aiken high school performing arts theater": {
+  "name": "Aiken High School Performing Arts Theater",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "multiple locations": {
+  "name": "Multiple Locations",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "bamberg civic center": {
+  "name": "Bamberg Civic Center",
+  "lat": null,
+  "lon": null,
+  "city": "Bamberg",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "barnwell county family ymca": {
+  "name": "Barnwell County Family YMCA",
+  "lat": null,
+  "lon": null,
+  "city": "Barnwell",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "rack  and  grill iii": {
+  "name": "Rack & Grill III",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "barnwell state park": {
+  "name": "Barnwell State Park",
+  "lat": 33.3311971,
+  "lon": -81.3042179,
+  "city": "Blackville",
+  "state": "SC",
+  "drive_minutes": 74,
+  "drive_miles": 48.4,
+  "tries": 1
+ },
+ "the river golf club": {
+  "name": "The River Golf Club",
+  "lat": 33.4835907,
+  "lon": -81.9623232,
+  "city": "North Augusta",
+  "state": "SC",
+  "drive_minutes": 8,
+  "drive_miles": 2.1,
+  "tries": 1
+ },
+ "depot avenue": {
+  "name": "Depot Avenue",
+  "lat": null,
+  "lon": null,
+  "city": "Salley",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "citysalleysc": {
+  "name": "city:Salley,SC",
+  "lat": 33.565705,
+  "lon": -81.3034371,
+  "city": "Salley",
+  "state": "SC",
+  "drive_minutes": 67,
+  "drive_miles": 42.1,
+  "tries": 1
+ },
+ "ehrhardt community center": {
+  "name": "Ehrhardt Community Center",
+  "lat": null,
+  "lon": null,
+  "city": "Ehrhardt",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "nancy carson library": {
+  "name": "Nancy Carson Library",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "city council meeting": {
+  "name": "City Council Meeting",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "st bartholomew church": {
+  "name": "St. Bartholomew Church",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
  }
 }
