@@ -3225,5 +3225,12 @@ document.getElementById('tabWeek').addEventListener('click',function(){ show(tru
 if(location.hash==='#week') show(true);
 })();
 </script>
+<script>
+// Private page-open beacon → Sol's own server (hits.jsonl). No cookies, nothing stored in the browser.
+// Skipped on localhost/file so verification and local previews don't count.
+(function(){try{if(location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname))return;
+var u='https://solos-mac-studio.tailfa8dae.ts.net/hit?s=tripmap&p='+encodeURIComponent(location.pathname+location.hash);
+if(navigator.sendBeacon){navigator.sendBeacon(u);}else{fetch(u,{mode:'no-cors',keepalive:true}).catch(function(){});}}catch(e){}})();
+</script>
 </body>
 </html>
