@@ -2798,5 +2798,145 @@
   "drive_minutes": null,
   "drive_miles": null,
   "tries": 1
+ },
+ "ikonz sportsbar  and  grill": {
+  "name": "Ikonz Sportsbar & Grill",
+  "lat": 33.466777,
+  "lon": -82.06823360000001,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 15,
+  "drive_miles": 7.8,
+  "tries": 1
+ },
+ "inn on the square an ascend collection hotel": {
+  "name": "Inn On The Square, an Ascend Collection Hotel",
+  "lat": 34.1883788,
+  "lon": -82.1594628,
+  "city": "Greenwood",
+  "state": null,
+  "drive_minutes": 82,
+  "drive_miles": 57.5,
+  "tries": 1
+ },
+ "market square": {
+  "name": "Market Square",
+  "lat": 32.8504178,
+  "lon": -81.0809416,
+  "city": "Varnville",
+  "state": null,
+  "drive_minutes": 108,
+  "drive_miles": 73.2,
+  "tries": 1
+ },
+ "the granary event center": {
+  "name": "The Granary Event Center",
+  "lat": 34.0298389,
+  "lon": -81.00704840000002,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 87,
+  "drive_miles": 70.0,
+  "tries": 1
+ },
+ "eastminster presbyterian church": {
+  "name": "Eastminster Presbyterian Church",
+  "lat": 34.0081137,
+  "lon": -80.9939824,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 89,
+  "drive_miles": 70.2,
+  "tries": 1
+ },
+ "american legion post 215": {
+  "name": "American Legion Post 215",
+  "lat": 34.036594,
+  "lon": -81.0236582,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 87,
+  "drive_miles": 69.9,
+  "tries": 1
+ },
+ "topgolf": {
+  "name": "Topgolf",
+  "lat": 33.525569,
+  "lon": -82.015002,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 12,
+  "drive_miles": 6.3,
+  "tries": 1
+ },
+ "rotonda banquet facility": {
+  "name": "Rotonda Banquet Facility",
+  "lat": 33.475851,
+  "lon": -80.48577,
+  "city": "Santee",
+  "state": null,
+  "drive_minutes": 137,
+  "drive_miles": 102.2,
+  "tries": 1
+ },
+ "deepwood estates by barclay house": {
+  "name": "Deepwood Estates by Barclay House",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "merrill gardens at columbia": {
+  "name": "Merrill Gardens at Columbia",
+  "lat": 34.0193742,
+  "lon": -81.0294653,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 85,
+  "drive_miles": 69.6,
+  "tries": 1
+ },
+ "forest lake manor": {
+  "name": "Forest Lake Manor",
+  "lat": 34.0217241,
+  "lon": -80.9764442,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 91,
+  "drive_miles": 71.1,
+  "tries": 2
+ },
+ "market on main": {
+  "name": "Market On Main",
+  "lat": 34.0031395,
+  "lon": -81.0340806,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 83,
+  "drive_miles": 67.6,
+  "tries": 1
+ },
+ "boyd pond park": {
+  "name": "Boyd Pond Park",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "radioactive pinball arcade": {
+  "name": "Radioactive Pinball Arcade",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
  }
 }
