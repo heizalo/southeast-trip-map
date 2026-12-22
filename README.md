@@ -1,15 +1,15 @@
 # Road Trips from North Augusta
 
-A single-page trip planner: 38 stops (GA / SC / TN) on a Leaflet map, with filters, real drive times from North Augusta, Google/Apple Maps directions links, a "Visited" tracker, and KML/GPX export.
+A single-page trip planner: 38 stops (GA / SC / TN) on an Apple MapKit JS map (Leaflet/OSM fallback), with filters, real drive times from North Augusta, Google/Apple Maps directions links, a "Visited" tracker, and KML/GPX export.
 
 ## Open it
 - Just double-click `index.html` (works as `file://`), **or**
 - `python3 -m http.server 8765` in this folder, then visit http://localhost:8765/index.html
 
-Needs internet for the Leaflet library (unpkg) and OpenStreetMap tiles. "Visited" ticks are stored in the browser (localStorage) per browser/device.
+Needs internet. Map engine: Apple MapKit JS (token from the tesla-send Worker, origin-locked to heizalo.github.io) with automatic fallback to Leaflet + OpenStreetMap (localhost, file://, token/script/auth failure). Disable MapKit with `localStorage.setItem('tripmap.useMapkit','0')`. `node mapkit_live_test.mjs` checks the live page. "Visited" ticks are stored in the browser (localStorage) per browser/device.
 
 ## Files
-- `index.html` – the page (no build step, no dependencies except Leaflet 1.9.4)
+- `index.html` – the page (no build step, no dependencies except the Apple MapKit CDN script and Leaflet 1.9.4 (fallback))
 - `stops.js` – the data (`HOME` and `STOPS`); edit by hand
 - `add_stop.py` – add/remove/list stops from the command line (see below)
 - `publish.sh` – verify headlessly, commit, push, wait for GitHub Pages

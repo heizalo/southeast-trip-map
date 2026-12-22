@@ -4,7 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 MSG="${1:-Update trip map}"
 URL="https://heizalo.github.io/southeast-trip-map/"
-PORT=8765; CDP=9333
+PORT=${PORT:-8765}; CDP=${CDP:-9333}
+export CDP
 VERIFY="${VERIFY_JS:-$PWD/verify.mjs}"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 export PATH="$HOME/.local/bin:$PATH"
@@ -20,7 +21,7 @@ git config --local --replace-all credential.helper ''; git config --local --add 
 
 # 1. headless verify
 python3 -m http.server $PORT >/dev/null 2>&1 & PIDS+=($!)
-"$CHROME" --headless=new --remote-debugging-port=$CDP --user-data-dir="$TMP/chrome-verify" about:blank >/dev/null 2>&1 & PIDS+=($!)
+"$CHROME" --headless=new --remote-debugging-port=$CDP --user-data-dir="$TMP/chrome-verify-$CDP" about:blank >/dev/null 2>&1 & PIDS+=($!)
 for _ in $(seq 1 30); do curl -s "http://127.0.0.1:$CDP/json" >/dev/null 2>&1 && break; sleep 1; done
 mkdir -p shots
 OUT=$(node "$VERIFY" "http://localhost:$PORT/index.html" shots 2>&1) || { echo "$OUT"; echo "VERIFY FAILED (node error)"; exit 1; }

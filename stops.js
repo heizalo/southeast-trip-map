@@ -2546,5 +2546,44 @@ const STOPS = [
       "license": "Public domain",
       "source_url": "https://commons.wikimedia.org/wiki/File:Chimney_Rock_State_Park-20080811.jpeg"
     }
+  },
+  {
+    "id": "brick-pond-park",
+    "name": "Brick Pond Park",
+    "town": "North Augusta, SC",
+    "state": "SC",
+    "address": "88 Georgia Ave, North Augusta, SC 29841",
+    "lat": 33.4876,
+    "lon": -81.9758,
+    "category": "Hike/Nature",
+    "description": "A 40-acre restored wetland in downtown North Augusta, built on the old brickworks site next to the Savannah River. Boardwalks, a covered bridge and gravel paths loop past the ponds, small waterfalls and a wildlife viewing pavilion; turtles, herons and the occasional alligator are regulars. Connects to the Greeneway and Hammond's Ferry.",
+    "highlights": [
+      "Boardwalk and covered bridge over the ponds",
+      "Wildlife viewing pavilion on East Pond",
+      "Lookout dock on West Pond",
+      "Waterfalls in the constructed wetland",
+      "Links to the Greeneway trail"
+    ],
+    "hours": "Dawn to dusk, daily",
+    "cost": "Free",
+    "website": "https://www.northaugustasc.gov/government/city-departments/engineering-public-works/stormwater-management/brick-pond-park",
+    "phone": null,
+    "best_time": "Early morning or golden hour for wildlife and light",
+    "tips": [
+      "Can you remember where our first kiss was?",
+      "Fishing allowed only in West Pond (dawn to dusk)",
+      "Restrooms are in the city parking deck, not in the park"
+    ],
+    "drive_estimate": null,
+    "drive_minutes": 5,
+    "drive_miles": 1.5,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://maps.app.goo.gl/d4CzkWJbP4kQuFkf9"
+    ],
+    "visited": false,
+    "added_on": "2026-12-22",
+    "photo": null,
+    "photo_credit": null
   }
 ];

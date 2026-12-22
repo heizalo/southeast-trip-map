@@ -1,5 +1,5 @@
 import fs from 'fs';
-const tabs = await (await fetch('http://127.0.0.1:9333/json')).json();
+const tabs = await (await fetch(`http://127.0.0.1:${process.env.CDP||9333}/json`)).json();
 const t = tabs.find(x=>x.type==='page');
 const ws = new WebSocket(t.webSocketDebuggerUrl);
 await new Promise(r=>ws.onopen=r);
