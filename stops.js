@@ -49,8 +49,11 @@ const STOPS = [
       "https://m.yelp.com/biz/three-star-vineyard-johnston"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://img1.wsimg.com/isteam/ip/8d1e7a7a-a063-4572-89c9-0bc998caa63e/20190805_194159_Original.jpeg",
+    "photo_credit": {
+      "source": "threestarvando.com",
+      "source_url": "https://threestarvando.com/"
+    }
   },
   {
     "id": "jumpingoat-coffee-roasters-tasting-room",
@@ -85,8 +88,11 @@ const STOPS = [
       "https://www.youtube.com/watch?v=deeZ_qIpZis"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://gamountainsguide.com/wp-content/uploads/2026/12/jumpingoat-coffee-roasters-yonah-mountain-view.jpg",
+    "photo_credit": {
+      "source": "gamountainsguide.com",
+      "source_url": "https://gamountainsguide.com/jumpingoat-coffee-roasters-and-tasting-room"
+    }
   },
   {
     "id": "jumpingoat-coffee-roasters",
@@ -120,8 +126,11 @@ const STOPS = [
       "https://nacoocheevillage.com/pf/jumpingoat-coffee"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://foto2.sluurpy.com/locali/us/4137971/45371209.thumb.jpg",
+    "photo_credit": {
+      "source": "sluurpy.us",
+      "source_url": "https://www.sluurpy.us/helen/restaurant/4137971/jumpingoat-coffee-roasters"
+    }
   },
   {
     "id": "central-carolina-comic-con",
@@ -155,8 +164,11 @@ const STOPS = [
       "https://www.centralcarolinacomiccon.com/faq"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://static.wixstatic.com/media/2f131c_aa0d8faf967548c2bb872ffb05388be9~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/AAF333.jpg",
+    "photo_credit": {
+      "source": "centralcarolinacomiccon.com",
+      "source_url": "https://www.centralcarolinacomiccon.com/tickets"
+    }
   },
   {
     "id": "atlanta-christkindl-market",
@@ -190,8 +202,11 @@ const STOPS = [
       "https://wonderfulwanderings.com/united-states/atlanta/christmas-markets"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://static.wixstatic.com/media/c26250_311118c216db4c33b16dbf9d2296ed97%7Emv2.png/v1/fit/w_2500,h_1330,al_c/c26250_311118c216db4c33b16dbf9d2296ed97%7Emv2.png",
+    "photo_credit": {
+      "source": "christkindlmarket.org",
+      "source_url": "https://www.christkindlmarket.org"
+    }
   },
   {
     "id": "providence-canyon-state-park",
@@ -536,8 +551,11 @@ const STOPS = [
       "https://www.outerbanks.com/the-pelican-inn.html"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://images.squarespace-cdn.com/content/v1/641a10c36c9c4d70e6c35894/7862a904-b5ce-41e3-a636-698ae75a2664/IMG_5623.JPG",
+    "photo_credit": {
+      "source": "The Pelican Inn",
+      "source_url": "https://www.pawleyspelican.com"
+    }
   },
   {
     "id": "crybaby-bridge",
@@ -569,8 +587,11 @@ const STOPS = [
       "https://www.southcarolinahauntedhouses.com/real-haunt/cry-baby-bridge.html"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJ10KdrZzoNu9hQGBqBmYYvI9TjPAl194Lah3P_ATyy0i2IsPDFnxOX_7UZMlA7JruvJF3ebALn1Kd1SwwPGZK6ryrM1_8zjZl5GNpyOLl6ONMh-NJM24tLqW60DpqB7dZdnKSSSEAPRosgC78o2a9NdrZ0e6NBU6JVK-edof7Q-NqjdB7I48hnIMD/w1200-h630-p-k-no-nu/crybaby1.jpg",
+    "photo_credit": {
+      "source": "carolinaxroads.com",
+      "source_url": "https://www.carolinaxroads.com/2023/02/crybaby-bridge-anderson-county-sc.html?showComment=1729475154910"
+    }
   },
   {
     "id": "caesars-head-state-park-overlook",
@@ -642,8 +663,13 @@ const STOPS = [
       "https://www.atlantatrails.com?p=1618"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/emery-creek-falls.jpg",
+    "photo_credit": {
+      "author": "jeff.g.moore",
+      "license": "CC BY-NC 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "source_url": "https://www.flickr.com/photos/34011185@N05/18793145736"
+    }
   },
   {
     "id": "fort-mountain-state-park",
@@ -956,8 +982,11 @@ const STOPS = [
       "https://www.facebook.com/p/Solo-Vino-Marchand-de-Vin-100090303526778"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://bloximages.newyork1.vip.townnews.com/postandcourier.com/content/tncms/assets/v3/editorial/5/33/53376bd2-d7de-11ed-8dbc-a35e35dc05cf/643471adabf1f.image.jpg?crop=1717%2C901%2C0%2C152&resize=438%2C230&order=crop%2Cresize",
+    "photo_credit": {
+      "source": "postandcourier.com",
+      "source_url": "https://www.postandcourier.com/aikenstandard/news/cheers-new-boutique-wine-shop-welcoming-customers-in-aiken/article_0ca4edc2-d7dc-11ed-be5d-474446add77a.html"
+    }
   },
   {
     "id": "the-backyard-aiken",
@@ -991,8 +1020,11 @@ const STOPS = [
       "https://www.yelp.com/biz/the-backyard-aiken"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://s6.localdatacdn.com/images/9863721/d_the_backyard_aiken_photo.jpg?q=6b04ba9b0dc6f",
+    "photo_credit": {
+      "source": "restaurantji.com",
+      "source_url": "https://www.restaurantji.com/sc/aiken/the-backyard-aiken-/"
+    }
   },
   {
     "id": "be-banh-mi",
@@ -1025,8 +1057,11 @@ const STOPS = [
       "https://maps.apple.com/place?place-id=IFCFB8E074ABBDDAE"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://be-banh-mi-augusta.restopro.net/media/1-be-banh-mi-augusta.jpg",
+    "photo_credit": {
+      "source": "be-banh-mi-augusta.restopro.net",
+      "source_url": "https://be-banh-mi-augusta.restopro.net/menu/"
+    }
   },
   {
     "id": "sassafras-mountain",
@@ -1140,8 +1175,11 @@ const STOPS = [
       "https://southcarolinaparks.com/dreher-island"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://www.scpictureproject.org/wp-content/uploads/dreher-island.jpg",
+    "photo_credit": {
+      "source": "scpictureproject.org",
+      "source_url": "https://www.scpictureproject.org/newberry-county/dreher-island-state-park.html"
+    }
   },
   {
     "id": "high-falls-state-park",
@@ -1545,8 +1583,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-29",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://bloximages.newyork1.vip.townnews.com/postandcourier.com/content/tncms/assets/v3/editorial/4/4d/44db5d8e-772e-11ed-ac1e-83666681b0a9/63923a7c8de98.image.jpg?crop=1763%2C926%2C0%2C124&resize=438%2C230&order=crop%2Cresize",
+    "photo_credit": {
+      "source": "postandcourier.com",
+      "source_url": "https://www.postandcourier.com/aikenstandard/news/local/sennsational-lights-drive-thru-light-display-in-aiken-brings-something-for-all-ages/article_df68a08a-772b-11ed-83fe-c3ea5858e7d3.html"
+    }
   },
   {
     "id": "magnolia-cemetery",
@@ -1585,8 +1626,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-29",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://www.augustamuseum.org/Resources/887.jpg",
+    "photo_credit": {
+      "source": "augustamuseum.org",
+      "source_url": "https://www.augustamuseum.org/Magnolia-Cemetery"
+    }
   },
   {
     "id": "samaria-farm-and-dairy",
@@ -1625,8 +1669,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://bloximages.newyork1.vip.townnews.com/postandcourier.com/content/tncms/assets/v3/editorial/6/a2/6a258e59-ca16-5eb7-9918-67acdadc6565/5f3f2e097b237.image.jpg?crop=1759%2C923%2C0%2C126&resize=1200%2C630&order=crop%2Cresize",
+    "photo_credit": {
+      "source": "postandcourier.com",
+      "source_url": "https://www.postandcourier.com/aikenstandard/news/goats-offer-healthier-dairy-products/article_49e347ae-631e-5e40-83a3-e0968b4a10a2.html"
+    }
   },
   {
     "id": "lights-on-the-loop",
@@ -1664,8 +1711,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://bloximages.newyork1.vip.townnews.com/appenmedia.com/content/tncms/assets/v3/editorial/f/ee/fee32ef4-76e4-48e3-9fc3-97b7a264261d/6942bd0e5d0ea.image.jpg?crop=1763%2C926%2C0%2C124&resize=438%2C230&order=crop%2Cresize",
+    "photo_credit": {
+      "source": "appenmedia.com",
+      "source_url": "https://www.appenmedia.com/alpharetta_roswell/lighted-holiday-trail-returning-to-alpharetta-dec-4/article_002cc6ab-3e32-4bf3-9cb8-b524eaaab5cf.html"
+    }
   },
   {
     "id": "preachers-rock-woody-gap",
@@ -1790,8 +1840,13 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/garden-lights-holiday-nights-atlanta-botanical-garden.jpg",
+    "photo_credit": {
+      "author": "TimothyJ",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/15572047@N00/16040315110"
+    }
   },
   {
     "id": "fireflies-holiday-lights-segra-park",
@@ -1829,8 +1884,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://www.southcarolinaexplorer.com/wp-content/uploads/2025/10/fireflies-holiday-lights-segra-park-33-840x560.jpg",
+    "photo_credit": {
+      "source": "southcarolinaexplorer.com",
+      "source_url": "https://www.southcarolinaexplorer.com/fireflies-holiday-lights-at-segra-park"
+    }
   },
   {
     "id": "gibbs-gardens",
@@ -1912,8 +1970,13 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/nc-chinese-lantern-festival-koka-booth-amphitheatre.jpg",
+    "photo_credit": {
+      "author": "bobistraveling",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/91008793@N00/40310900740"
+    }
   },
   {
     "id": "wild-lights-at-riverbanks-zoo-and-garden",
@@ -1954,8 +2017,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://www.riverbanks.org/events/assets/graphics/wild-lights/highlight_lanterns1.jpg?v=2026",
+    "photo_credit": {
+      "source": "riverbanks.org",
+      "source_url": "https://www.riverbanks.org/events/wild-lights"
+    }
   },
   {
     "id": "junior-league-of-columbia-holiday-market",
@@ -1993,8 +2059,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://bloximages.newyork1.vip.townnews.com/coladaily.com/content/tncms/assets/v3/editorial/3/e3/3e34aa72-8f6c-4f8d-bdf5-295ce1914738/6933162d9c621.image.jpg?crop=1662%2C873%2C0%2C187&resize=438%2C230&order=crop%2Cresize",
+    "photo_credit": {
+      "source": "coladaily.com",
+      "source_url": "https://www.coladaily.com/communities/there-s-something-for-everybody-39th-annual-holiday-market-kicks-off-in-columbia/article_451a1743-4a24-4cda-8be8-86e2371aa8fc.html"
+    }
   },
   {
     "id": "naughty-grinch-pop-up-at-publico-bullstreet",
@@ -2032,8 +2101,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://static.spotapps.co/spots/a3/ca74ed6f4e47da9202879636ba258a/w926",
+    "photo_credit": {
+      "source": "publicoatbullstreet.com",
+      "source_url": "https://publicoatbullstreet.com/columbia-bullstreet-publico-kitchen-and-tap-bull-street-events"
+    }
   },
   {
     "id": "holiday-lights-on-the-river-at-saluda-shoals-park",
@@ -2073,8 +2145,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://icrc.net/sites/default/files/styles/page_feature_image/public/uploads/feature-images/holiday-lights-26-web-banner.png?itok=l70gy54d",
+    "photo_credit": {
+      "source": "icrc.net",
+      "source_url": "https://icrc.net/event/holiday-lights-river-1"
+    }
   },
   {
     "id": "riverdance-at-river-gorge-ranch",
@@ -2113,8 +2188,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1185052355%252F237284142900%252F1%252Foriginal.20260520-162108%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.495%26fp-y%3D0.507%26s%3Dfa79435ed911e59493da0f31fad7cea3&w=940&q=75",
+    "photo_credit": {
+      "source": "eventbrite.com",
+      "source_url": "https://www.eventbrite.com/e/ibn-evening-social-riverdance-at-river-gorge-ranch-guild-tn-tickets-1987966613656?aff=ebdssbdestsearch"
+    }
   },
   {
     "id": "nights-of-a-thousand-candles-brookgreen-gardens",
@@ -2152,8 +2230,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://www.charlestonmag.com/sites/default/files/hammock-coast-1.png",
+    "photo_credit": {
+      "source": "charlestonmag.com",
+      "source_url": "https://charlestonmag.com/features/a_hammock_coast_holiday_brookgreen_gardens_nights_of_a_thousand_candles_plus_more_magical"
+    }
   },
   {
     "id": "greenville-christmas-market-grand-bohemian-lodge",
@@ -2190,8 +2271,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://marriott.scene7.com/is/image/marriotts7prod/ak-gspak-christmas-market-41341",
+    "photo_credit": {
+      "source": "marriott.com",
+      "source_url": "https://www.marriott.com/en-us/hotels/gspak-grand-bohemian-lodge-greenville-autograph-collection/experiences/holidays-in-greenville/"
+    }
   },
   {
     "id": "cowabunga-fluffy-cow-ranch-crawford-double-o-farm",
@@ -2230,8 +2314,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-11-30",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://augustatoday.com/uploads/2025/08/GettyImages-477257959-1025x683-bc08469.jpeg?auto=webp",
+    "photo_credit": {
+      "source": "augustatoday.com",
+      "source_url": "https://augustatoday.com/2025/08/12/go-for-a-glamping-getaway-with-highland-cows-in-thomson/"
+    }
   },
   {
     "id": "sara-s-farm-adventure",
@@ -2272,8 +2359,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-12-01",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://static.wixstatic.com/media/9ecc58_1320e6b62103443fb11c8389104e1623%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/9ecc58_1320e6b62103443fb11c8389104e1623%7Emv2.jpg",
+    "photo_credit": {
+      "source": "sarasfarmadventure.com",
+      "source_url": "https://www.sarasfarmadventure.com/faqs"
+    }
   },
   {
     "id": "sky-top-orchard",
@@ -2316,8 +2406,11 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-12-01",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://static.wixstatic.com/media/2a68b7_fab50c485b3c4f5f991205e57a619a02%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/2a68b7_fab50c485b3c4f5f991205e57a619a02%7Emv2.jpg",
+    "photo_credit": {
+      "source": "skytoporchard.com",
+      "source_url": "https://www.skytoporchard.com/area-information"
+    }
   },
   {
     "id": "blue-ridge-scenic-railway-and-downtown-blue-ridge",
@@ -2612,7 +2705,10 @@ const STOPS = [
     ],
     "visited": false,
     "added_on": "2026-12-22",
-    "photo": null,
-    "photo_credit": null
+    "photo": "https://www.scpictureproject.org/wp-content/uploads/brick-pond-park-augusta-sc.jpg",
+    "photo_credit": {
+      "source": "scpictureproject.org",
+      "source_url": "https://www.scpictureproject.org/aiken-county/brick-pond-park.html"
+    }
   }
 ];
