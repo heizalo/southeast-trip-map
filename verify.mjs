@@ -41,7 +41,7 @@ console.log('dl click ->', await ev(`(()=>{document.getElementById('dlKml').clic
 console.log('sample link', await ev(`document.querySelector('article .btn').href`), await ev(`document.querySelector('article .btn.apple').href`));
 console.log('card photos', await ev('document.querySelectorAll("article .ph img").length'), 'placeholders', await ev('document.querySelectorAll("article .phold").length'));
 // export area
-console.log('export details ->', await ev(`(()=>{const d=document.getElementById('exportBox');return [d.tagName, d.open, /Google Earth/.test(d.textContent)]})()`));
+await ev(`document.getElementById('exportBtn').click()`); console.log('export panel ->', await ev(`(()=>{const d=document.getElementById('exportBox');return [d.tagName, d.hidden, /Google Earth/.test(d.textContent)]})()`));
 // plan a day
 await ev(`document.getElementById('planBtn').click()`);
 console.log('plan bar visible ->', await ev(`getComputedStyle(document.getElementById('planbar')).display`), 'rchk', await ev(`document.querySelectorAll('article .rchk').length`));
@@ -68,11 +68,8 @@ await ev(`document.getElementById('planBtn').click()`);
   await ev(`(()=>{const x=document.getElementById('sort');x.value='time';x.dispatchEvent(new Event('change'))})()`);
   chk('brick pond note on card face', await ev(`(()=>{const a=document.getElementById('card-brick-pond-park');const n=a&&a.querySelector('.qnote');return !!n&&/first kiss/.test(n.textContent)&&n.getBoundingClientRect().height>0&&!/first kiss/.test((a.querySelector('.tips')||{textContent:''}).textContent)})()`));
   chk('name font identical on all cards', await ev(`new Set([...document.querySelectorAll('#list article h2')].map(h=>{const c=getComputedStyle(h);return c.fontSize+c.fontWeight})).size===1`));
-  await ev(`document.getElementById('hdrToggle').click()`); await sleep(600);
-  chk('header collapses to 44px bar', await ev(`Math.round(document.getElementById('top').getBoundingClientRect().height)<=46`), await ev(`document.getElementById('top').getBoundingClientRect().height`));
-  chk('collapsed state stored', await ev(`localStorage.getItem('tripmap.headerCollapsed')`)==='1');
-  await ev(`document.getElementById('hdrToggle').click()`); await sleep(600);
-  chk('header expands, stored 0', await ev(`document.getElementById('top').getBoundingClientRect().height>100 && localStorage.getItem('tripmap.headerCollapsed')==='0'`));
+  chk('sheet present with grab handle + 3 snaps', await ev(`!!document.getElementById('grab')&&!!window.__sheet`));
+  chk('search+tabs+menus inside sheet', await ev(`['q','tabPlaces','menus','list'].every(i=>document.getElementById('sheet').contains(document.getElementById(i)))`));
   await ev(`document.querySelector('#catMenu summary').click()`); await sleep(200);
   await ev(`[...document.querySelectorAll('#catMenu .mrow')].find(r=>r.textContent.trim()==='Food & Drink').querySelector('input').click()`);
   chk('category menu filters', await ev(`document.querySelectorAll('#list article').length`)<N && /Category · 6/.test(await ev(`document.querySelector('#catMenu summary').textContent`)), await ev(`document.querySelector('#catMenu summary').textContent`));

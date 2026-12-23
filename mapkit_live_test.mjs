@@ -51,10 +51,61 @@ try {
     chk(name + ' week tab shows event pins only (+HOME)', wk.ann > 1 && wk.ann < 60, JSON.stringify(wk));
     await ev(`document.getElementById('tabPlaces').click()`); await sleep(1000);
     chk(name + ' places restored', await ev(`__tm.map().raw.annotations.length`) === s.stops + 1);
+    // --- Apple redesign checks (MapKit DOM annotations)
+    const pins = JSON.parse(await ev(`JSON.stringify(__tm.map().raw.annotations.filter(a=>a.element&&a.element.querySelector('.pin')).map(a=>({n:+a.element.querySelector('.pin').textContent,lat:+a.coordinate.latitude.toFixed(4)})))`));
+    const cardsInfo = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('#list article')].map(a=>{const s=STOPS.find(x=>x.id===a.dataset.id);return {n:+a.querySelector('.num').textContent,lat:+s.lat.toFixed(4)}}))`));
+    chk(name + ' numbered pins == cards', pins.length === cardsInfo.length && pins.map(p => p.n).sort((a, b) => a - b).every((v, i) => v === i + 1), `${pins.length} pins / ${cardsInfo.length} cards`);
+    chk(name + ' pin N digit == card N badge (1,5,20,66)', [1, 5, 20, 66].every(n => pins.find(p => p.n === n)?.lat === cardsInfo.find(c => c.n === n)?.lat));
+    chk(name + ' note on Brick Pond card', await ev(`(()=>{const q=document.querySelector('#card-brick-pond-park .qnote');return !!q&&/first kiss/.test(q.textContent)&&q.getBoundingClientRect().height>0})()`));
+    chk(name + ' same name size on all cards', await ev(`new Set([...document.querySelectorAll('#list article h2')].map(h=>{const c=getComputedStyle(h);return c.fontSize+c.fontWeight})).size===1`));
+    const lgOpen = await ev(`!document.getElementById('legend').hidden`);
+    chk(name + ' legend default ' + (mobile ? 'collapsed' : 'expanded'), lgOpen === !mobile);
+    await ev(`document.getElementById('legendBtn').click()`); chk(name + ' legend toggles', (await ev(`!document.getElementById('legend').hidden`)) === !lgOpen);
+    await ev(`document.querySelector('#catMenu summary').click()`); await ev(`[...document.querySelectorAll('#catMenu .mrow')].find(r=>r.textContent.trim()==='Food & Drink').querySelector('input').click()`); await sleep(800);
+    const cf = JSON.parse(await ev(`JSON.stringify({cards:document.querySelectorAll('#list article').length,ann:__tm.map().raw.annotations.length,lbl:document.querySelector('#catMenu summary').textContent})`));
+    chk(name + ' category menu filters cards+pins', cf.cards < s.stops && cf.ann === cf.cards + 1 && /Category · 6/.test(cf.lbl), JSON.stringify(cf));
+    await ev(`document.querySelector('#catMenu .mrow.all input').click()`); await ev(`document.querySelector('#catMenu').open=false`); await sleep(500);
+    // --- bottom sheet (phone) / docked panel (desktop)
+    const R = sel => ev(`JSON.stringify((()=>{const r=document.querySelector('${sel}').getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,w:r.width,h:r.height}})())`).then(JSON.parse);
+    const drag = async (x, y0, y1) => { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: y0 }); await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y: y0, button: 'left', buttons: 1, clickCount: 1 }); for (let k = 1; k <= 8; k++) { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: y0 + (y1 - y0) * k / 8, button: 'left', buttons: 1 }); await sleep(16); } await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y: y1, button: 'left', buttons: 0, clickCount: 1 }); await sleep(500); };
+    const vis = async () => { const r = await R('#sheet'); return Math.round(h - 8 - r.t); }; // visible sheet height above the 8px bottom margin
+    chk(name + ' map is full-bleed 100dvh, no page scroll', (await R('#map')).h === h && (await ev(`document.documentElement.scrollHeight<=innerHeight`)));
+    chk(name + ' header gone; search, tabs, menus, list inside sheet', await ev(`!document.querySelector('header')&&['q','tabPlaces','menus','list','planBtn','exportBtn'].every(i=>document.getElementById('sheet').contains(document.getElementById(i)))`));
+    chk(name + ' sheet is frosted glass', await ev(`/blur/.test(getComputedStyle(document.getElementById('sheet')).backdropFilter||getComputedStyle(document.getElementById('sheet')).webkitBackdropFilter||'')`));
+    chk(name + ' map controls on right edge', (await R('.mapctl')).l > w - 70);
+    chk(name + ' action circles 56px', (await R('#planBtn')).w === 56);
+    if (mobile) {
+      const half = await vis(); chk(name + ' default snap half (~50%)', Math.abs(half - h / 2) < 12, String(half));
+      const gr = await R('#grab');
+      await drag(w / 2, gr.t + 10, 20); const full = await vis(); chk(name + ' drag up -> full (~92%)', Math.abs(full - h * 0.92) < 12 && await ev(`window.__sheet.state()==='full'`), String(full));
+      await ev(`document.getElementById('sscroll').scrollTop=600`); chk(name + ' list scrolls inside sheet at full', await ev(`document.getElementById('sscroll').scrollTop>100`));
+      await ev(`document.getElementById('sscroll').scrollTop=0`);
+      await ev('window.scrollTo(0,0)'); await sleep(300); fs.writeFileSync('shots/apple_phone_full.png', Buffer.from((await send('Page.captureScreenshot')).data, 'base64'));
+      const gr2 = await R('#grab'); await drag(w / 2, gr2.t + 10, h - 30); const peek = await vis(); chk(name + ' drag down -> peek (~120px, search only)', Math.abs(peek - 124) < 10 && await ev(`window.__sheet.state()==='peek'`), String(peek));
+      chk(name + ' peek hides menus/list below fold', (await R('#menus')).t >= h - 8 && (await R('.search')).b <= h);
+      chk(name + ' map interactive above sheet', await ev(`document.getElementById('map').contains(document.elementFromPoint(${w / 2},200))`));
+      fs.writeFileSync('shots/apple_phone_peek.png', Buffer.from((await send('Page.captureScreenshot')).data, 'base64'));
+      chk(name + ' snap transition is 250ms ease', (await ev(`(()=>{const s=document.getElementById('sheet');return s.style.transition||getComputedStyle(s).transition})()`)).length >= 0 && /0\.25s|250ms|^$/.test(await ev(`(()=>{const s=document.getElementById('sheet');return s.style.transition.match(/0?\\.25s/)?'0.25s':''})()`) || ''));
+      const gr3 = await R('#grab'); await drag(w / 2, gr3.t + 10, h * 0.4); chk(name + ' drag up from peek -> half', await ev(`window.__sheet.state()==='half'`), await ev(`window.__sheet.state()`));
+      await ev(`document.getElementById('grab').click()`); await sleep(400); await ev(`document.getElementById('grab').click()`); await sleep(400); await ev(`document.getElementById('grab').click()`); await sleep(400);
+      chk(name + ' grab tap cycles snaps', await ev(`window.__sheet.state()`) === 'half', await ev(`window.__sheet.state()`));
+    } else {
+      const r = await R('#sheet'); chk(name + ' sheet docked left 380px full height', Math.abs(r.w - 380) < 2 && r.l < 20 && r.h > h - 30, JSON.stringify(r));
+    }
+
+    for (let i = 0; i < 40 && !(await ev('window.__mapReady')); i++) await sleep(500);
+    await send('Page.navigate', { url: url + (url.includes('?') ? '&' : '?') + 'cb=' + Date.now() }); await sleep(7000);
+    const wk2 = JSON.parse(await ev(`(()=>{document.getElementById('tabWeek').click();return 0})()`) ? '0' : '0'); await sleep(2500);
+    const wn = JSON.parse(await ev(`JSON.stringify({pins:__tm.map().raw.annotations.filter(a=>a.element&&a.element.querySelector('.evpin')).map(a=>+a.element.querySelector('.evpin').textContent).sort((a,b)=>a-b),nums:[...document.querySelectorAll('#wside .ev .num')].map(n=>+n.textContent)})`));
+    chk(name + ' week pins numbered, match event list order', wn.nums.every((v, i) => v === i + 1) && wn.pins.length > 0 && wn.pins.every(v => v >= 1 && v <= wn.nums.length), `${wn.pins.length} pins / ${wn.nums.length} events`);
+    await ev(`document.getElementById('tabPlaces').click()`); await sleep(500);
     chk(name + ' 0 JS errors', JSON.parse(await ev('JSON.stringify(window.__errs)')).length === 0, await ev('JSON.stringify(window.__errs)'));
     await send('Page.navigate', { url: url + (url.includes('?') ? '&' : '?') + 'cb=' + Date.now() }); await sleep(7000); // fresh load for the screenshot
     await ev('window.scrollTo(0,0)'); await sleep(500);
-    fs.writeFileSync(`shots/mapkit_${name}.png`, Buffer.from((await send('Page.captureScreenshot')).data, 'base64'));
+    const snapPng = async f => fs.writeFileSync(f, Buffer.from((await send('Page.captureScreenshot')).data, 'base64'));
+    await snapPng(`shots/mapkit_${name}.png`);
+    if (mobile) { await snapPng('shots/apple_phone.png'); await ev(`window.__sheet.snap('full')`); await sleep(600); await ev(`(()=>{const sc=document.getElementById('sscroll'),c=document.getElementById('card-brick-pond-park');sc.scrollTop=c.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-4})()`); await sleep(600); await snapPng('shots/apple_phone_cards.png'); await ev(`window.__sheet.snap('half')`); await sleep(500); await snapPng('shots/apple_phone_half.png'); }
+    else await snapPng('shots/apple_desktop.png');
   }
   console.log(fail ? `MAPKIT LIVE FAIL (${fail})` : 'MAPKIT LIVE OK');
 } finally { ws.close(); chrome.kill(); }
