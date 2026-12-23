@@ -3,6 +3,9 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 python3 scan_events.py 2>scan_stderr.log | tail -1 || { echo "SCAN FAILED"; tail -5 scan_stderr.log; exit 1; }
+python3 event_images.py || echo "images: failed"
+
+python3 event_images.py || echo "images: failed"
 PUB=$(../publish.sh "Weekly events scan $(date +%F)" 2>&1); RC=$?
 python3 - <<'PY'
 import json,datetime as dt

@@ -41,7 +41,9 @@
      "url": "https://www.savannahriverbrew.com/events-calendar"
     }
    ],
-   "id": "b406a822e3"
+   "id": "b406a822e3",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Sip-2-Stitch",
@@ -73,7 +75,9 @@
      "url": "https://www.savannahriverbrew.com/events-calendar"
     }
    ],
-   "id": "199c0b1e1f"
+   "id": "199c0b1e1f",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Christmas in Hopelands",
@@ -105,7 +109,9 @@
      "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/"
     }
    ],
-   "id": "65cb741b30"
+   "id": "65cb741b30",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Pints & Putts",
@@ -137,7 +143,9 @@
      "url": "https://www.savannahriverbrew.com/events-calendar"
     }
    ],
-   "id": "726e8005bc"
+   "id": "726e8005bc",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Sandlapper Singers Presents: Hearth and Home",
@@ -168,7 +176,14 @@
      "url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489"
     }
    ],
-   "id": "b4100d36d2"
+   "id": "b4100d36d2",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198335222%2F2093921430083%2F1%2Foriginal.20261119-173713?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.131&fp-y=0.515&s=4d3c59eeadb6d1ffe7b917768855777e",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   },
   {
    "title": "Aiken County Farmers Market",
@@ -199,7 +214,9 @@
      "url": "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/"
     }
    ],
-   "id": "d2819fd89c"
+   "id": "d2819fd89c",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "On the Imperial Screen: The Polar Express",
@@ -231,7 +248,14 @@
      "url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/"
     }
    ],
-   "id": "c44d2b073e"
+   "id": "c44d2b073e",
+   "image": "https://imperialtheatre.com/wp-content/uploads/2026/11/Screenshot-2026-11-06-160217.png",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   },
   {
    "title": "Christmas in Hopelands",
@@ -263,7 +287,9 @@
      "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/"
     }
    ],
-   "id": "b6c4f57079"
+   "id": "b6c4f57079",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Taco Tuesday Neo Soul Session: Ugly Sweater Christmas Edition",
@@ -294,7 +320,14 @@
      "url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262"
     }
    ],
-   "id": "3bb97ef5f7"
+   "id": "3bb97ef5f7",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198586334%2F206547765874%2F1%2Foriginal.20261124-043743?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=140be96a03812bb88a1513fe96b66de0",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   },
   {
    "title": "Festival of Trees",
@@ -326,7 +359,14 @@
      "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/"
     }
    ],
-   "id": "6952879ae2"
+   "id": "6952879ae2",
+   "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   },
   {
    "title": "WINE DOWN WEDNESDAY",
@@ -357,7 +397,14 @@
      "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345"
     }
    ],
-   "id": "332d7cd9ea"
+   "id": "332d7cd9ea",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1186361077%2F3004587359143%2F1%2Foriginal.20260607-214640?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ffcc76b66ef812c97e59e1eea5049099",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   },
   {
    "title": "Christmas in Hopelands",
@@ -389,7 +436,9 @@
      "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-23/"
     }
    ],
-   "id": "ded72ca5eb"
+   "id": "ded72ca5eb",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Live Music: Salt + Marrow Parlor Bar",
@@ -421,7 +470,9 @@
      "url": "https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-23/"
     }
    ],
-   "id": "6b0894b84e"
+   "id": "6b0894b84e",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Christmas Trivia Night with Warren",
@@ -453,7 +504,9 @@
      "url": "https://www.savannahriverbrew.com/events-calendar"
     }
    ],
-   "id": "344d57ff36"
+   "id": "344d57ff36",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "SAW The Musical The Unauthorized Parody of Saw (South Carolina)",
@@ -484,7 +537,14 @@
      "url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525"
     }
    ],
-   "id": "77e976b41f"
+   "id": "77e976b41f",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F686432419%2F1910693832643%2F1%2Foriginal.20240131-034511?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C45%2C1440%2C720&s=d1af766b2749a0b7afb1dca539cd1ded",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   },
   {
    "title": "Live Music at Southbound Smokehouse Riverside",
@@ -516,7 +576,9 @@
      "url": "https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/"
     }
    ],
-   "id": "4f057330d7"
+   "id": "4f057330d7",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Aiken County Farmers Market",
@@ -547,7 +609,9 @@
      "url": "https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-24/"
     }
    ],
-   "id": "9aadc95fed"
+   "id": "9aadc95fed",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Festival of Trees",
@@ -579,7 +643,14 @@
      "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/"
     }
    ],
-   "id": "333e650034"
+   "id": "333e650034",
+   "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   },
   {
    "title": "Sam Waltemyer @ Merrill Gardens at Columbia",
@@ -610,7 +681,9 @@
      "url": "https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209"
     }
    ],
-   "id": "4812136a5d"
+   "id": "4812136a5d",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Festival of Trees",
@@ -642,7 +715,14 @@
      "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/"
     }
    ],
-   "id": "f9630ff1f7"
+   "id": "f9630ff1f7",
+   "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   },
   {
    "title": "CLOSED ALL DAY FOR CHRISTMAS!",
@@ -674,7 +754,9 @@
      "url": "https://www.savannahriverbrew.com/events-calendar"
     }
    ],
-   "id": "be9ca6bca3"
+   "id": "be9ca6bca3",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Sam Waltemyer @ Forest Lake Manor",
@@ -705,7 +787,9 @@
      "url": "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209"
     }
    ],
-   "id": "1287409eb9"
+   "id": "1287409eb9",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Aiken County Farmers Market",
@@ -736,7 +820,9 @@
      "url": "https://tbredcountry.org/event/aiken-county-farmers-market-8/2026-12-26/"
     }
    ],
-   "id": "a11ae0c5ff"
+   "id": "a11ae0c5ff",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Festival of Trees",
@@ -768,7 +854,14 @@
      "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/"
     }
    ],
-   "id": "e42a9dcc48"
+   "id": "e42a9dcc48",
+   "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   },
   {
    "title": "The Abbey Elmore Band @ Market On Main",
@@ -799,7 +892,9 @@
      "url": "https://www.bandsintown.com/e/109306024-the-abbey-elmore-band-at-market-on-main?came_from=209"
     }
    ],
-   "id": "25e7e8bcf9"
+   "id": "25e7e8bcf9",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Live Music: Govan’s Sports, Blues, and Soul Food",
@@ -831,7 +926,9 @@
      "url": "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2026-12-26/"
     }
    ],
-   "id": "c7de75f992"
+   "id": "c7de75f992",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "THE LAST STROKE OF THE YEAR An All-Black Affair",
@@ -862,7 +959,14 @@
      "url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266"
     }
    ],
-   "id": "282a68143a"
+   "id": "282a68143a",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196589928%2F133834028921%2F1%2Foriginal.20261026-123109?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=2ec498498888869fbd5d8d645e35d405",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   },
   {
    "title": "Run Club",
@@ -894,7 +998,9 @@
      "url": "https://www.savannahriverbrew.com/events-calendar"
     }
    ],
-   "id": "81feb8b0da"
+   "id": "81feb8b0da",
+   "image": null,
+   "image_credit": null
   },
   {
    "title": "Christmas in Hopelands",
@@ -926,7 +1032,14 @@
      "url": "https://tbredcountry.org/event/christmas-in-hopelands-4/"
     }
    ],
-   "id": "afb23039df"
+   "id": "afb23039df",
+   "image": "https://tbredcountry.org/wp-content/uploads/2026/01/35th-Annual-Christmas-in-Hopelands-2026.jpg",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://tbredcountry.org/event/christmas-in-hopelands-4/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
   }
  ],
  "sources": [

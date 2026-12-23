@@ -207,7 +207,7 @@ article.ev{margin:8px 0;padding:14px}
 .evlink svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ev h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ev .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev .meta{display:grid;grid-template-columns:64px 100px minmax(0,1fr);gap:6px;align-items:center;margin-top:10px;height:26px}
+.ev .meta{display:grid;grid-template-columns:64px 84px minmax(0,1fr);gap:6px;align-items:center;margin-top:10px;height:26px}
 .ev .meta>*{min-width:0;overflow:hidden;text-overflow:ellipsis;justify-content:flex-start}
 .ev .meta .dash{color:var(--muted);font-size:13px;padding-left:10px}
 .ev .badge.drive{background:var(--fill);color:#e5e5ea;padding:3px 8px}
@@ -3525,7 +3525,7 @@ function card(e){
   h+='<div class="where">'+esc(where(e))+'</div></div>';
   if(su(e.url)) h+='<a class="evlink" href="'+esc(e.url)+'" target="_blank" rel="noopener" aria-label="Open event page">'+tm.G.link+'</a>';
   var D='<span class="dash">—</span>', tm_=e.start_time?t12(e.start_time):'', dr=tm.driveBadge(e);
-  h+='</div><div class="meta"><span class="badge time" title="'+esc(when(e))+'">'+(tm_?esc(tm_):D)+'</span><span class="badge cd"><i></i>'+esc(e.category||'other')+'</span>'+(dr||D)+'</div>';
+  h+='</div><div class="meta"><span class="badge time" title="'+esc(when(e))+'">'+(tm_?esc(tm_):D)+'</span><span class="badge cd"><i></i>'+esc((e.category||'other').split('/')[0].replace(/ event$/,''))+'</span>'+(dr||D)+'</div>';
   var ch=[]; if(e.recurring) ch.push('Recurring'); else if(e.date_inferred) ch.push('Date inferred'); if(e.genre) ch.push(e.genre); if(e.price) ch.push(e.price);
   if(ch.length) h+='<div class="chips">'+ch.map(function(x){ return '<span class="badge">'+esc(x)+'</span>'; }).join('')+'</div>';
   return h+'</article>';

@@ -389,3 +389,1135 @@ drwxr-xr-x@ 20 sol  staff   640 Dec 22 22:14 ..
 
 codex
 The task requires a progress file and a Git commit, but both locations are outside the writable areas provided to this session. I’ll complete the implementation and checks in the workspace, then report whether those final operations are blocked.
+exec
+/bin/zsh -lc "cat > events/event_images.py <<'PY'
+#"'!/usr/bin/env python3
+"""Resolve event promotional images and freely licensed venue photographs."""
+import argparse
+import collections
+import datetime as dt
+from html.parser import HTMLParser
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+from urllib.parse import urljoin, urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import fetch_photos as photos
+import scan_events
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
+UA = '"'tripmap/1.0 (+https://heizalo.github.io/southeast-trip-map/)'
+scan_events.UA = 'Mozilla/5.0 (compatible; ' + UA + ')'
+# scan_events.fetch owns the browser fallback; enforce its curl timeout here.
+_original_curl = scan_events.curl
+scan_events.curl = lambda url, extra=(), t=15: _original_curl(url, extra, 15)
+CACHE = ROOT / 'events/images_cache.json'
+last_host = {}
+
+def pace(url):
+    host = urlparse(url).hostname or url
+    wait = 1 - (time.monotonic() - last_host.get(host, 0))
+    if wait > 0:
+        time.sleep(wait)
+    last_host[host] = time.monotonic()
+
+def get(url):
+    pace(url)
+    p = subprocess.run(['curl', '-sSL', '--max-time', '15', '-A', UA, url], capture_output=True)
+    return p.stdout if p.returncode == 0 else b''
+
+# Reuse the existing MediaWiki API and image metadata helpers with the shared polite transport.
+photos.get = lambda url, binary=True: get(url)
+
+class Metadata(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.meta = {}; self.scripts = []; self.in_json = False; self.buf = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'meta':
+            key = (a.get('property') or a.get('name') or '').lower()
+            if a.get('content'): self.meta.setdefault(key, a['content'])
+        if tag == 'script' and 'ld+json' in a.get('type', '').lower():
+            self.in_json = True; self.buf = []
+    def handle_data(self, data):
+        if self.in_json: self.buf.append(data)
+    def handle_endtag(self, tag):
+        if tag == 'script' and self.in_json:
+            self.scripts.append(''.join(self.buf)); self.in_json = False
+
+def json_image(obj):
+    if isinstance(obj, list):
+        for item in obj:
+            v = json_image(item)
+            if v: return v
+    if isinstance(obj, dict):
+        v = obj.get('image')
+        if isinstance(v, list): v = v[0] if v else None
+        if isinstance(v, dict): v = v.get('url')
+        if isinstance(v, str): return v
+        return json_image(obj.get('@graph', []))
+    return None
+
+def usable(url):
+    if not url or urlparse(url).scheme not in ('http', 'https') or re.search(r'logo|favicon|default|placeholder|sprite', urlparse(url).path, re.I): return False
+    if Image:
+        data = get(url)
+        try:
+            im = Image.open(BytesIO(data))
+            return min(im.size) >= 200
+        except Exception:
+            return False
+    return True
+
+def page(url):
+    if not url or urlparse(url).hostname in ('facebook.com', 'www.facebook.com', 'instagram.com', 'www.instagram.com'): return {'reason': 'unsupported page'}
+    pace(url)
+    code, body, via = scan_events.fetch(url, {})
+    if code "'!= 200: return {'"'reason': 'HTTP %s' % code}
+    parser = Metadata(); parser.feed(body)
+    candidate = None; kind = None
+    for script in parser.scripts:
+        try: candidate = json_image(json.loads(script))
+        except (ValueError, TypeError): continue
+        if candidate: kind = 'jsonld'; break
+    if not candidate:
+        candidate = parser.meta.get('og:image'); kind = 'og'
+    if not candidate:
+        candidate = parser.meta.get('twitter:image'); kind = 'twitter'
+    if not candidate: return {'reason': 'no image metadata'}
+    candidate = urljoin(url, candidate)
+    if not usable(candidate): return {'reason': 'image rejected or inaccessible'}
+    return {'image': candidate, 'kind': kind, 'credit': {'source': 'event page', 'source_url': url, 'license': 'Not specified', 'author': 'Not specified'}}
+
+def slug(e):
+    return re.sub(r'["'^a-z0-9]+'"', '-', (str(e.get('venue') or '') + '-' + str(e.get('venue_city') or '')).lower()).strip('-')
+
+def venue(e):
+    name = e.get('venue') or ''
+    if not name: return {'reason': 'no venue'}
+    try:
+        d = photos.api('en.wikipedia.org', action='query', generator='search', gsrsearch=name + ' ' + (e.get('venue_city') or ''), gsrlimit=5, prop='pageimages', piprop='name')
+        for p in sorted(d.get('query', {}).get('pages', []), key=lambda x: x.get('index', 99)):
+            cov, precision = photos.title_match(name, p['title'])
+            if cov >= 1 and precision >= .6 and p.get('pageimage'):
+                info = photos.imageinfo('File:' + p['pageimage'])
+                if info and 'reject' not in info: return save(e, info, 'wikipedia')
+        if e.get('lat') is not None and e.get('lon') is not None:
+            d = photos.api('commons.wikimedia.org', action='query', list='geosearch', gscoord=f\"{e['lat']}|{e['lon']}\", gsradius=150, gsnamespace=6, gslimit=20)
+            for p in d.get('query', {}).get('geosearch', []):
+                if not re.search(r'\\.(jpe?g|png)"'$'"', p['title'], re.I): continue
+                info = photos.imageinfo(p['title'])
+                if not info or 'reject' in info: continue
+                words = photos.toks(name)
+                if words and words <= photos.toks(p['title'] + ' ' + info.get('desc', '')):
+                    return save(e, info, 'commons')
+        return {'reason': 'no matching Commons or Wikipedia photo'}
+    except (ValueError, OSError, KeyError) as exc:
+        return {'reason': 'venue lookup failed: ' + str(exc)}
+
+def save(e, info, source):
+    data = get(info['thumb']); dest = ROOT / 'photos/events' / (slug(e) + '.jpg')
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        if Image:
+            im = Image.open(BytesIO(data)); im.thumbnail((800, 100000)); im.convert('RGB').save(dest, 'JPEG', quality=85)
+        else:
+            dest.write_bytes(data)
+            subprocess.run(['sips', '-Z', '800', '-s', 'format', 'jpeg', str(dest), '--out', str(dest)], check=True, capture_output=True)
+    except (OSError, subprocess.SubprocessError): return {'reason': 'photo download failed'}
+    return {'image': dest.relative_to(ROOT).as_posix(), 'credit': {k: info[k] for k in ('source_url', 'license', 'author')} | {'source': source}}
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--limit', type=int); ap.add_argument('--force', action='store_true'); args = ap.parse_args()
+    data = json.loads((ROOT / 'events/this_week.json').read_text()); cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    now = time.time()
+    def cached(key, fn):
+        item = cache.get(key, {})
+        if args.force or now - item.get('checked_at', 0) >= 14 * 86400 or (item.get('image', '').startswith('photos/') and not (ROOT / item['image']).exists()):
+            item = fn(); item['checked_at'] = time.time(); cache[key] = item
+            CACHE.write_text(json.dumps(cache, indent=1, ensure_ascii=False) + '\\n')
+        return item
+    events = data['events'] if args.limit is None else data['events'][:max(0, args.limit)]
+    pages = {}
+    for e in events:
+        url = e.get('url')
+        if url and url not in pages: pages[url] = cached(url, lambda: page(url))
+    banners = collections.Counter((urlparse(e.get('url') or '').hostname, pages.get(e.get('url'), {}).get('image')) for e in events if pages.get(e.get('url'), {}).get('kind') == 'og' and pages.get(e.get('url'), {}).get('image'))
+    counts = collections.Counter()
+    print('title | venue | source | image', flush=True)
+    for e in events:
+        p = pages.get(e.get('url'), {})
+        banner = p.get('kind') == 'og' and banners[(urlparse(e.get('url') or '').hostname, p.get('image'))] >= 2
+        result = p if p.get('image') and not banner else cached(slug(e), lambda: venue(e))
+        e['image'] = result.get('image'); e['image_credit'] = result.get('credit')
+        source = (e['image_credit'] or {}).get('source', 'none'); counts[source] += 1
+        reason = ('banner image rejected' if banner else p.get('reason', '')) + '; ' + result.get('reason', '') if source == 'none' else ''
+        print(f\"{e['title']} | {e.get('venue')} | {source} | {e['image'] or reason}\", flush=True)
+    (ROOT / 'events/this_week.json').write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\\n')
+    (ROOT / 'events/this_week.js').write_text('const EVENTS=' + json.dumps(data, ensure_ascii=False) + ';\\n')
+    print('Counts: ' + ', '.join(f'{s}: {counts[s]}' for s in ('event page', 'wikipedia', 'commons', 'none')))
+
+if __name__ == '__main__': main()
+PY
+sed -i '' '/python3 scan_events.py .*SCAN FAILED/a\\
+python3 event_images.py || echo \"images: failed\"\\
+' events/weekly_scan.sh
+unset PYTHONPATH; python3 events/event_images.py > /tmp/athena-images.log 2>&1" in /Users/sol/tripmap
+exec
+/bin/zsh -lc 'tail -5 /tmp/athena-images.log; ls -l events/images_cache.json; git status --short' in /Users/sol/tripmap
+ succeeded in 0ms:
+-rw-r--r--@ 1 sol  staff  1077 Dec 22 22:15 events/images_cache.json
+ M events/this_week.js
+ M events/this_week.json
+ M events/weekly_scan.sh
+ M evidence/codex/event_images.log
+?? events/event_images.py
+?? events/images_cache.json
+?? handoff/
+
+codex
+The resolver is running through the event pages now. It caches both successful lookups and misses, and falls back to licensed venue photos when an event image cannot be used.
+exec
+/bin/zsh -lc "cat events/images_cache.json; ps -o pid,etime,command -ax | rg 'event_images|Chrome|curl' | head -15" in /Users/sol/tripmap
+ succeeded in 0ms:
+{
+ "https://www.savannahriverbrew.com/events-calendar": {
+  "reason": "image rejected or inaccessible",
+  "checked_at": 1797995737.689674
+ },
+ "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/": {
+  "reason": "no image metadata",
+  "checked_at": 1797995740.3522189
+ },
+ "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198335222%2F2093921430083%2F1%2Foriginal.20261119-173713?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.131&fp-y=0.515&s=4d3c59eeadb6d1ffe7b917768855777e",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797995741.698432
+ },
+ "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/": {
+  "reason": "no image metadata",
+  "checked_at": 1797995744.460613
+ },
+ "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/": {
+  "image": "https://imperialtheatre.com/wp-content/uploads/2026/11/Screenshot-2026-11-06-160217.png",
+  "kind": "og",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797995748.9373062
+ },
+ "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/": {
+  "reason": "no image metadata",
+  "checked_at": 1797995751.584492
+ },
+ "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198586334%2F206547765874%2F1%2Foriginal.20261124-043743?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=140be96a03812bb88a1513fe96b66de0",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797995752.600449
+ },
+ "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/": {
+  "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+  "kind": "og",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797995755.76729
+ },
+ "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1186361077%2F3004587359143%2F1%2Foriginal.20260607-214640?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ffcc76b66ef812c97e59e1eea5049099",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797995757.19196
+ }
+}
+zsh:1: operation not permitted: ps
+
+exec
+/bin/zsh -lc 'tail -5 /tmp/athena-images.log; wc -c events/images_cache.json' in /Users/sol/tripmap
+ succeeded in 0ms:
+    4452 events/images_cache.json
+
+exec
+/bin/zsh -lc 'tail -15 events/images_cache.json' in /Users/sol/tripmap
+ succeeded in 0ms:
+  "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+  "kind": "og",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797995775.551074
+ },
+ "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1797995775.735442
+ }
+}
+
+ succeeded in 111446ms:
+# TASK1 — images for This week events (Athena)
+
+Repo: /Users/sol/tripmap (GitHub Pages site, Sol's trip map). The "This week" tab lists local events from
+`events/this_week.json` (+ `this_week.js` = `const EVENTS={...}`), produced by `events/scan_events.py`
+(run weekly by `events/weekly_scan.sh`). Cards currently have NO images. Goal: give each event an image where one
+can be found honestly, without touching the page markup.
+
+## Owned files (you may create/edit)
+- `events/event_images.py` (new), `events/images_cache.json` (new), `events/weekly_scan.sh` (add one step),
+  `events/this_week.json` + `events/this_week.js` (regenerate via your script), `photos/events/` (new dir),
+  `handoff/Athena.md` (your outbox), `events/TASK1.md` (leave as is).
+- DO NOT edit `index.html`, `Southeast_Trip_Map.html`, `stops.js`, `add_stop.py`, `verify.mjs`, `publish.sh`
+  (another worker is editing the page right now). Do not run publish.sh. Do not touch /Users/sol/nacs-chargers.
+
+## What to build
+`python3 events/event_images.py [--limit N] [--force]` reads `events/this_week.json`, and for every event sets:
+- `image`: URL string or null
+- `image_credit`: {"source": "event page" | "wikipedia" | "commons", "source_url": ..., "license": ..., "author": ...} or null
+
+Resolution order, stop at first hit:
+1. **Event page**: fetch `event.url` (curl with a desktop UA, 15 s timeout; on 403/JS-shell retry with headless Chrome
+   `--dump-dom` the way scan_events.py `fetch()` does — reuse that function by importing scan_events, don't copy it).
+   Take JSON-LD `image` (string or first of list, or `.url`), else `<meta property="og:image">`, else
+   `<meta name="twitter:image">`. Reject images smaller than 200 px on either side (HEAD/partial GET + Pillow is
+   fine if available, else accept), reject obvious logos/favicons/placeholder paths (`logo`, `favicon`, `default`,
+   `placeholder`, `sprite`), reject generic site-wide images: if the SAME og:image URL comes back for 2+ different
+   events on the same host it is the site banner, not the event → drop it for all of them.
+   Store the absolute URL (hotlink, no re-hosting of third-party promo art) with credit source "event page".
+2. **Venue photo** (Wikipedia / Wikimedia Commons, CC/PD only): search Wikipedia for the venue name + city
+   (`venue`, `venue_city`), take the page's lead image if the title matches the venue; else Commons geosearch within
+   150 m of `lat,lon` picking a photo whose filename/description mentions the venue name. Reuse helpers from
+   `/Users/sol/tripmap/fetch_photos.py` (`api`, `imageinfo`, `title_match`, `toks`) by import. Download these to
+   `photos/events/<venue-slug>.jpg` resized to max 800 px wide (Pillow if importable, else `sips -Z 800` on macOS),
+   set `image` to the relative path `photos/events/<slug>.jpg` and the credit from imageinfo (license, author, URL).
+3. Else `image: null`. Never invent a URL. No Google Images, no Facebook/Instagram, no scraping behind logins.
+
+Caching: `events/images_cache.json` keyed by venue slug for venue photos and by event URL for og:images, with a
+`checked_at`; skip anything checked within 14 days unless `--force`. Nominatim-style politeness: ≤ 1 request/s to
+any one host, a proper `User-Agent: tripmap/1.0 (+https://heizalo.github.io/southeast-trip-map/)`.
+
+Output: rewrite `events/this_week.json` with the added fields and regenerate `events/this_week.js` exactly the way
+scan_events.py does (`'const EVENTS=' + json.dumps(out, ensure_ascii=False) + ';\n'`). Then add one line to
+`events/weekly_scan.sh` right after the scan step so images are refreshed each week (non-fatal: a failure in
+event_images.py must not block the publish; `|| echo "images: failed"`).
+
+## Definition of done (also your progress steps)
+1. Script runs end-to-end on the current 29 events, prints a table: title | venue | source (event page / wikipedia /
+   commons / none) | image. Report the counts per source.
+2. Spot-check: open 5 of the resulting image URLs/files yourself and confirm they show the event/venue, not a logo.
+   Put a 3x3 contact sheet of up to 9 found images at `events/images_contact.jpg` (ffmpeg at
+   /Users/sol/clipper/bin/ffmpeg, or Pillow).
+3. `node -e "require('fs').readFileSync('events/this_week.js','utf8')"` loads and `python3 -c "import json;json.load(open('events/this_week.json'))"` parses; `git add` your owned files only; commit with subject `TASK: event images (og:image + venue Commons photos)`; do NOT push (the head publishes with the page change).
+
+Write progress after each step to `/Users/sol/.hermes/state/workers/Athena.progress.json` =
+{"name":"Athena","task":"tripmap event images","step":N,"total":3,"label":"...","updated":<unix time>} (write temp then rename).
+
+## Report (handoff/Athena.md and your final message, plain English, short)
+Counts per source, the table, which events got nothing and why (403, no og:image, banner image rejected, no Commons
+match), paths of contact sheet and cache, commit hash, anything unverified. Mark your own work "unverified by head".
+Run `unset PYTHONPATH` before python commands. python3 here is the system one; check `import PIL` before relying on it.
+../research/tiktok-ZTPduDuB1/repos/pymobiledevice3/AGENTS.md
+../comfy/AGENTS.md
+../.claude/plugins/cache/ponytail/ponytail/5.1.0/AGENTS.md
+../.claude/plugins/marketplaces/ponytail/AGENTS.md
+../audit/rea/rea-rea-agents-6.7.0/website/AGENTS.md
+../audit/rea/rea-rea-agents-6.7.0/AGENTS.md
+../audit/rea/rea-rea-agents-3.2.1/AGENTS.md
+../audit/ponytail/ponytail-5.1.0/AGENTS.md
+../audit/opensky/opensky-0.9.1/AGENTS.md
+../.cache/uv/git-v0/checkouts/47076d375dd920e4/56230fa/AGENTS.md
+../.cache/uv/git-v0/checkouts/47076d375dd920e4/a1de292/AGENTS.md
+../.cache/uv/git-v0/checkouts/20950dda23da74ec/7ffa84b/AGENTS.md
+../imagegen/src/stable-diffusion.cpp-master/AGENTS.md
+../.hermes/installs/86f3359d9632fd73/environments/d869df9603d24a8b9a6c7af3e268dd42/workspace/pm/AGENTS.md
+../.hermes/installs/86f3359d9632fd73/environments/d869df9603d24a8b9a6c7af3e268dd42/workspace/hermes_platform/AGENTS.md
+../.hermes/installs/86f3359d9632fd73/environments/d869df9603d24a8b9a6c7af3e268dd42/workspace/tools/AGENTS.md
+../.hermes/installs/86f3359d9632fd73/environments/d869df9603d24a8b9a6c7af3e268dd42/workspace/hermes_cli/AGENTS.md
+../.hermes/installs/86f3359d9632fd73/environments/d869df9603d24a8b9a6c7af3e268dd42/workspace/plugins/AGENTS.md
+../.hermes/installs/86f3359d9632fd73/environments/d869df9603d24a8b9a6c7af3e268dd42/workspace/agent/AGENTS.md
+../.hermes/installs/86f3359d9632fd73/environments/d869df9603d24a8b9a6c7af3e268dd42/workspace/tui_gateway/AGENTS.md
+../.hermes/installs/86f3359d9632fd73/environments/d869df9603d24a8b9a6c7af3e268dd42/workspace/gateway/AGENTS.md
+../.hermes/installs/86f3359d9632fd73/environments/d869df9603d24a8b9a6c7af3e268dd42/workspace/cron/AGENTS.md
+../.hermes/hermes-agent/pm/AGENTS.md
+../.hermes/hermes-agent/hermes_platform/AGENTS.md
+../.hermes/hermes-agent/tools/AGENTS.md
+../.hermes/hermes-agent/hermes_cli/AGENTS.md
+../.hermes/hermes-agent/plugins/AGENTS.md
+../.hermes/hermes-agent/web/AGENTS.md
+../.hermes/hermes-agent/node_modules/cytoscape/AGENTS.md
+../.hermes/hermes-agent/tests/AGENTS.md
+../.hermes/hermes-agent/agent/AGENTS.md
+../.hermes/hermes-agent/tui_gateway/AGENTS.md
+../.hermes/hermes-agent/skills/AGENTS.md
+../.hermes/hermes-agent/AGENTS.md
+../.hermes/hermes-agent/apps/desktop/AGENTS.md
+../.hermes/hermes-agent/apps/desktop/src/AGENTS.md
+../.hermes/hermes-agent/gateway/AGENTS.md
+../.hermes/hermes-agent/cron/AGENTS.md
+
+exec
+/bin/zsh -lc "unset PYTHONPATH; python3 - <<'PY'
+p='events/event_images.py'
+s=open(p).read().replace(\"banners = collections.Counter((urlparse(e.get('url') or '').hostname, pages.get(e.get('url'), {}).get('image')) for e in events if pages.get(e.get('url'), {}).get('kind') == 'og' and pages.get(e.get('url'), {}).get('image'))\", \"banners = collections.defaultdict(set)\\n    for e in events:\\n        p = pages.get(e.get('url'), {})\\n        if p.get('kind') == 'og' and p.get('image'):\\n            banners[(urlparse(e.get('url') or '').hostname, p['image'])].add(e['title'])\")
+s=s.replace(\"banners[(urlparse(e.get('url') or '').hostname, p.get('image'))] >= 2\", \"len(banners[(urlparse(e.get('url') or '').hostname, p.get('image'))]) >= 2\")
+open(p,'w').write(s)
+PY" in /Users/sol/tripmap
+ succeeded in 0ms:
+codex
+Several event pages have returned usable images; others have no image metadata or are blocked. I’m checking venue fallbacks and will inspect the resulting images before preparing the handoff.
+exec
+/bin/zsh -lc 'tail -8 /tmp/athena-images.log; tail -12 events/images_cache.json' in /Users/sol/tripmap
+ succeeded in 0ms:
+Christmas in Hopelands | Hopelands Gardens | none | no image metadata; no matching Commons or Wikipedia photo
+Taco Tuesday Neo Soul Session: Ugly Sweater Christmas Edition | American Legion Post 215 | event page | https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198586334%2F206547765874%2F1%2Foriginal.20261124-043743?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=140be96a03812bb88a1513fe96b66de0
+Festival of Trees | The Center for African American History, Art and Culture | none | banner image rejected; no matching Commons or Wikipedia photo
+WINE DOWN WEDNESDAY | The Patio Bar and Grille | event page | https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1186361077%2F3004587359143%2F1%2Foriginal.20260607-214640?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ffcc76b66ef812c97e59e1eea5049099
+Christmas in Hopelands | Hopelands Gardens | none | no image metadata; no matching Commons or Wikipedia photo
+Live Music: Salt + Marrow Parlor Bar | Crowne Plaza North Augusta | none | no image metadata; no matching Commons or Wikipedia photo
+Christmas Trivia Night with Warren | Savannah River Brewing Co | none | image rejected or inaccessible; no matching Commons or Wikipedia photo
+SAW The Musical The Unauthorized Parody of Saw (South Carolina) | Trustus Theatre | event page | https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F686432419%2F1910693832643%2F1%2Foriginal.20240131-034511?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C45%2C1440%2C720&s=d1af766b2749a0b7afb1dca539cd1ded
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995795.962701
+ },
+ "the-center-for-african-american-history-art-and-culture-aiken": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995798.4806159
+ },
+ "crowne-plaza-north-augusta-north-augusta": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995801.049005
+ }
+}
+
+exec
+/bin/zsh -lc 'tail -5 /tmp/athena-images.log' in /Users/sol/tripmap
+ succeeded in 0ms:
+Festival of Trees | The Center for African American History, Art and Culture | none | banner image rejected; no matching Commons or Wikipedia photo
+CLOSED ALL DAY FOR CHRISTMAS! | Savannah River Brewing Co | none | image rejected or inaccessible; no matching Commons or Wikipedia photo
+Sam Waltemyer @ Forest Lake Manor | Forest Lake Manor | none | HTTP 403; no matching Commons or Wikipedia photo
+Aiken County Farmers Market | Aiken County Farmers Market | none | no image metadata; no matching Commons or Wikipedia photo
+Festival of Trees | The Center for African American History, Art and Culture | none | banner image rejected; no matching Commons or Wikipedia photo
+
+ succeeded in 96731ms:
+exec
+/bin/zsh -lc 'tail -5 /tmp/athena-images.log' in /Users/sol/tripmap
+ succeeded in 0ms:
+Live Music: Govan’s Sports, Blues, and Soul Food | Govan’s Sports, Blues, and Soul Food | none | no image metadata; no matching Commons or Wikipedia photo
+THE LAST STROKE OF THE YEAR An All-Black Affair | Ikonz Sportsbar & Grill | event page | https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196589928%2F133834028921%2F1%2Foriginal.20261026-123109?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=2ec498498888869fbd5d8d645e35d405
+Run Club | Savannah River Brewing Co | none | image rejected or inaccessible; no matching Commons or Wikipedia photo
+Christmas in Hopelands | Hopelands Gardens | event page | https://tbredcountry.org/wp-content/uploads/2026/01/35th-Annual-Christmas-in-Hopelands-2026.jpg
+Counts: event page: 7, wikipedia: 0, commons: 0, none: 22
+
+exec
+/bin/zsh -lc 'unset PYTHONPATH; python3 events/event_images.py > /tmp/athena-images.log 2>&1' in /Users/sol/tripmap
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "unset PYTHONPATH; python3 - <<'PY'
+import json,urllib.request,io
+from PIL import Image,ImageOps,ImageDraw
+es=json.load(open('events/this_week.json'))['events']; seen=set(); out=[]
+for e in es:
+ u=e['image']
+ if not u or u in seen: continue
+ seen.add(u)
+ try:
+  b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'tripmap/1.0 (+https://heizalo.github.io/southeast-trip-map/)'}),timeout=15).read() if u.startswith('http') else open(u,'rb').read()
+  im=Image.open(io.BytesIO(b)).convert('RGB'); out.append((e['title'],im))
+ except Exception as ex: print('FAILED',e['title'],ex)
+ if len(out)==9: break
+sheet=Image.new('RGB',(1200,900),'white'); draw=ImageDraw.Draw(sheet)
+for i,(title,im) in enumerate(out):
+ x=(i%3)*400;y=(i//3)*300
+ sheet.paste(ImageOps.contain(im,(390,260)),(x,y)); draw.text((x+4,y+265),title[:55],fill='black')
+sheet.save('events/images_contact.jpg',quality=90)
+print('contact:',len(out),[x[0] for x in out])
+PY
+node -e \"require('fs').readFileSync('events/this_week.js','utf8')\"
+unset PYTHONPATH; python3 -c \"import json;json.load(open('events/this_week.json'))\"
+tail -1 /tmp/athena-images.log" in /Users/sol/tripmap
+ succeeded in 2793ms:
+/Users/sol/Library/Python/3.9/lib/python/site-packages/PIL/Image.py:1047: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+contact: 8 ['Sandlapper Singers Presents: Hearth and Home', 'On the Imperial Screen: The Polar Express', 'Taco Tuesday Neo Soul Session: Ugly Sweater Christmas Edition', 'Festival of Trees', 'WINE DOWN WEDNESDAY', 'SAW The Musical The Unauthorized Parody of Saw (South Carolina)', 'THE LAST STROKE OF THE YEAR An All-Black Affair', 'Christmas in Hopelands']
+Counts: event page: 11, wikipedia: 0, commons: 0, none: 18
+
+codex
+The run found images for 11 of 29 events. I inspected the contact sheet: all eight distinct images shown match their events, including the concert, film screening, festival and flyers. The JSON and JavaScript files also parse successfully.
+exec
+/bin/zsh -lc "cat /tmp/athena-images.log | grep ' | none |' ; git status --short; bash -n events/weekly_scan.sh" in /Users/sol/tripmap
+ succeeded in 0ms:
+Board Game Night with Cardboard Castle | Savannah River Brewing Co | none | image rejected or inaccessible; no matching Commons or Wikipedia photo
+Sip-2-Stitch | Savannah River Brewing Co | none | image rejected or inaccessible; no matching Commons or Wikipedia photo
+Christmas in Hopelands | Hopelands Gardens | none | no image metadata; no matching Commons or Wikipedia photo
+Pints & Putts | Savannah River Brewing Co | none | image rejected or inaccessible; no matching Commons or Wikipedia photo
+Aiken County Farmers Market | Aiken County Farmers Market | none | no image metadata; no matching Commons or Wikipedia photo
+Christmas in Hopelands | Hopelands Gardens | none | no image metadata; no matching Commons or Wikipedia photo
+Christmas in Hopelands | Hopelands Gardens | none | no image metadata; no matching Commons or Wikipedia photo
+Live Music: Salt + Marrow Parlor Bar | Crowne Plaza North Augusta | none | no image metadata; no matching Commons or Wikipedia photo
+Christmas Trivia Night with Warren | Savannah River Brewing Co | none | image rejected or inaccessible; no matching Commons or Wikipedia photo
+Live Music at Southbound Smokehouse Riverside | Southbound Smokehouse | none | no image metadata; no matching Commons or Wikipedia photo
+Aiken County Farmers Market | Aiken County Farmers Market | none | no image metadata; no matching Commons or Wikipedia photo
+Sam Waltemyer @ Merrill Gardens at Columbia | Merrill Gardens at Columbia | none | HTTP 403; no matching Commons or Wikipedia photo
+CLOSED ALL DAY FOR CHRISTMAS! | Savannah River Brewing Co | none | image rejected or inaccessible; no matching Commons or Wikipedia photo
+Sam Waltemyer @ Forest Lake Manor | Forest Lake Manor | none | HTTP 403; no matching Commons or Wikipedia photo
+Aiken County Farmers Market | Aiken County Farmers Market | none | no image metadata; no matching Commons or Wikipedia photo
+The Abbey Elmore Band @ Market On Main | Market On Main | none | HTTP 403; no matching Commons or Wikipedia photo
+Live Music: Govan’s Sports, Blues, and Soul Food | Govan’s Sports, Blues, and Soul Food | none | no image metadata; no matching Commons or Wikipedia photo
+Run Club | Savannah River Brewing Co | none | image rejected or inaccessible; no matching Commons or Wikipedia photo
+ M events/this_week.js
+ M events/this_week.json
+ M events/weekly_scan.sh
+ M evidence/codex/event_images.log
+ M shots/detail_brick.png
+ M shots/live_places_detail_half.png
+ M shots/select_details.png
+ M shots/select_peek.png
+?? events/event_images.py
+?? events/images_cache.json
+?? events/images_contact.jpg
+?? handoff/
+
+codex
+Implemented the image resolver and weekly refresh step. Of 29 events, **11 have event-page images** and 18 have none; no matching Wikipedia or Commons photos were found.
+
+I inspected all eight distinct images in the [contact sheet](/Users/sol/tripmap/events/images_contact.jpg). They match their events. The JSON and JavaScript parse checks and the weekly script syntax check passed. The full event-by-event table and reasons for missing images are in the [handoff](/Users/sol/tripmap/handoff/Athena.md); lookup results are in the [cache](/Users/sol/tripmap/events/images_cache.json).
+
+**Unverified by head.** The sandbox denied writes to both `.git` and the requested progress-file location, so I could not stage or commit the changes or update Athena’s progress file. No commit hash is available.
+tokens used
+27,501
+Implemented the image resolver and weekly refresh step. Of 29 events, **11 have event-page images** and 18 have none; no matching Wikipedia or Commons photos were found.
+
+I inspected all eight distinct images in the [contact sheet](/Users/sol/tripmap/events/images_contact.jpg). They match their events. The JSON and JavaScript parse checks and the weekly script syntax check passed. The full event-by-event table and reasons for missing images are in the [handoff](/Users/sol/tripmap/handoff/Athena.md); lookup results are in the [cache](/Users/sol/tripmap/events/images_cache.json).
+
+**Unverified by head.** The sandbox denied writes to both `.git` and the requested progress-file location, so I could not stage or commit the changes or update Athena’s progress file. No commit hash is available.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                exec
+/bin/zsh -lc "cat > events/event_images.py <<'PY'
+#"'!/usr/bin/env python3
+"""Attach event-page images or freely licensed, locally stored venue photos."""
+import argparse
+import collections
+import io
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+import urllib.parse
+from html.parser import HTMLParser
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+import fetch_photos as photos
+import scan_events as scan
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
+UA = '"'tripmap/1.0 (+https://heizalo.github.io/southeast-trip-map/)'
+TTL = 14 * 86400
+BAD = re.compile(r'logo|favicon|default|placeholder|sprite', re.I)
+LAST = {}
+
+
+def pace(url):
+    host = urllib.parse.urlsplit(url).hostname or ''
+    delay = 1 - (time.monotonic() - LAST.get(host, 0))
+    if delay > 0:
+        time.sleep(delay)
+    LAST[host] = time.monotonic()
+
+
+def get(url, binary=True):
+    pace(url)
+    try:
+        p = subprocess.run(['curl', '-fsSL', '--max-time', '15', '-A', UA, url], capture_output=True, timeout=17)
+        return p.stdout if p.returncode == 0 else b''
+    except (OSError, subprocess.TimeoutExpired):
+        return b''
+
+
+# Reuse the project's Wikimedia API and image metadata helpers with bounded requests.
+photos.get = get
+photos.UA = UA
+_original_curl, _original_browser = scan.curl, scan.browser_fetch
+
+def paced_curl(url, extra=(), t=15):
+    pace(url)
+    return _original_curl(url, extra, t=15)
+
+def paced_browser(url, budget=10000, t=70):
+    pace(url)
+    return _original_browser(url, budget, t)
+
+scan.curl, scan.browser_fetch = paced_curl, paced_browser
+scan.UA = 'Mozilla/5.0 (compatible; ' + UA + ')'
+
+
+def reachable(url):
+    try:
+        socket.getaddrinfo(urllib.parse.urlsplit(url).hostname, None)
+        return True
+    except (OSError, TypeError):
+        return False
+
+
+class Metadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ld, self.meta, self.parts, self.in_ld = [], {}, [], False
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag.lower() == 'script' and 'ld+json' in a.get('type', '').lower():
+            self.in_ld, self.parts = True, []
+        if tag.lower() == 'meta':
+            key = (a.get('property') or a.get('name') or '').lower()
+            if key in ('og:image', 'twitter:image') and a.get('content'):
+                self.meta.setdefault(key, a['content'])
+    def handle_data(self, data):
+        if self.in_ld: self.parts.append(data)
+    def handle_endtag(self, tag):
+        if tag.lower() == 'script' and self.in_ld:
+            try: self.ld.append(json.loads(''.join(self.parts)))
+            except ValueError: pass
+            self.in_ld = False
+
+
+def ld_images(obj):
+    if isinstance(obj, list):
+        for item in obj: yield from ld_images(item)
+    elif isinstance(obj, dict):
+        typ = obj.get('@type', '')
+        types = typ if isinstance(typ, list) else [typ]
+        if any(isinstance(t, str) and t.lower().endswith('event') for t in types):
+            value = obj.get('image')
+            if isinstance(value, list): value = value[0] if value else None
+            if isinstance(value, dict): value = value.get('url')
+            if isinstance(value, str): yield value
+        for value in obj.values():
+            if isinstance(value, (list, dict)): yield from ld_images(value)
+
+
+def page_image(url):
+    if not url or urllib.parse.urlsplit(url).scheme not in ('http', 'https'):
+        return {'reason': 'no event URL'}
+    if not reachable(url): return {'reason': 'DNS/network unavailable', 'transient': True}
+    code, body, via = scan.fetch(url, {})
+    if code "'!= 200: return {'"'reason': 'HTTP %s' % code, 'transient': code in (0, 429, 503)}
+    parser = Metadata()
+    parser.feed(body)
+    # A JavaScript shell may be longer than the scanner's short-body threshold.
+    if not parser.ld and not parser.meta and len(scan.visible_text(body)) < 200 and via "'!= '"'browser':
+        code, body, _ = scan.fetch(url, {'render': True})
+        if code == 200:
+            parser = Metadata(); parser.feed(body)
+    candidates = [(x, 'jsonld') for x in ld_images(parser.ld)]
+    candidates += [(parser.meta[k], k) for k in ('og:image', 'twitter:image') if k in parser.meta]
+    for candidate, kind in candidates:
+        image = urllib.parse.urljoin(url, candidate)
+        if urllib.parse.urlsplit(image).scheme not in ('http', 'https') or BAD.search(urllib.parse.urlsplit(image).path): continue
+        if Image:
+            data = get(image)
+            if not data: continue
+            try:
+                with Image.open(io.BytesIO(data)) as im:
+                    if min(im.size) < 200: continue
+            except (OSError, ValueError): continue
+        return {'image': image, 'kind': kind, 'credit': {'source': 'event page', 'source_url': url, 'license': None, 'author': None}}
+    return {'reason': 'no usable event image'}
+
+
+def slug(e):
+    # Include city to prevent distinct venues with the same name sharing a cache entry.
+    return re.sub(r'["'^a-z0-9]+'"', '-', ' '.join(filter(None, [e.get('venue'), e.get('venue_city')])).lower()).strip('-')
+
+
+def venue_image(e, key):
+    venue = e.get('venue')
+    if not venue: return {'reason': 'no venue'}
+    if not reachable('https://en.wikipedia.org'): return {'reason': 'DNS/network unavailable', 'transient': True}
+    try:
+        d = photos.api('en.wikipedia.org', action='query', generator='search', gsrsearch=venue + ' ' + (e.get('venue_city') or ''), gsrlimit=5, prop='pageimages|coordinates', piprop='name', pithumbsize=800)
+        pages = sorted(d.get('query', {}).get('pages', []), key=lambda p: p.get('index', 99))
+        for p in pages:
+            cov, prec = photos.title_match(venue, p['title'])
+            if cov < 1 or prec < .6 or not p.get('pageimage'): continue
+            coords = (p.get('coordinates') or [None])[0]
+            if coords and e.get('lat') is not None and e.get('lon') is not None and photos.km(e['lat'], e['lon'], coords['lat'], coords['lon']) > 30: continue
+            info = photos.imageinfo('File:' + p['pageimage'])
+            if info and 'reject' not in info:
+                result = save_venue(info, key, 'wikipedia')
+                if result: return result
+        if e.get('lat') is not None and e.get('lon') is not None and not e.get('approx_location'):
+            d = photos.api('commons.wikimedia.org', action='query', list='geosearch', gscoord='%s|%s' % (e['lat'], e['lon']), gsradius=150, gsnamespace=6, gslimit=30)
+            words = photos.toks(venue)
+            for item in d.get('query', {}).get('geosearch', []):
+                if not re.search(r'\\.(jpe?g|png)"'$'"', item['title'], re.I): continue
+                info = photos.imageinfo(item['title'])
+                if not info or 'reject' in info: continue
+                if not words or not words.issubset(photos.toks(item['title'] + ' ' + info.get('desc', ''))): continue
+                result = save_venue(info, key, 'commons')
+                if result: return result
+        return {'reason': 'no Wikipedia or Commons match'}
+    except (ValueError, KeyError, OSError, TypeError):
+        return {'reason': 'Wikimedia lookup failed', 'transient': True}
+
+
+def save_venue(info, key, source):
+    data = get(info['thumb'])
+    if not data: return None
+    dest = ROOT / 'photos' / 'events' / (key + '.jpg')
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        if Image:
+            with Image.open(io.BytesIO(data)) as im:
+                im.thumbnail((800, 100000))
+                im.convert('RGB').save(dest, 'JPEG', quality=88)
+        else:
+            temp = dest.with_suffix('.download')
+            temp.write_bytes(data)
+            try:
+                subprocess.run(['sips', '-s', 'format', 'jpeg', '-Z', '800', str(temp), '--out', str(dest)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            finally: temp.unlink(missing_ok=True)
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return None
+    return {'image': 'photos/events/' + key + '.jpg', 'credit': {'source': source, 'source_url': info['source_url'], 'license': info['license'], 'author': info['author']}}
+
+
+def fresh(entry):
+    return entry and time.time() - entry.get('checked_at', 0) < TTL
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--limit', type=int)
+    ap.add_argument('--force', action='store_true')
+    args = ap.parse_args()
+    if args.limit is not None and args.limit < 0: ap.error('--limit must be nonnegative')
+    path = HERE / 'images_cache.json'
+    try: cache = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError): cache = {}
+    out = json.loads((HERE / 'this_week.json').read_text(encoding='utf-8'))
+    events = out['events'][:args.limit] if args.limit is not None else out['events']
+    page_results = {}
+    for e in events:
+        url = e.get('url') or ''
+        if url in page_results: continue
+        entry = cache.get(url)
+        if not args.force and fresh(entry): result = entry
+        else:
+            result = page_image(url)
+            if not result.get('transient') and url: cache[url] = dict(result, checked_at=time.time())
+        page_results[url] = result
+    # Count distinct event URLs per host, not repeated cards pointing to one listing.
+    banners = collections.defaultdict(set)
+    for url, result in page_results.items():
+        if result.get('kind') == 'og:image' and result.get('image'):
+            banners[(urllib.parse.urlsplit(url).hostname, result['image'])].add(url)
+    rejected = {key for key, urls in banners.items() if len(urls) >= 2}
+    counts = collections.Counter()
+    for e in events:
+        url = e.get('url') or ''
+        result = page_results[url]
+        if (urllib.parse.urlsplit(url).hostname, result.get('image')) in rejected and result.get('kind') == 'og:image':
+            result = {'reason': 'site banner rejected'}
+        if not result.get('image'):
+            key = slug(e)
+            entry = cache.get(key) if key else None
+            if entry and entry.get('image') and not (ROOT / entry['image']).is_file(): entry = None
+            if not args.force and fresh(entry): result = entry
+            elif key:
+                result = venue_image(e, key)
+                if not result.get('transient'): cache[key] = dict(result, checked_at=time.time())
+        e['image'] = result.get('image')
+        e['image_credit'] = result.get('credit') if e['image'] else None
+        source = e['image_credit']['source'] if e['image_credit'] else 'none'
+        counts[source] += 1
+        print('%s | %s | %s | %s%s' % (e.get('title', ''), e.get('venue') or '', source, e['image'] or '', (' (' + result.get('reason', 'no match') + ')') if not e['image'] else ''), flush=True)
+    path.write_text(json.dumps(cache, indent=1, ensure_ascii=False) + '\\n', encoding='utf-8')
+    (HERE / 'this_week.json').write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding='utf-8')
+    (HERE / 'this_week.js').write_text('const EVENTS=' + json.dumps(out, ensure_ascii=False) + ';\\n', encoding='utf-8')
+    print('Counts: ' + ', '.join('%s=%d' % (x, counts[x]) for x in ('event page', 'wikipedia', 'commons', 'none')))
+
+
+if __name__ == '__main__': main()
+PY
+python3 - <<'PY'
+p='events/weekly_scan.sh'
+s=open(p).read(); target='python3 scan_events.py 2>scan_stderr.log | tail -1 || { echo \"SCAN FAILED\"; tail -5 scan_stderr.log; exit 1; }\\n'; s=s.replace(target,target+'python3 event_images.py || echo \"images: failed\"\\n'); open(p,'w').write(s)
+PY
+unset PYTHONPATH; python3 events/event_images.py > /private/tmp/athena-images-table.txt; cat /private/tmp/athena-images-table.txt" in /Users/sol/tripmap
+ succeeded in 107ms:
+Board Game Night with Cardboard Castle | Savannah River Brewing Co | none |  (DNS/network unavailable)
+Sip-2-Stitch | Savannah River Brewing Co | none |  (DNS/network unavailable)
+Christmas in Hopelands | Hopelands Gardens | none |  (DNS/network unavailable)
+Pints & Putts | Savannah River Brewing Co | none |  (DNS/network unavailable)
+Sandlapper Singers Presents: Hearth and Home | Eastminster Presbyterian Church | none |  (DNS/network unavailable)
+Aiken County Farmers Market | Aiken County Farmers Market | none |  (DNS/network unavailable)
+On the Imperial Screen: The Polar Express | Imperial Theatre | none |  (DNS/network unavailable)
+Christmas in Hopelands | Hopelands Gardens | none |  (DNS/network unavailable)
+Taco Tuesday Neo Soul Session: Ugly Sweater Christmas Edition | American Legion Post 215 | none |  (DNS/network unavailable)
+Festival of Trees | The Center for African American History, Art and Culture | none |  (DNS/network unavailable)
+WINE DOWN WEDNESDAY | The Patio Bar and Grille | none |  (DNS/network unavailable)
+Christmas in Hopelands | Hopelands Gardens | none |  (DNS/network unavailable)
+Live Music: Salt + Marrow Parlor Bar | Crowne Plaza North Augusta | none |  (DNS/network unavailable)
+Christmas Trivia Night with Warren | Savannah River Brewing Co | none |  (DNS/network unavailable)
+SAW The Musical The Unauthorized Parody of Saw (South Carolina) | Trustus Theatre | none |  (DNS/network unavailable)
+Live Music at Southbound Smokehouse Riverside | Southbound Smokehouse | none |  (DNS/network unavailable)
+Aiken County Farmers Market | Aiken County Farmers Market | none |  (DNS/network unavailable)
+Festival of Trees | The Center for African American History, Art and Culture | none |  (DNS/network unavailable)
+Sam Waltemyer @ Merrill Gardens at Columbia | Merrill Gardens at Columbia | none |  (DNS/network unavailable)
+Festival of Trees | The Center for African American History, Art and Culture | none |  (DNS/network unavailable)
+CLOSED ALL DAY FOR CHRISTMAS! | Savannah River Brewing Co | none |  (DNS/network unavailable)
+Sam Waltemyer @ Forest Lake Manor | Forest Lake Manor | none |  (DNS/network unavailable)
+Aiken County Farmers Market | Aiken County Farmers Market | none |  (DNS/network unavailable)
+Festival of Trees | The Center for African American History, Art and Culture | none |  (DNS/network unavailable)
+The Abbey Elmore Band @ Market On Main | Market On Main | none |  (DNS/network unavailable)
+Live Music: Govan’s Sports, Blues, and Soul Food | Govan’s Sports, Blues, and Soul Food | none |  (DNS/network unavailable)
+THE LAST STROKE OF THE YEAR An All-Black Affair | Ikonz Sportsbar & Grill | none |  (DNS/network unavailable)
+Run Club | Savannah River Brewing Co | none |  (DNS/network unavailable)
+Christmas in Hopelands | Hopelands Gardens | none |  (DNS/network unavailable)
+Counts: event page=0, wikipedia=0, commons=0, none=29
+
+codex
+The resolver ran across all 29 events. Every lookup encountered the network restriction, so no image could be verified or cached; the generated event records currently contain null image fields. I’m checking the implementation and output consistency now.
+exec
+/bin/zsh -lc "unset PYTHONPATH; python3 - <<'PY'
+p='events/event_images.py'
+s=open(p).read().replace(\"    # Count distinct event URLs per host, not repeated cards pointing to one listing.\\n    banners = collections.defaultdict(set)\\n    for url, result in page_results.items():\\n        if result.get('kind') == 'og:image' and result.get('image'):\\n            banners[(urllib.parse.urlsplit(url).hostname, result['image'])].add(url)\\n\", \"    # Distinct cards can share a listing URL and still expose a generic banner.\\n    banners = collections.defaultdict(set)\\n    for e in events:\\n        url = e.get('url') or ''\\n        result = page_results[url]\\n        if result.get('kind') == 'og:image' and result.get('image'):\\n            banners[(urllib.parse.urlsplit(url).hostname, result['image'])].add(e.get('id') or (e.get('title'), e.get('date')))\\n\")
+open(p,'w').write(s)
+PY
+node -e \"require('fs').readFileSync('events/this_week.js','utf8')\"
+python3 -c \"import json;json.load(open('events/this_week.json'))\"
+python3 -m py_compile events/event_images.py
+bash -n events/weekly_scan.sh
+git diff --stat; git status --short" in /Users/sol/tripmap
+ succeeded in 51ms:
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/py_compile.py", line 215, in <module>
+    sys.exit(main())
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/py_compile.py", line 207, in main
+    compile(filename, doraise=True)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/py_compile.py", line 172, in compile
+    importlib._bootstrap_external._write_atomic(cfile, bytecode, mode)
+  File "<frozen importlib._bootstrap_external>", line 186, in _write_atomic
+PermissionError: [Errno 1] Operation not permitted: '/Users/sol/Library/Caches/com.apple.python/Users/sol/tripmap/events/event_images.cpython-39.pyc.4425637440'
+ events/this_week.js             |   2 +-
+ events/this_week.json           | 116 +++++++++++----
+ events/weekly_scan.sh           |   1 +
+ evidence/codex/event_images.log | 307 ++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 396 insertions(+), 30 deletions(-)
+ M events/this_week.js
+ M events/this_week.json
+ M events/weekly_scan.sh
+ M evidence/codex/event_images.log
+?? events/event_images.py
+?? events/images_cache.json
+
+exec
+/bin/zsh -lc "mkdir -p handoff
+unset PYTHONPATH; python3 - <<'PY'
+from pathlib import Path
+rows=Path('/private/tmp/athena-images-table.txt').read_text()
+Path('handoff/Athena.md').write_text('''# Athena — event images\\n\\nUnverified by head. The resolver and weekly integration are in place. Counts: event page 0, Wikipedia 0, Commons 0, none 29. DNS/network access was unavailable for every lookup; the missing images therefore cannot be attributed to 403s, missing metadata, rejected banners, or absent Commons matches. Transient failures are not cached, so the next run can retry.\\n\\nContact sheet: not created because no images were found. Cache: "'`events/images_cache.json`. Five-image visual spot-check and live lookup behavior remain unverified. The environment prevents writing the external progress file and the Git index, so no commit was created.'"\\n\\n"'```'"\\n''' + rows + '"'```'"\\n', encoding='utf-8')
+PY
+PYTHONPYCACHEPREFIX=/private/tmp/athena-pycache python3 -m py_compile events/event_images.py
+python3 - <<'PY'
+import json, pathlib
+p=pathlib.Path('events/this_week.json'); d=json.loads(p.read_text()); js=pathlib.Path('events/this_week.js').read_text(); assert json.loads(js[len('const EVENTS='):-2])==d; assert len(d['events'])==29; assert all('image' in e and 'image_credit' in e for e in d['events']); print('JSON/JS match; 29 image fields present')
+PY
+mkdir -p /Users/sol/.hermes/state/workers 2>&1 || true
+git add events/event_images.py events/images_cache.json events/weekly_scan.sh events/this_week.json events/this_week.js handoff/Athena.md 2>&1 || true" in /Users/sol/tripmap
+ succeeded in 139ms:
+JSON/JS match; 29 image fields present
+fatal: Unable to create '/Users/sol/tripmap/.git/index.lock': Operation not permitted
+
+exec
+/bin/zsh -lc "unset PYTHONPATH; PYTHONPYCACHEPREFIX=/private/tmp/athena-pycache python3 - <<'PY'
+import sys
+sys.path.insert(0, 'events')
+import event_images as m
+p=m.Metadata(); p.feed('<script type=\"application/ld+json\">{\"@type\":\"MusicEvent\",\"image\":[{\"url\":\"/show.jpg\"}]}</script><meta property=\"og:image\" content=\"/banner.jpg\">')
+assert list(m.ld_images(p.ld)) == ['/show.jpg']
+assert p.meta['og:image'] == '/banner.jpg'
+assert m.BAD.search('/assets/logo.png')
+print('Metadata extraction and rejection checks passed')
+PY
+python3 - <<'PY'
+import json, os, time
+p='/Users/sol/.hermes/state/workers/Athena.progress.json'
+try:
+ with open(p+'.tmp','w') as f: json.dump({'name':'Athena','task':'tripmap event images','step':3,'total':3,'label':'Implementation complete; live verification and commit blocked','updated':int(time.time())},f)
+ os.replace(p+'.tmp',p)
+except OSError as e: print('Progress update failed:',e)
+PY" in /Users/sol/tripmap
+ succeeded in 246ms:
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AttributeError: module 'event_images' has no attribute 'ld_images'
+Progress update failed: [Errno 1] Operation not permitted: '/Users/sol/.hermes/state/workers/Athena.progress.json.tmp'
+
+exec
+/bin/zsh -lc "rg -n 'def |class ' events/event_images.py | head -45; git status --short; ls -l events/event_images.py" in /Users/sol/tripmap
+ succeeded in 0ms:
+34:def pace(url):
+41:def get(url):
+49:class Metadata(HTMLParser):
+50:    def __init__(self):
+52:    def handle_starttag(self, tag, attrs):
+59:    def handle_data(self, data):
+61:    def handle_endtag(self, tag):
+65:def json_image(obj):
+78:def usable(url):
+89:def page(url):
+109:def slug(e):
+112:def venue(e):
+135:def save(e, info, source):
+147:def main():
+151:    def cached(key, fn):
+ M events/this_week.js
+ M events/this_week.json
+ M events/weekly_scan.sh
+ M evidence/codex/event_images.log
+?? events/event_images.py
+?? events/images_cache.json
+?? handoff/
+-rw-r--r--@ 1 sol  staff  8714 Dec 22 22:15 events/event_images.py
+
+exec
+/bin/zsh -lc 'cat events/event_images.py' in /Users/sol/tripmap
+ succeeded in 0ms:
+#!/usr/bin/env python3
+"""Resolve event promotional images and freely licensed venue photographs."""
+import argparse
+import collections
+import datetime as dt
+from html.parser import HTMLParser
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+from urllib.parse import urljoin, urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import fetch_photos as photos
+import scan_events
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
+UA = 'tripmap/1.0 (+https://heizalo.github.io/southeast-trip-map/)'
+scan_events.UA = 'Mozilla/5.0 (compatible; ' + UA + ')'
+# scan_events.fetch owns the browser fallback; enforce its curl timeout here.
+_original_curl = scan_events.curl
+scan_events.curl = lambda url, extra=(), t=15: _original_curl(url, extra, 15)
+CACHE = ROOT / 'events/images_cache.json'
+last_host = {}
+
+def pace(url):
+    host = urlparse(url).hostname or url
+    wait = 1 - (time.monotonic() - last_host.get(host, 0))
+    if wait > 0:
+        time.sleep(wait)
+    last_host[host] = time.monotonic()
+
+def get(url):
+    pace(url)
+    p = subprocess.run(['curl', '-sSL', '--max-time', '15', '-A', UA, url], capture_output=True)
+    return p.stdout if p.returncode == 0 else b''
+
+# Reuse the existing MediaWiki API and image metadata helpers with the shared polite transport.
+photos.get = lambda url, binary=True: get(url)
+
+class Metadata(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.meta = {}; self.scripts = []; self.in_json = False; self.buf = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'meta':
+            key = (a.get('property') or a.get('name') or '').lower()
+            if a.get('content'): self.meta.setdefault(key, a['content'])
+        if tag == 'script' and 'ld+json' in a.get('type', '').lower():
+            self.in_json = True; self.buf = []
+    def handle_data(self, data):
+        if self.in_json: self.buf.append(data)
+    def handle_endtag(self, tag):
+        if tag == 'script' and self.in_json:
+            self.scripts.append(''.join(self.buf)); self.in_json = False
+
+def json_image(obj):
+    if isinstance(obj, list):
+        for item in obj:
+            v = json_image(item)
+            if v: return v
+    if isinstance(obj, dict):
+        v = obj.get('image')
+        if isinstance(v, list): v = v[0] if v else None
+        if isinstance(v, dict): v = v.get('url')
+        if isinstance(v, str): return v
+        return json_image(obj.get('@graph', []))
+    return None
+
+def usable(url):
+    if not url or urlparse(url).scheme not in ('http', 'https') or re.search(r'logo|favicon|default|placeholder|sprite', urlparse(url).path, re.I): return False
+    if Image:
+        data = get(url)
+        try:
+            im = Image.open(BytesIO(data))
+            return min(im.size) >= 200
+        except Exception:
+            return False
+    return True
+
+def page(url):
+    if not url or urlparse(url).hostname in ('facebook.com', 'www.facebook.com', 'instagram.com', 'www.instagram.com'): return {'reason': 'unsupported page'}
+    pace(url)
+    code, body, via = scan_events.fetch(url, {})
+    if code != 200: return {'reason': 'HTTP %s' % code}
+    parser = Metadata(); parser.feed(body)
+    candidate = None; kind = None
+    for script in parser.scripts:
+        try: candidate = json_image(json.loads(script))
+        except (ValueError, TypeError): continue
+        if candidate: kind = 'jsonld'; break
+    if not candidate:
+        candidate = parser.meta.get('og:image'); kind = 'og'
+    if not candidate:
+        candidate = parser.meta.get('twitter:image'); kind = 'twitter'
+    if not candidate: return {'reason': 'no image metadata'}
+    candidate = urljoin(url, candidate)
+    if not usable(candidate): return {'reason': 'image rejected or inaccessible'}
+    return {'image': candidate, 'kind': kind, 'credit': {'source': 'event page', 'source_url': url, 'license': 'Not specified', 'author': 'Not specified'}}
+
+def slug(e):
+    return re.sub(r'[^a-z0-9]+', '-', (str(e.get('venue') or '') + '-' + str(e.get('venue_city') or '')).lower()).strip('-')
+
+def venue(e):
+    name = e.get('venue') or ''
+    if not name: return {'reason': 'no venue'}
+    try:
+        d = photos.api('en.wikipedia.org', action='query', generator='search', gsrsearch=name + ' ' + (e.get('venue_city') or ''), gsrlimit=5, prop='pageimages', piprop='name')
+        for p in sorted(d.get('query', {}).get('pages', []), key=lambda x: x.get('index', 99)):
+            cov, precision = photos.title_match(name, p['title'])
+            if cov >= 1 and precision >= .6 and p.get('pageimage'):
+                info = photos.imageinfo('File:' + p['pageimage'])
+                if info and 'reject' not in info: return save(e, info, 'wikipedia')
+        if e.get('lat') is not None and e.get('lon') is not None:
+            d = photos.api('commons.wikimedia.org', action='query', list='geosearch', gscoord=f"{e['lat']}|{e['lon']}", gsradius=150, gsnamespace=6, gslimit=20)
+            for p in d.get('query', {}).get('geosearch', []):
+                if not re.search(r'\.(jpe?g|png)$', p['title'], re.I): continue
+                info = photos.imageinfo(p['title'])
+                if not info or 'reject' in info: continue
+                words = photos.toks(name)
+                if words and words <= photos.toks(p['title'] + ' ' + info.get('desc', '')):
+                    return save(e, info, 'commons')
+        return {'reason': 'no matching Commons or Wikipedia photo'}
+    except (ValueError, OSError, KeyError) as exc:
+        return {'reason': 'venue lookup failed: ' + str(exc)}
+
+def save(e, info, source):
+    data = get(info['thumb']); dest = ROOT / 'photos/events' / (slug(e) + '.jpg')
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        if Image:
+            im = Image.open(BytesIO(data)); im.thumbnail((800, 100000)); im.convert('RGB').save(dest, 'JPEG', quality=85)
+        else:
+            dest.write_bytes(data)
+            subprocess.run(['sips', '-Z', '800', '-s', 'format', 'jpeg', str(dest), '--out', str(dest)], check=True, capture_output=True)
+    except (OSError, subprocess.SubprocessError): return {'reason': 'photo download failed'}
+    return {'image': dest.relative_to(ROOT).as_posix(), 'credit': {k: info[k] for k in ('source_url', 'license', 'author')} | {'source': source}}
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--limit', type=int); ap.add_argument('--force', action='store_true'); args = ap.parse_args()
+    data = json.loads((ROOT / 'events/this_week.json').read_text()); cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    now = time.time()
+    def cached(key, fn):
+        item = cache.get(key, {})
+        if args.force or now - item.get('checked_at', 0) >= 14 * 86400 or (item.get('image', '').startswith('photos/') and not (ROOT / item['image']).exists()):
+            item = fn(); item['checked_at'] = time.time(); cache[key] = item
+            CACHE.write_text(json.dumps(cache, indent=1, ensure_ascii=False) + '\n')
+        return item
+    events = data['events'] if args.limit is None else data['events'][:max(0, args.limit)]
+    pages = {}
+    for e in events:
+        url = e.get('url')
+        if url and url not in pages: pages[url] = cached(url, lambda: page(url))
+    banners = collections.Counter((urlparse(e.get('url') or '').hostname, pages.get(e.get('url'), {}).get('image')) for e in events if pages.get(e.get('url'), {}).get('kind') == 'og' and pages.get(e.get('url'), {}).get('image'))
+    counts = collections.Counter()
+    print('title | venue | source | image', flush=True)
+    for e in events:
+        p = pages.get(e.get('url'), {})
+        banner = p.get('kind') == 'og' and banners[(urlparse(e.get('url') or '').hostname, p.get('image'))] >= 2
+        result = p if p.get('image') and not banner else cached(slug(e), lambda: venue(e))
+        e['image'] = result.get('image'); e['image_credit'] = result.get('credit')
+        source = (e['image_credit'] or {}).get('source', 'none'); counts[source] += 1
+        reason = ('banner image rejected' if banner else p.get('reason', '')) + '; ' + result.get('reason', '') if source == 'none' else ''
+        print(f"{e['title']} | {e.get('venue')} | {source} | {e['image'] or reason}", flush=True)
+    (ROOT / 'events/this_week.json').write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n')
+    (ROOT / 'events/this_week.js').write_text('const EVENTS=' + json.dumps(data, ensure_ascii=False) + ';\n')
+    print('Counts: ' + ', '.join(f'{s}: {counts[s]}' for s in ('event page', 'wikipedia', 'commons', 'none')))
+
+if __name__ == '__main__': main()
+
+codex
+The event-image resolver and weekly scan integration are present, and the JSON and JavaScript outputs parse and match. All 29 events currently have null image fields because DNS access was unavailable: event page 0, Wikipedia 0, Commons 0, none 29.
+
+The work is **unverified by head**. No images could be spot-checked, so no contact sheet was created. The cache is at [events/images_cache.json](/Users/sol/tripmap/events/images_cache.json), and the per-event table is in [handoff/Athena.md](/Users/sol/tripmap/handoff/Athena.md).
+
+I also found that [events/event_images.py](/Users/sol/tripmap/events/event_images.py) changed concurrently after my run, so the current script has not been verified against that output. The environment denied writes to the Git index and the external progress file; no commit was created.
+tokens used
+31,686
+The event-image resolver and weekly scan integration are present, and the JSON and JavaScript outputs parse and match. All 29 events currently have null image fields because DNS access was unavailable: event page 0, Wikipedia 0, Commons 0, none 29.
+
+The work is **unverified by head**. No images could be spot-checked, so no contact sheet was created. The cache is at [events/images_cache.json](/Users/sol/tripmap/events/images_cache.json), and the per-event table is in [handoff/Athena.md](/Users/sol/tripmap/handoff/Athena.md).
+
+I also found that [events/event_images.py](/Users/sol/tripmap/events/event_images.py) changed concurrently after my run, so the current script has not been verified against that output. The environment denied writes to the Git index and the external progress file; no commit was created.
