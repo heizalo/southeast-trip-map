@@ -63,6 +63,7 @@ try {
       chk(name + ' search field replaced by card at peek', await ev(`getComputedStyle(document.querySelector('.search')).display==='none'`));
       await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(1500);
       const dd = JSON.parse(await ev(`JSON.stringify((()=>{const c=document.getElementById('card-${iso}'),r=c.getBoundingClientRect(),s=document.getElementById('sscroll').getBoundingClientRect();return {st:__sheet.state(),more:getComputedStyle(c.querySelector('.more')).display,inView:r.top>=s.top-4&&r.top<s.bottom-80}})())`));
+      await snapPngEarly('shots/select_details.png');
       chk(name + ' Details -> half, card expanded, scrolled into view', dd.st === 'half' && dd.more === 'block' && dd.inView, JSON.stringify(dd));
       await click(40, 150); await sleep(1000);
       chk(name + ' tap empty map deselects (pin, card, selcard)', await ev(`!document.querySelector('.pin.sel')&&!document.querySelector('article.sel')&&document.getElementById('selcard').innerHTML===''`), await ev(`(e=>e&&e.tagName+'.'+e.className)(document.elementFromPoint(40,150))`));
@@ -81,7 +82,7 @@ try {
       chk(name + ' Escape deselects; sheet back at half', await ev(`!document.querySelector('.pin.sel')&&__sheet.state()==='half'`), await ev(`__sheet.state()`));
       await ev(`document.getElementById('card-brick-pond-park').click()`); await sleep(1200);
       chk(name + ' Brick Pond note shown in selected card', await ev(`/first kiss/.test((document.querySelector('#selcard .sc-note')||{textContent:''}).textContent)`));
-      await snapPngEarly('shots/select_peek_test.png');
+      await snapPngEarly('shots/select_peek.png');
       await ev(`document.querySelector('#selcard .sc-x').click()`); await sleep(800);
       // half snap: list scrolls inside the sheet (wheel + real touch swipe); header drags
       const sc0 = await R('#sscroll'), ly = Math.round(sc0.t + 60);
@@ -98,6 +99,7 @@ try {
       await ev(`__sheet.snap('half')`); await sleep(500);
     } else {
       chk(name + ' desktop: panel stays docked, selcard hidden, card expanded', await ev(`document.getElementById('sheet').getBoundingClientRect().width===380&&getComputedStyle(document.getElementById('selcard')).display==='none'&&getComputedStyle(document.querySelector('#card-${iso} .more')).display==='block'`));
+      await snapPngEarly('shots/select_desktop.png');
       chk(name + ' pin in clear map area (right of panel)', S1.pinX > 404, String(S1.pinX));
       await click(w - 60, 600); await sleep(1000);
       chk(name + ' tap empty map deselects', await ev(`!document.querySelector('.pin.sel')&&!document.querySelector('article.sel')`));
