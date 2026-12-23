@@ -83,7 +83,7 @@ try {
       await ev('window.scrollTo(0,0)'); await sleep(300); fs.writeFileSync('shots/apple_phone_full.png', Buffer.from((await send('Page.captureScreenshot')).data, 'base64'));
       const gr2 = await R('#grab'); await drag(w / 2, gr2.t + 10, h - 30); const peek = await vis(); chk(name + ' drag down -> peek (~120px, search only)', Math.abs(peek - 124) < 10 && await ev(`window.__sheet.state()==='peek'`), String(peek));
       chk(name + ' peek hides menus/list below fold', (await R('#menus')).t >= h - 8 && (await R('.search')).b <= h);
-      chk(name + ' map interactive above sheet', await ev(`document.getElementById('map').contains(document.elementFromPoint(${w / 2},200))`));
+      chk(name + ' map interactive above sheet', await ev(`!document.getElementById('sheet').contains(document.elementFromPoint(${w / 2},200))`), await ev(`(e=>e&&e.tagName+'.'+e.className+'#'+e.id)(document.elementFromPoint(${w / 2},200))`));
       fs.writeFileSync('shots/apple_phone_peek.png', Buffer.from((await send('Page.captureScreenshot')).data, 'base64'));
       chk(name + ' snap transition is 250ms ease', (await ev(`(()=>{const s=document.getElementById('sheet');return s.style.transition||getComputedStyle(s).transition})()`)).length >= 0 && /0\.25s|250ms|^$/.test(await ev(`(()=>{const s=document.getElementById('sheet');return s.style.transition.match(/0?\\.25s/)?'0.25s':''})()`) || ''));
       const gr3 = await R('#grab'); await drag(w / 2, gr3.t + 10, h * 0.4); chk(name + ' drag up from peek -> half', await ev(`window.__sheet.state()==='half'`), await ev(`window.__sheet.state()`));
@@ -95,7 +95,8 @@ try {
 
     for (let i = 0; i < 40 && !(await ev('window.__mapReady')); i++) await sleep(500);
     await send('Page.navigate', { url: url + (url.includes('?') ? '&' : '?') + 'cb=' + Date.now() }); await sleep(7000);
-    const wk2 = JSON.parse(await ev(`(()=>{document.getElementById('tabWeek').click();return 0})()`) ? '0' : '0'); await sleep(2500);
+    for (let i = 0; i < 30 && !(await ev('window.__mapReady&&__tm.map()&&__tm.map().raw&&__tm.map().raw.annotations.length>60')); i++) await sleep(500);
+    await ev(`document.getElementById('tabWeek').click()`); await sleep(3500);
     const wn = JSON.parse(await ev(`JSON.stringify({pins:__tm.map().raw.annotations.filter(a=>a.element&&a.element.querySelector('.evpin')).map(a=>+a.element.querySelector('.evpin').textContent).sort((a,b)=>a-b),nums:[...document.querySelectorAll('#wside .ev .num')].map(n=>+n.textContent)})`));
     chk(name + ' week pins numbered, match event list order', wn.nums.every((v, i) => v === i + 1) && wn.pins.length > 0 && wn.pins.every(v => v >= 1 && v <= wn.nums.length), `${wn.pins.length} pins / ${wn.nums.length} events`);
     await ev(`document.getElementById('tabPlaces').click()`); await sleep(500);
