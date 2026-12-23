@@ -62,9 +62,19 @@ try {
       chk(name + ' selected card in peek: number, name, town, drive, Directions, Details, X', S1.disp === 'block' && S1.num === isoS.n && S1.name === isoS.name && S1.town && S1.dir && S1.det && S1.x && S1.cb <= h, JSON.stringify(S1));
       chk(name + ' search field replaced by card at peek', await ev(`getComputedStyle(document.querySelector('.search')).display==='none'`));
       await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(1500);
-      const dd = JSON.parse(await ev(`JSON.stringify((()=>{const c=document.getElementById('card-${iso}'),r=c.getBoundingClientRect(),s=document.getElementById('sscroll').getBoundingClientRect();return {st:__sheet.state(),more:getComputedStyle(c.querySelector('.more')).display,inView:r.top>=s.top-4&&r.top<s.bottom-80}})())`));
+      const ONLY = `JSON.stringify((()=>{const d=document.getElementById('detail'),v=e=>{if(!e||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&r.left<innerWidth};return {st:__sheet.state(),inD:__sheet.inDetail(),nums:[...document.querySelectorAll('.num')].filter(v).length,name:(d.querySelector('.dt-name')||{}).textContent,note:(d.querySelector('.qnote')||{}).textContent||'',arts:[...document.querySelectorAll('article')].filter(v).length,search:v(document.querySelector('.search')),tabs:v(document.querySelector('.tabs')),bad:/\\bnull\\b|undefined/.test(d.textContent)}})())`;
+      const dd = JSON.parse(await ev(ONLY));
       await snapPngEarly('shots/select_details.png');
-      chk(name + ' Details -> half, card expanded, scrolled into view', dd.st === 'half' && dd.more === 'block' && dd.inView, JSON.stringify(dd));
+      chk(name + ' Details -> detail view (half) showing ONLY this stop', dd.inD && dd.st === 'half' && dd.nums === 1 && dd.name === isoS.name && dd.arts === 0 && !dd.search && !dd.tabs && !dd.bad, JSON.stringify(dd));
+      { const g = await R('#grab'); await drag(w / 2, g.t + 12, h - 10); await sleep(900); }
+      const dp = JSON.parse(await ev(ONLY));
+      chk(name + ' drag detail down -> peek with selected card (no list, no detail)', dp.st === 'peek' && !dp.inD && dp.nums === 1 && dp.arts === 0 && !dp.search, JSON.stringify(dp));
+      await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(1200);
+      await ev(`document.querySelector('#detail .dt-x').click()`); await sleep(1000);
+      chk(name + ' X in detail -> list back (search visible), nothing selected', await ev(`!__sheet.inDetail()&&getComputedStyle(document.querySelector('.search')).display!=='none'&&!document.querySelector('.pin.sel')&&document.getElementById('detail').innerHTML===''`));
+      await ev(`__sheet.snap('half')`); await sleep(500);
+      await ev(`document.getElementById('card-${iso}').click()`); await sleep(1200);
+      await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(1200);
       await click(40, 150); await sleep(1000);
       chk(name + ' tap empty map deselects (pin, card, selcard)', await ev(`!document.querySelector('.pin.sel')&&!document.querySelector('article.sel')&&document.getElementById('selcard').innerHTML===''`), await ev(`(e=>e&&e.tagName+'.'+e.className)(document.elementFromPoint(40,150))`));
       // X path from half restores half + search; X path from peek restores peek + search
@@ -77,13 +87,16 @@ try {
       chk(name + ' X from peek -> peek with search field', await ev(`__sheet.state()==='peek'&&document.querySelector('.search').getBoundingClientRect().bottom<=${h}&&getComputedStyle(document.querySelector('.search')).display!=='none'`));
       await ev(`document.getElementById('card-${iso}').click()`); await sleep(1200);
       const g0 = await R('#grab'); await drag(w / 2, g0.t + 12, h * 0.4); 
-      chk(name + ' drag selected card up == Details (half, card expanded)', await ev(`__sheet.state()==='half'&&!!document.querySelector('#card-${iso}.sel')`), await ev(`__sheet.state()`));
+      chk(name + ' drag selected card up == detail view', await ev(`['half','full'].includes(__sheet.state())&&__sheet.inDetail()&&!!document.querySelector('#card-${iso}.sel')`), await ev(`__sheet.state()`));
       await ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`); await sleep(800);
       chk(name + ' Escape deselects; sheet back at half', await ev(`!document.querySelector('.pin.sel')&&__sheet.state()==='half'`), await ev(`__sheet.state()`));
       await ev(`document.getElementById('card-brick-pond-park').click()`); await sleep(1200);
-      chk(name + ' Brick Pond note shown in selected card', await ev(`/first kiss/.test((document.querySelector('#selcard .sc-note')||{textContent:''}).textContent)`));
+      chk(name + ' Brick Pond note shown in selected card', await ev(`/little kiss made this place/.test((document.querySelector('#selcard .sc-note')||{textContent:''}).textContent)`));
       await snapPngEarly('shots/select_peek.png');
-      await ev(`document.querySelector('#selcard .sc-x').click()`); await sleep(800);
+      await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(1000); await ev(`__sheet.snap('full')`); await sleep(800);
+      chk(name + ' Brick Pond detail: note quote + one badge + no other stops', await ev(`(()=>{const d=document.getElementById('detail');return /little kiss made this place/.test((d.querySelector('.qnote')||{textContent:''}).textContent)&&d.querySelector('.dt-name').textContent==='Brick Pond Park'&&[...document.querySelectorAll('.num')].filter(n=>n.getClientRects().length&&n.getBoundingClientRect().top<innerHeight).length===1})()`));
+      await snapPngEarly('shots/detail_brick.png');
+      await ev(`document.querySelector('#detail .dt-x').click()`); await sleep(800);
       // half snap: list scrolls inside the sheet (wheel + real touch swipe); header drags
       const sc0 = await R('#sscroll'), ly = Math.round(sc0.t + 60);
       await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: w / 2, y: ly, deltaX: 0, deltaY: 400 }); await sleep(600);
@@ -98,8 +111,8 @@ try {
       chk(name + ' half: touch swipe down with list at top drags the sheet', await ev(`__sheet.state()==='peek'`), await ev(`__sheet.state()`));
       await ev(`__sheet.snap('half')`); await sleep(500);
     } else {
-      chk(name + ' desktop: panel stays docked, selcard hidden, card expanded', await ev(`document.getElementById('sheet').getBoundingClientRect().width===380&&getComputedStyle(document.getElementById('selcard')).display==='none'&&getComputedStyle(document.querySelector('#card-${iso} .more')).display==='block'`));
-      await snapPngEarly('shots/select_desktop.png');
+      chk(name + ' desktop: panel docked, detail view replaces list with ‹ All places', await ev(`document.getElementById('sheet').getBoundingClientRect().width===380&&getComputedStyle(document.getElementById('selcard')).display==='none'&&__sheet.inDetail()&&/All places/.test(document.querySelector('#detail .dt-back').textContent)&&[...document.querySelectorAll('.num')].filter(n=>n.getClientRects().length).length===1`));
+      await snapPngEarly('shots/select_desktop.png'); await snapPngEarly('shots/detail_desktop.png');
       chk(name + ' pin in clear map area (right of panel)', S1.pinX > 404, String(S1.pinX));
       await click(w - 60, 600); await sleep(1000);
       chk(name + ' tap empty map deselects', await ev(`!document.querySelector('.pin.sel')&&!document.querySelector('article.sel')`));
@@ -157,6 +170,8 @@ try {
     for (let i = 0; i < 30 && !(await ev('window.__mapReady&&__tm.map()&&__tm.map().raw&&__tm.map().raw.annotations.length>60')); i++) await sleep(500);
     await ev(`document.getElementById('tabWeek').click()`); await sleep(3500);
     const wn = JSON.parse(await ev(`JSON.stringify({pins:__tm.map().raw.annotations.filter(a=>a.element&&a.element.querySelector('.evpin')).map(a=>+a.element.querySelector('.evpin').textContent).sort((a,b)=>a-b),nums:[...document.querySelectorAll('#wside .ev .num')].map(n=>+n.textContent)})`));
+    chk(name + ' week: sticky day headers + numbered cards', await ev(`document.querySelectorAll('#wDays .dayh').length>0&&getComputedStyle(document.querySelector('.dayh')).position==='sticky'`));
+    if (mobile) { await ev(`__sheet.snap('half')`); await sleep(600); await snapPngEarly('shots/week_phone.png'); }
     chk(name + ' week pins numbered, match event list order', wn.nums.every((v, i) => v === i + 1) && wn.pins.length > 0 && wn.pins.every(v => v >= 1 && v <= wn.nums.length), `${wn.pins.length} pins / ${wn.nums.length} events`);
     await ev(`document.getElementById('tabPlaces').click()`); await sleep(500);
     chk(name + ' 0 JS errors', JSON.parse(await ev('JSON.stringify(window.__errs)')).length === 0, await ev('JSON.stringify(window.__errs)'));

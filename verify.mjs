@@ -91,7 +91,7 @@ await ev(`document.getElementById('planBtn').click()`);
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true}); await sleep(1200);
   await ev(`window.__sheet.snap('half')`); await sleep(400);
   const vis=async()=>Math.round(844-8-(await J(`document.getElementById('sheet').getBoundingClientRect().top`)));
-  const stop=await J(`(()=>{const a=document.querySelectorAll('#list article')[4];const s=STOPS.find(x=>x.id===a.dataset.id);return {id:s.id,lat:s.lat,lon:s.lon,name:s.name,n:a.querySelector('.num').textContent}})()`);
+  const stop=await J(`(()=>{const a=document.querySelectorAll('#list article')[4];const s=STOPS.find(x=>x.id===a.dataset.id);return {id:s.id,address:s.address,lat:s.lat,lon:s.lon,name:s.name,n:a.querySelector('.num').textContent}})()`);
   // half snap: list scrolls inside the sheet; dragging a scrolled list does not move the sheet; a downward drag at top does
   chk('half: list is a scroll container', await ev(`(()=>{const c=document.getElementById('sscroll');return getComputedStyle(c).overflowY==='auto'&&c.scrollHeight>c.clientHeight+200})()`));
   const ly=Math.round(await J(`document.getElementById('sscroll').getBoundingClientRect().top`))+40;
@@ -104,14 +104,32 @@ await ev(`document.getElementById('planBtn').click()`);
   chk('full: map buttons faded out (not left covered)', await ev(`getComputedStyle(document.querySelector('.mapctl')).pointerEvents==='none'&&+getComputedStyle(document.querySelector('.mapctl')).opacity<.1`));
   await ev(`window.__sheet.snap('half')`); await sleep(500);
   chk('half: map buttons back and clickable', await ev(`getComputedStyle(document.querySelector('.mapctl')).pointerEvents!=='none'&&+getComputedStyle(document.querySelector('.mapctl')).opacity>.9`));
-  // select card -> peek
+  // select card -> detail at half, scrolled to top: name, note, action row, About above the fold
   const c0=await J(`__tm.map().center()`);
   await ev(`document.getElementById('card-${stop.id}').click()`); await sleep(1500);
+  const fold=await J(`(()=>{const d=document.getElementById('detail'),sh=document.getElementById('sheet').getBoundingClientRect(),q=s=>d.querySelector(s),r=e=>e?e.getBoundingClientRect():{top:9e3,bottom:9e3},ab=[...d.querySelectorAll('.dsec h3')].find(h=>h.textContent==='About');return {st:__sheet.state(),inD:__sheet.inDetail(),top:document.getElementById('sscroll').scrollTop,shTop:sh.top,name:r(q('.dt-name')).bottom,note:q('.qnote')?r(q('.qnote')).bottom:0,acts:r(q('.dt-acts')).bottom,about:ab?r(ab.parentNode).top+60:9e3,tesla:r(q('[data-act=tesla]')).bottom,lbl:q('[data-act=tesla]').parentNode.textContent,ph:q('.dt-ph')?r(q('.dt-ph')).top:0,ab:ab?r(ab).top:0}})()`);
+  chk('select card -> detail at half, scrolled to top', fold.st==='half'&&fold.inD&&fold.top===0&&fold.shTop>400&&fold.shTop<460, JSON.stringify(fold));
+  chk('above the fold: name, note, action row incl. Send to Tesla, start of About; photo below About', fold.name<844&&fold.acts<844&&fold.tesla<844&&fold.ab<830&&(!fold.ph||fold.ph>fold.ab), JSON.stringify(fold));
+  chk('Send to Tesla follows Directions', await ev(`[...document.querySelectorAll('#detail .dt-acts .act')].slice(0,2).map(a=>a.textContent).join('|')==='Directions|Send to Tesla'`));
+  // Send to Tesla: fetch is MOCKED, the real endpoint is never called (Fleet API bills per command)
+  await ev(`(()=>{window.__f=window.fetch;window.__sent=[];window.__pr=0;localStorage.removeItem('tesla_pin');window.prompt=()=>{window.__pr++;return 'TESTPIN'};window.fetch=(u,o)=>{window.__sent.push([String(u),o&&o.method,o&&o.headers&&o.headers['x-pin'],o&&o.body]);return Promise.resolve({ok:true,status:200,json:()=>Promise.resolve({ok:true})})}})()`);
+  await ev(`document.querySelector('#detail [data-act=tesla]').click()`); await sleep(400);
+  const t1=await J(`({sent:window.__sent,pr:window.__pr,lbl:document.querySelector('#detail [data-act=tesla]').parentNode.textContent,pin:localStorage.getItem('tesla_pin')==='TESTPIN'})`);
+  chk('Send to Tesla: prompts once, POSTs {text} with x-pin to the worker, label Sent', t1.pr===1&&t1.sent.length===1&&t1.sent[0][0]==='https://tesla-send.heizalo.workers.dev/send'&&t1.sent[0][1]==='POST'&&t1.sent[0][2]==='TESTPIN'&&JSON.parse(t1.sent[0][3]).text===(stop.address||stop.lat+','+stop.lon)&&t1.lbl==='Sent'&&t1.pin, JSON.stringify(t1.sent)+t1.lbl);
+  await sleep(2300);
+  chk('Send to Tesla: label resets after ~2 s, no second prompt', await ev(`document.querySelector('#detail [data-act=tesla]').parentNode.textContent==='Send to Tesla'&&window.__pr===1`));
+  await ev(`window.fetch=()=>Promise.reject(new Error('x'))`); await ev(`document.querySelector('#detail [data-act=tesla]').click()`); await sleep(400);
+  chk('Send to Tesla: failure shows Failed', await ev(`document.querySelector('#detail [data-act=tesla]').parentNode.textContent==='Failed'`));
+  await sleep(2300); await ev(`localStorage.removeItem('tesla_pin');window.fetch=window.__f`);
+  chk('selected pin visible above the half sheet', await ev(`(r=>r.bottom<document.getElementById('sheet').getBoundingClientRect().top+4&&r.top>0)(document.querySelector('.pin.sel').getBoundingClientRect())`), await ev(`JSON.stringify(document.querySelector('.pin.sel').getBoundingClientRect())`));
+  await shot(process.argv[3]+'/detail_half_local.png',390,844,true);
+  // drag the detail down to the small selected card (peek)
+  { const g=await J(`document.getElementById('grab').getBoundingClientRect().top`); await drag(195,g+10,840); await sleep(800); }
   const sc=await J(`(()=>{const c=document.getElementById('selcard'),r=c.getBoundingClientRect(),p=document.querySelector('.pin.sel');return {st:window.__sheet.state(),disp:getComputedStyle(c).display,top:r.top,bot:r.bottom,num:c.querySelector('.num').textContent,name:c.querySelector('.name').textContent,town:!!c.querySelector('.town').textContent,dir:c.querySelector('.sc-pill.dir').href,det:!!c.querySelector('.sc-pill.det'),x:!!c.querySelector('.sc-x'),searchShown:getComputedStyle(document.querySelector('.search')).display!=='none',pin:p&&p.textContent,z:__tm.map().zoomLevel(),ctr:__tm.map().center(),card:document.getElementById('card-${stop.id}').classList.contains('sel')}})()`);
   const h1=await vis();
-  chk('select card -> sheet at peek', sc.st==='peek'&&h1>=120&&h1<150, 'visible '+h1);
+  chk('detail dragged down -> sheet at peek', sc.st==='peek'&&h1>=120&&h1<150, 'visible '+h1);
   chk('selected card in peek: number, name, drive, buttons, X; search gone', sc.disp==='block'&&sc.num===stop.n&&sc.name===stop.name&&sc.town&&sc.det&&sc.x&&/dir|maps/.test(sc.dir)&&!sc.searchShown&&sc.bot<=844, JSON.stringify(sc));
-  chk('map centred on stop (<0.01 deg) and zoom>=14', Math.abs(sc.ctr[0]-stop.lat)<.01&&Math.abs(sc.ctr[1]-stop.lon)<.01&&sc.z>=14, sc.ctr+' z'+sc.z);
+  chk('map zoom>=14 on selection', sc.z>=14, 'z'+sc.z);
   chk('pin has selected class with same number', sc.pin===stop.n&&sc.card);
   chk('zoom is never reduced by a selection', await (async()=>{await ev(`__tm.map().flyTo([${stop.lat},${stop.lon}],16)`);await sleep(1000);await ev(`document.getElementById('card-${stop.id}').click()`);await sleep(1200);return (await J(`__tm.map().zoomLevel()`))>=15.9;})());
   // Details -> detail view: ONLY this stop
@@ -155,8 +173,8 @@ await ev(`document.getElementById('planBtn').click()`);
   chk('drag selected card up -> detail view (half/full)', await ev(`['half','full'].includes(window.__sheet.state())&&__sheet.inDetail()&&!!document.querySelector('article.sel')`), await ev(`window.__sheet.state()`));
   await ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`); await sleep(600);
   chk('Escape deselects', await ev(`!document.querySelector('.pin.sel')&&!document.querySelector('article.sel')`));
-  // brick pond note in the selected card
-  await ev(`document.getElementById('card-brick-pond-park').click()`); await sleep(900);
+  // brick pond note in the selected card (small card shows at peek)
+  await ev(`document.getElementById('card-brick-pond-park').click()`); await sleep(900); await ev(`__sheet.snap('peek')`); await sleep(600);
   chk('selected card shows note line (Brick Pond)', await ev(`/little kiss made this place/.test((document.querySelector('#selcard .sc-note')||{textContent:''}).textContent)&&getComputedStyle(document.getElementById('selcard')).display==='block'`));
   await shot(process.argv[3]+'/select_peek_local.png',390,844,true);
   await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(700); await ev(`window.__sheet.snap('full')`); await sleep(700);
@@ -216,6 +234,7 @@ await ev(`document.getElementById('tabWeek').click()`); await sleep(2500);
   // select an event: peek card -> detail with venue, time, link; X -> week list
   const e0=await J(`(()=>{const a=document.querySelector('#wside .ev');return {id:a.dataset.id,title:a.querySelector('h3').textContent}})()`);
   await ev(`document.querySelector('#wside .ev').click()`); await sleep(1200);
+  await ev(`__sheet.snap('peek')`); await sleep(700);
   const es=await J(`(()=>{const c=document.getElementById('selcard'),p=document.querySelector('.evpin.sel');return {st:__sheet.state(),num:c.querySelector('.num').textContent,name:c.querySelector('.name').textContent,disp:getComputedStyle(c).display,dir:!!c.querySelector('.sc-pill.dir[href]'),time:!!c.querySelector('.badge.time'),pin:p&&p.textContent,card:!!document.querySelector('#wside .ev.sel')}})()`);
   chk('week: tap event -> peek card (number, title, time, Directions, Details), pin highlighted', es.st==='peek'&&es.disp==='block'&&es.num==='1'&&es.name===e0.title&&es.dir&&es.time&&es.pin==='1'&&es.card, JSON.stringify(es));
   await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(1000);

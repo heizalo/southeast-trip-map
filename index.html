@@ -597,6 +597,7 @@ var G={dir:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7a4 4 0 
   check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   share:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
   link:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  car:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 2-1.5h10a2 2 0 0 1 2 1.5l2 5v5h-3v-2H6v2H3z"/><path d="M6.5 13.5h.01M17.5 13.5h.01"/></svg>',
   back:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 function p(t){ return t?'<p class="dp">'+esc(t)+'</p>':''; }
@@ -613,12 +614,12 @@ function buildDetail(d){
   return '<button class="dt-back" type="button">'+G.back+'<span>'+esc(d.back)+'</span></button>'+
     '<div class="dt-head"><span class="num'+(d.sq?' sq':'')+'">'+esc(d.num)+'</span><div class="ht"><h2 class="dt-name">'+esc(d.name)+'</h2><div class="town"><span class="sc-dot" title="'+esc(d.cat)+'"></span>'+esc(d.sub)+'</div></div><button class="sc-x dt-x" type="button" aria-label="Close">'+G.x+'</button></div>'+
     (d.note?'<div class="qnote big">'+IC.heart+'<span>'+esc(d.note)+'</span></div>':'')+
-    '<div class="dt-acts">'+d.acts.join('')+'</div>'+(d.photo||'')+
-    d.secs.filter(function(x){ return x[1]; }).map(function(x){ return '<section class="dsec"><h3>'+esc(x[0])+'</h3><div class="dbox">'+x[1]+'</div></section>'; }).join('')+'<div class="dend"></div>';
+    '<div class="dt-acts">'+d.acts.join('')+'</div>'+
+    d.secs.filter(function(x){ return x[1]; }).map(function(x,i){ return '<section class="dsec"><h3>'+esc(x[0])+'</h3><div class="dbox">'+x[1]+'</div></section>'+(i===0?(d.photo||''):''); }).join('')+'<div class="dend"></div>';
 }
 function stopSpec(s){
   var w=safeUrl(s.website), on=inRoute(s.id), ev=s.drive_miles!=null?evCharges(s):0, c=color(s.category);
-  var acts=[act('dir','Directions',G.dir,{href:dirUrl(s),pri:1})];
+  var acts=[act('dir','Directions',G.dir,{href:dirUrl(s),pri:1}),act('tesla','Send to Tesla',G.car)];
   if(w) acts.push(act('web','Website',G.globe,{href:w}));
   acts.push(act('route',on?'Remove':'Add to route',G.route,{on:on}),act('visit','Visited',G.check,{on:isVisited(s)}),act('share','Share',G.share));
   var drive=driveBadge(s)+(s.drive_miles!=null?'<span class="badge ev">'+IC.bolt+(ev===0?'no charge':ev+' charge'+(ev>1?'s':''))+' · RT '+Math.round(2*s.drive_miles)+' mi</span>':'');
@@ -672,6 +673,15 @@ function deselect(fromPop){
 function details(){ // sheet up to the detail view (half unless already full)
   if(!isSel()||!window.__sheet) return; window.__sheet.detail(true); window.__sheet.snap(window.__sheet.state()==='full'?'full':'half');
 }
+function sendTesla(b,s){ // same call as the charger finder: shared 'tesla_pin' (same origin), one POST per tap
+  var l=b.parentNode.querySelector('span'), pin=''; try{ pin=localStorage.getItem('tesla_pin')||''; }catch(e){}
+  if(b.disabled) return;
+  if(!pin){ pin=(window.prompt('Car PIN')||'').trim(); if(!pin) return; try{ localStorage.setItem('tesla_pin',pin); }catch(e){} }
+  var done=function(ok){ l.textContent=ok?'Sent':'Failed'; setTimeout(function(){ l.textContent='Send to Tesla'; b.disabled=false; },2000); };
+  b.disabled=true; l.textContent='Sending…';
+  fetch('https://tesla-send.heizalo.workers.dev/send',{method:'POST',headers:{'Content-Type':'application/json','x-pin':pin},body:JSON.stringify({text:s.address||s.lat+','+s.lon})})
+    .then(function(r){ if(r.status===401){ try{ localStorage.removeItem('tesla_pin'); }catch(e){} } return r.json().catch(function(){ return {}; }).then(function(j){ done(r.ok&&j.ok); }); },function(){ done(false); });
+}
 function shareSel(btn){ var d=curSpec&&curSpec.share; if(!d) return;
   if(navigator.share) return navigator.share(d).catch(function(){});
   try{ navigator.clipboard.writeText(d.title+' '+d.url); var l=btn.parentNode.querySelector('span'); l.textContent='Link copied'; setTimeout(function(){ l.textContent='Share'; },1600); }catch(e){} }
@@ -685,6 +695,7 @@ document.getElementById('detail').addEventListener('click',function(e){
   var b=e.target.closest('[data-act]'); if(!b) return; var k=b.dataset.act, s=selectedId&&stopById(selectedId);
   if(k==='share') return shareSel(b);
   if(!s) return;
+  if(k==='tesla') return sendTesla(b,s);
   if(k==='route'){ var on=!inRoute(s.id); setRoute(s.id,on); b.setAttribute('aria-pressed',on); b.parentNode.querySelector('span').textContent=on?'Remove':'Add to route'; }
   if(k==='visit'){ var v=!isVisited(s); setVisited(s,v); b.setAttribute('aria-pressed',v); var c=document.getElementById('card-'+s.id); if(c){ c.classList.toggle('visited',v); c.querySelector('.vchk').checked=v; } if(markers[s.id]) markers[s.id].set(pinSpec(s,true)); }
 });
@@ -873,8 +884,8 @@ function sheetInit(){
   document.getElementById('q').addEventListener('focus',function(){ if(!desktop()&&cur==='peek') snap('half'); });
   mq.addEventListener('change',function(){ snap(cur,true); });
   window.addEventListener('resize',function(){ snap(cur,true); });
-  function pick(){ if(!desktop()&&!hasSel()) prev=cur; sh.classList.add('has-sel'); if(desktop()) detail(true); else snap('peek'); } // remember the height from before the first selection
-  function unpick(){ var was=hasSel(); sh.classList.remove('has-sel'); leaveDetail(); if(desktop()||!was) return; snap(cur==='peek'?(prev||'half'):cur); prev=null; }
+  function pick(){ if(!desktop()&&!hasSel()) prev=cur; sh.classList.add('has-sel'); if(desktop()) detail(true); else{ detail(true); snap('half'); } } // select opens the detail at half, top-scrolled; remember the height from before the first selection
+  function unpick(){ var was=hasSel(); sh.classList.remove('has-sel'); leaveDetail(); if(desktop()||!was) return; snap(cur==='full'?cur:(prev||'half')); prev=null; }
   window.__sheet={snap:snap,detail:detail,inDetail:hasD,pick:pick,unpick:unpick,state:function(){ return cur; },reveal:function(){ if(!desktop()&&cur==='peek') snap('half'); }};
   snap('half',true); setTimeout(function(){ sh.style.transition=''; },0);
   document.getElementById('exportBtn').addEventListener('click',function(){ var b=document.getElementById('exportBox'); b.hidden=!b.hidden; this.setAttribute('aria-expanded',!b.hidden); });
