@@ -2569,7 +2569,7 @@ const STOPS = [
     "website": "https://www.northaugustasc.gov/government/city-departments/engineering-public-works/stormwater-management/brick-pond-park",
     "phone": null,
     "best_time": "Early morning or golden hour for wildlife and light",
-    "note": "Can you remember where our first kiss was?",
+    "note": "A little kiss made this place worth remembering",
     "tips": [
       "Fishing allowed only in West Pond (dawn to dusk)",
       "Restrooms are in the city parking deck, not in the park"
