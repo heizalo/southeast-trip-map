@@ -1,0 +1,391 @@
+Reading additional input from stdin...
+OpenAI Codex v0.164.0
+--------
+workdir: /Users/sol/tripmap
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2a0e4-9343-76c3-adb0-f3beebbb22c3
+--------
+user
+Read events/TASK1.md and do it fully. You are Athena. Network access is enabled in this sandbox.
+codex
+I’ll read the task and the repository instructions, then carry out the requested work and verify the result.
+exec
+/bin/zsh -lc 'cat events/TASK1.md && find .. -name AGENTS.md -print' in /Users/sol/tripmap
+exec
+/bin/zsh -lc "cat events/weekly_scan.sh; rg -n 'def (fetch|api|imageinfo|title_match|toks)|json.dumps|User-Agent' events/scan_events.py fetch_photos.py; head -80 events/this_week.json; git status --short; unset PYTHONPATH; python3 -c 'import PIL; print(PIL.__version__)'" in /Users/sol/tripmap
+ succeeded in 0ms:
+#!/usr/bin/env bash
+# Weekly: scan -> verify + publish -> short summary on stdout (for the Monday cron / Telegram).
+set -uo pipefail
+cd "$(dirname "$0")"
+python3 scan_events.py 2>scan_stderr.log | tail -1 || { echo "SCAN FAILED"; tail -5 scan_stderr.log; exit 1; }
+PUB=$(../publish.sh "Weekly events scan $(date +%F)" 2>&1); RC=$?
+python3 - <<'PY'
+import json,datetime as dt
+d=json.load(open('this_week.json'))
+ws=dt.date.fromisoformat(d['week_start'])
+cnt={}
+for e in d['events']: cnt[e['date']]=cnt.get(e['date'],0)+1
+print('This Week %s..%s: %d events' % (d['week_start'],d['week_end'],len(d['events'])))
+print(' | '.join('%s %d' % ((ws+dt.timedelta(days=i)).strftime('%a'),cnt.get((ws+dt.timedelta(days=i)).isoformat(),0)) for i in range(7)))
+bad=[s for s in d['sources'] if s['status'] in ('blocked','error','empty')]
+ok=sum(1 for s in d['sources'] if s['status']=='ok')
+print('sources: %d ok, %d blocked/error/empty; LLM used: %s' % (ok,len(bad),d['llm']['used']))
+for s in bad: print('  - %s: %s%s' % (s['name'],s['status'],' (HTTP %s)'%s['http_code'] if s['http_code'] else ''))
+PY
+echo "$PUB" | tail -3
+exit $RC
+events/scan_events.py:39:def jsave(p, o): open(p, 'w', encoding='utf-8').write(json.dumps(o, indent=1, ensure_ascii=False))
+events/scan_events.py:88:def fetch(url, src):
+events/scan_events.py:368:                      ['-H', 'Content-Type: application/json', *_LLM['hdr'], '-d', json.dumps(payload)], t=240)
+events/scan_events.py:691:        print(json.dumps(out['events'], indent=1)[:9000]); print(json.dumps(out['sources'], indent=1)); return
+events/scan_events.py:693:    open(os.path.join(HERE, 'this_week.js'), 'w', encoding='utf-8').write('const EVENTS=' + json.dumps(out, ensure_ascii=False) + ';\n')
+events/scan_events.py:699:        f.write(json.dumps({'ts': out['generated_at'], 'week': [out['week_start'], out['week_end']], 'events': len(final), 'per_day': per_day, 'sources': st, 'llm': out['llm'], 'secs': round(time.time() - t0)}) + '\n')
+fetch_photos.py:41:def api(host, **p):
+fetch_photos.py:46:def toks(s, drop=True):
+fetch_photos.py:57:def title_match(stop_name, title):
+fetch_photos.py:64:def imageinfo(file_title):
+fetch_photos.py:115:def fetch_one(s, force=False):
+{
+ "generated_at": "2026-12-21T07:13:49-05:00",
+ "week_start": "2026-12-21",
+ "week_end": "2026-12-27",
+ "home": {
+  "lat": 33.5018,
+  "lon": -81.9651
+ },
+ "llm": {
+  "used": false,
+  "note": "model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"
+ },
+ "events": [
+  {
+   "title": "Board Game Night with Cardboard Castle",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "17:00",
+   "end_time": "21:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "We’ve teamed up with Cardboard Castle to bring in games from their local store. Join us for a fun & social way to ease into the week Enjoy 15% off draft beer for steinclub members, f&b workers, first responders, teachers, medical workers, a",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "b406a822e3"
+  },
+  {
+   "title": "Sip-2-Stitch",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "17:00",
+   "end_time": "20:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "Bring in a project you’ve been working on, grab a beer, & enjoy an evening with friends! View Event →",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "199c0b1e1f"
+  },
+  {
+   "title": "Christmas in Hopelands",
+   "performer": null,
+ M shots/detail_brick_local.png
+ M verify.mjs
+?? events/TASK1.md
+?? evidence/
+11.3.0
+
+exec
+/bin/zsh -lc "sed -n '1,145p' fetch_photos.py; sed -n '45,135p' events/scan_events.py; ls -la /Users/sol/.hermes/state/workers" in /Users/sol/tripmap
+ succeeded in 0ms:
+#!/usr/bin/env python3
+"""Fetch free-licensed photos (Wikipedia page image, else Commons geosearch) for stops.
+
+  python3 fetch_photos.py              stops without `photo`
+  python3 fetch_photos.py --force      refetch all
+  python3 fetch_photos.py --only <id>  just one stop
+Writes photos/<id>.jpg and sets photo + photo_credit{author,license,source_url} in stops.js,
+then rebuilds Southeast_Trip_Map.html. Food & Drink / Event stops only accept a page whose
+title clearly matches the business name; otherwise photo stays null (placeholder in UI).
+"""
+import html, json, math, os, re, subprocess, sys, time, urllib.parse
+
+import add_stop
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PHOTOS = os.path.join(HERE, 'photos')
+UA = 'tripmap/1.0 (github heizalo/southeast-trip-map)'
+BUSINESS = ('Food & Drink', 'Event')
+OK_LICENSE = re.compile(r'^(CC[ -]|CC0|Public domain|No restrictions|PD)', re.I)
+STOP_WORDS = {'the', 'a', 'an', 'of', 'and', 'on', 'at', 'in', 'via', 'state', 'park', 'national'}
+_last = [0.0]
+
+
+def get(url, binary=True):
+    """curl with 1s pacing; retries on HTTP 429/5xx honoring Retry-After."""
+    for attempt in range(8):
+        wait = 1.0 - (time.time() - _last[0])
+        if wait > 0: time.sleep(wait)
+        out = subprocess.run(['curl', '-s', '-D', '-', '-m', '40', '-A', UA, url], capture_output=True).stdout
+        _last[0] = time.time()
+        head, _, body = out.partition(b'\r\n\r\n')
+        while body.startswith(b'HTTP/'): head, _, body = body.partition(b'\r\n\r\n')
+        m = re.match(rb'HTTP/\S+ (\d+)', head)
+        code = int(m.group(1)) if m else 0
+        if code == 200: return body
+        ra = re.search(rb'(?i)retry-after: (\d+)', head)
+        time.sleep(int(ra.group(1)) + 1 if ra else 5 * (attempt + 1))
+    return b''
+
+
+def api(host, **p):
+    p.update(format='json', formatversion='2')
+    return json.loads(get(f'https://{host}/w/api.php?' + urllib.parse.urlencode(p)))
+
+
+def toks(s, drop=True):
+    t = re.findall(r'[a-z0-9]+', re.sub(r'\(.*?\)', ' ', s.lower().replace('&', ' and ')))
+    return {w for w in t if not (drop and w in STOP_WORDS)}
+
+
+def km(a, b, c, d):
+    p = math.pi / 180
+    x = math.sin((c - a) * p / 2) ** 2 + math.cos(a * p) * math.cos(c * p) * math.sin((d - b) * p / 2) ** 2
+    return 12742 * math.asin(math.sqrt(x))
+
+
+def title_match(stop_name, title):
+    """fraction of the stop's distinctive words found in the page title, and vice versa"""
+    a, b = toks(stop_name), toks(title)
+    if not a or not b: return 0, 0
+    return len(a & b) / len(a), len(a & b) / len(b)
+
+
+def imageinfo(file_title):
+    d = api('commons.wikimedia.org', action='query', titles=file_title, prop='imageinfo',
+            iiprop='url|mime|extmetadata', iiurlwidth=800)
+    pg = (d.get('query', {}).get('pages') or [{}])[0]
+    ii = (pg.get('imageinfo') or [None])[0]
+    if not ii: return None
+    md = ii.get('extmetadata', {})
+    val = lambda k: html.unescape(re.sub(r'<[^>]+>', '', (md.get(k) or {}).get('value', ''))).strip()
+    lic = val('LicenseShortName')
+    if ii.get('mime') not in ('image/jpeg', 'image/png'): return {'reject': 'mime ' + str(ii.get('mime'))}
+    if not OK_LICENSE.match(lic): return {'reject': 'license ' + lic}
+    return {'thumb': ii.get('thumburl') or ii['url'], 'author': val('Artist') or 'Unknown', 'license': lic,
+            'source_url': ii.get('descriptionurl') or 'https://commons.wikimedia.org/wiki/' + urllib.parse.quote(file_title.replace(' ', '_')),
+            'desc': val('ImageDescription')}
+
+
+def from_wikipedia(s):
+    biz = s['category'] in BUSINESS
+    notes = []
+    for q in (s['name'], f"{s['name']} {s['town'].split(',')[0]}"):
+        d = api('en.wikipedia.org', action='query', generator='search', gsrsearch=q, gsrlimit=5,
+                prop='pageimages|coordinates', piprop='name|thumbnail', pithumbsize=800)
+        pages = sorted((d.get('query') or {}).get('pages', []), key=lambda p: p.get('index', 99))
+        for p in pages:
+            cov, prec = title_match(s['name'], p['title'])
+            if biz and not (cov >= 1 and prec >= .6): continue
+            if not biz and cov < .6: continue
+            c = (p.get('coordinates') or [None])[0]
+            if c and km(s['lat'], s['lon'], c['lat'], c['lon']) > 30:
+                notes.append(f"{p['title']} too far"); continue
+            if not p.get('pageimage'): notes.append(f"{p['title']} no image"); continue
+            info = imageinfo('File:' + p['pageimage'])
+            if not info or 'reject' in info:
+                notes.append(f"{p['title']}: {info and info['reject']}"); continue
+            info['source'] = 'wikipedia:' + p['title']
+            return info, notes
+    return None, notes
+
+
+def from_commons(s):
+    d = api('commons.wikimedia.org', action='query', list='geosearch', gscoord=f"{s['lat']}|{s['lon']}",
+            gsradius=1000, gsnamespace=6, gslimit=10)
+    for g in (d.get('query') or {}).get('geosearch', []):
+        if not re.search(r'\.(jpe?g|png)$', g['title'], re.I): continue
+        info = imageinfo(g['title'])
+        if info and 'reject' not in info:
+            info['source'] = 'commons:' + g['title']
+            return info
+    return None
+
+
+def fetch_one(s, force=False):
+    """Returns (source, license) or (None, reason). Mutates s."""
+    os.makedirs(PHOTOS, exist_ok=True)
+    info, notes = from_wikipedia(s)
+    if not info and s['category'] not in BUSINESS:
+        info = from_commons(s)
+    if not info:
+        return None, '; '.join(notes) or 'no match'
+    dest = os.path.join(PHOTOS, s['id'] + '.jpg')
+    data = get(info['thumb'])
+    if data[:3] != b'\xff\xd8\xff' and data[:4] != b'\x89PNG':
+        return None, 'download failed'
+    open(dest, 'wb').write(data)
+    s['photo'] = f"photos/{s['id']}.jpg"
+    s['photo_credit'] = {'author': info['author'], 'license': info['license'], 'source_url': info['source_url']}
+    return info['source'], info['license']
+
+
+def run(ids=None, force=False, quiet=False):
+    src, m, stops, _ = add_stop.load()
+    rows = []
+    for s in stops:
+        if ids and s['id'] not in ids: continue
+        if s.get('photo') and not force: continue
+        if force:
+            s.pop('photo', None); s.pop('photo_credit', None)
+        a, b = fetch_one(s)
+        if a is None:
+            s['photo'] = None; s['photo_credit'] = None
+        rows.append((s['id'], a or 'MISSING', b))
+        if not quiet: print(f'{s["id"]:42} {a or "MISSING":55} {b}', flush=True)
+def hav_miles(a, b, c, d):
+    p = math.pi / 180; x = math.sin((c - a) * p / 2) ** 2 + math.cos(a * p) * math.cos(c * p) * math.sin((d - b) * p / 2) ** 2
+    return 3958.8 * 2 * math.asin(math.sqrt(x))
+
+def curl(url, extra=(), t=20):
+    """returns (http_code, body). code 0 on network failure."""
+    cmd = ['curl', '-sL', '-m', str(t), '-A', UA, '-H', 'Accept-Language: en-US,en;q=0.9', '-w', '\n%{http_code}', *extra, url]
+    for attempt in (1, 2):
+        r = subprocess.run(cmd, capture_output=True)
+        out = r.stdout.decode('utf-8', 'replace')
+        body, _, code = out.rpartition('\n')
+        if code.isdigit() and int(code) != 0: return int(code), body
+        time.sleep(2)                       # network blip / timeout: retry once
+        cmd = [c if c != UA else 'Mozilla/5.0' for c in cmd]          # some WAFs reset HTTP/2 streams for long UA strings (Koger)
+    return 0, ''
+
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+BOT_WALL = re.compile(r'cf-chl|Just a moment\.\.\.|Attention Required|Access Denied|px-captcha|g-recaptcha|hcaptcha|Pardon Our Interruption|Request unsuccessful', re.I)
+WALL_CODES = (401, 403, 406, 429, 503)
+
+def browser_fetch(url, budget=10000, t=70):
+    """Public page via headless Chrome (--dump-dom, normal Chrome UA, virtual-time budget so JS runs). Never solves captchas / logs in.
+    returns (code, html): code 200 on a rendered page, 403 if the rendered page is a bot wall/challenge, 0 on failure."""
+    import shutil, signal, tempfile
+    if not os.path.exists(CHROME): return 0, ''
+    ud = tempfile.mkdtemp(prefix='chrome-scan-', dir=os.environ.get('TMPDIR') or None)
+    cmd = [CHROME, '--headless=new', '--disable-gpu', '--no-first-run', '--user-data-dir=' + ud, '--user-agent=' + UA,
+           '--lang=en-US', '--virtual-time-budget=%d' % budget, '--dump-dom', url]
+    try:
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True)
+        try: out, _ = p.communicate(timeout=t)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL); out, _ = p.communicate()
+        h = out.decode('utf-8', 'replace')
+    except Exception: h = ''
+    finally:
+        try: os.killpg(p.pid, signal.SIGKILL)
+        except Exception: pass
+        shutil.rmtree(ud, ignore_errors=True)
+    if len(h) < 600: return 0, h
+    if BOT_WALL.search(h[:6000]) and len(h) < 60000: return 403, h
+    return 200, h
+
+def fetch(url, src):
+    """curl first; escalate to the headless browser on 403/406/429/503, network failure, empty body, bot-wall HTML, or when the source says render:true.
+    returns (code, html, via) with via in 'curl'|'browser'."""
+    if src.get('render') or src.get('fetch') == 'browser':
+        code, h = browser_fetch(url, src.get('budget', 10000))
+        return code, h, 'browser'
+    code, h = curl(url)
+    if code in WALL_CODES or code == 0 or (code == 200 and (len(h) < 300 or BOT_WALL.search(h[:5000]))) :
+        if src.get('fetch') != 'curl':
+            c2, h2 = browser_fetch(url, src.get('budget', 10000))
+            if c2 == 200: return c2, h2, 'browser'
+            return (c2 or code), (h2 or h), 'browser'
+    return code, h, 'curl'
+
+def visible_text(h):
+    h = re.sub(r'<(script|style|noscript|svg|nav|header|footer|form)\b.*?</\1>', ' ', h, flags=re.S | re.I)
+    h = re.sub(r'<!--.*?-->', ' ', h, flags=re.S)
+    h = re.sub(r'<(br|/p|/div|/li|/h\d|/tr|/article|/section|/td)[^>]*>', '\n', h, flags=re.I)
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', h))
+    t = re.sub(r'[ \t\r\xa0\u202f\u2009]+', ' ', t)
+    return re.sub(r'\n\s*', '\n', t).strip()
+
+def parse_time(s):
+    """'7:30 PM' / '19:30' / '7pm' -> 'HH:MM' or None"""
+    m = re.search(r'(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b', str(s or ''), re.I)
+    if m:
+        h = int(m.group(1)) % 12 + (12 if m.group(3).lower() == 'p' else 0); return '%02d:%02d' % (h, int(m.group(2) or 0))
+    m = re.search(r'\b([01]?\d|2[0-3]):([0-5]\d)\b', str(s or ''))
+    return '%02d:%s' % (int(m.group(1)), m.group(2)) if m else None
+
+def infer_date(mon, day, base=None):
+    """month/day without a year: pick the year that lands nearest on/after today-30d. returns (date, inferred=True)"""
+    base = base or TODAY
+    for y in (base.year, base.year + 1, base.year - 1):
+        try: d = dt.date(y, mon, day)
+        except ValueError: continue
+        if d >= base - dt.timedelta(days=30): return d
+    return None
+
+def mk(title, date, src, url, **kw):
+    e = {'title': clean(title), 'performer': None, 'date': date.isoformat() if date else None, 'start_time': None, 'end_time': None,
+         'category': None, 'genre': None, 'price': None, 'url': url, 'venue': None, 'venue_city': None, 'description': None,
+         'recurring': False, 'date_inferred': False, 'lat': None, 'lon': None, '_loc': None}
+    e.update({k: v for k, v in kw.items() if v is not None})
+    return e
+
+
+# ---------------------------------------------------------------- layer 1: JSON-LD
+total 56
+drwxr-xr-x@  9 sol  staff   288 Dec 22 21:56 .
+drwxr-xr-x@ 20 sol  staff   640 Dec 22 22:14 ..
+-rw-r--r--@  1 sol  staff    71 Nov 23 18:58 Athena.progress.json
+-rw-r--r--@  1 sol  staff   137 Dec 22 21:41 Max.progress.json
+-rw-r--r--@  1 sol  staff   130 Dec 22 21:56 Zeus.progress.json
+-rw-r--r--@  1 sol  staff   273 Nov 26 09:47 prog.py
+-rwxr-xr-x@  1 sol  staff   297 Nov 23 19:56 prog.sh
+-rwxr-xr-x@  1 sol  staff   305 Nov 25 19:47 progress.sh
+-rw-r--r--@  1 sol  staff  1421 Dec 22 22:10 seats.json
+
+codex
+The task requires a progress file and a Git commit, but both locations are outside the writable areas provided to this session. I’ll complete the implementation and checks in the workspace, then report whether those final operations are blocked.

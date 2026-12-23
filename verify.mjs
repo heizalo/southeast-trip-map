@@ -228,7 +228,6 @@ await ev(`document.getElementById('tabWeek').click()`); await sleep(2500);
     chk('week '+snap+': slot x identical (time/category/drive within 1px) across '+g.length+' visible cards', g.length>=(snap==='full'?6:2)&&sp('t')<=1&&sp('c')<=1&&sp('d')<=1, JSON.stringify([sp('t'),sp('c'),sp('d')]));
     chk('week '+snap+': no card more than 4 rows', g.every(x=>x.rows<=4));
   }
-  await ev(`document.getElementById('sscroll')&&0`);
   // Near me filter + friendly empty state
   const n0=wk.events;
   await ev(`[...document.querySelectorAll('#wNearMenu .mrow')].find(r=>/20 mi/.test(r.textContent)).querySelector('input').click()`); await sleep(400);
