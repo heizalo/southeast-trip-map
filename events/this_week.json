@@ -577,8 +577,13 @@
     }
    ],
    "id": "4f057330d7",
-   "image": null,
-   "image_credit": null
+   "image": "https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://southboundsmokehouse.com/",
+    "license": "Not specified; official-site hotlink only; local copy for preview",
+    "author": "Southbound Smokehouse (photographer not specified)"
+   }
   },
   {
    "title": "Aiken County Farmers Market",

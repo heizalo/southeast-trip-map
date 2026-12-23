@@ -202,6 +202,7 @@ body.tab-week #wside{display:block} body.tab-week #side{display:none}
 .dayh.today{color:var(--accent-l)}
 .dayh small{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}
 article.ev{margin:8px 0;padding:14px}
+.ev .ph{margin:-14px -14px 12px}
 .ev h3{font-size:17px;font-weight:600;line-height:1.3;margin:0;overflow-wrap:break-word}
 .evlink{flex:none;width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--accent-l);display:flex;align-items:center;justify-content:center}
 .evlink svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1147,8 +1148,14 @@ const STOPS = [
       "https://deandrandmiketravel.com/bell-mountain-park-hiawassee-guide"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/bell-mountain.jpg",
+    "photo_credit": {
+      "author": "Thomson200",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bell_Mountain_viewed_from_Brasstown_Bald,_September_2015.jpg",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+    }
   },
   {
     "id": "amicalola-falls-state-park",
@@ -1223,8 +1230,14 @@ const STOPS = [
       "https://exploregeorgia.org/augusta/outdoors-nature/trails-tours/phinizy-swamp-nature-park"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/phinizy-swamp-nature-park.jpg",
+    "photo_credit": {
+      "author": "Ospr3yy",
+      "license": "CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Constructed_Wetland_Trail,_Phinizy_Swamp_Nature_Park.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+    }
   },
   {
     "id": "blood-mountain",
@@ -1439,8 +1452,14 @@ const STOPS = [
       "https://www.lakehartwellcountry.com/scenic-overlooks"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/jumping-off-rock-overlook.jpg",
+    "photo_credit": {
+      "author": "MMLewis0001",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_picture_I_took_at_Jumping_Off_Rock,_SC.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+    }
   },
   {
     "id": "dreher-island-state-park",
@@ -1627,8 +1646,13 @@ const STOPS = [
       "https://www.beaufort.com/henry-c-chambers-waterfront-park/"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/beaufort-waterfront.jpg",
+    "photo_credit": {
+      "author": "Cdamgen",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Beaufort.JPG",
+      "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+    }
   },
   {
     "id": "congaree-national-park",
@@ -1662,8 +1686,14 @@ const STOPS = [
       "https://www.nps.gov/cong/index.htm"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/congaree-national-park.jpg",
+    "photo_credit": {
+      "author": "Fredlyfish4",
+      "license": "CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Congaree_boardwalk.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+    }
   },
   {
     "id": "falls-park-on-the-reedy",
@@ -3116,10 +3146,10 @@ function evRange(){ var v=parseInt(localStorage.getItem('tripmap.evRange')||'200
 /* charges needed en route for home->stop->home, starting full: ceil(roundTrip/range)-1, min 0 */
 function evCharges(s){ return Math.max(0, Math.ceil((2*s.drive_miles)/evRange())-1); }
 function creditHtml(s,cls){ var c=s.photo_credit; if(!s.photo||!c||c.license==='own photo') return '';
-  var t='© '+esc(c.author||'Unknown')+' · '+esc(c.license||''), u=safeUrl(c.source_url);
+  var t=c.source&&!c.license?'Photo: '+esc(c.source):'© '+esc(c.author||'Unknown')+' · '+esc(c.license||''), u=safeUrl(c.source_url);
   return '<div class="'+cls+'">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':t)+'</div>'; }
 function photoBlock(s){
-  if(s.photo) return '<div class="ph"><img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" loading="lazy" decoding="async">'+creditHtml(s,'cr')+'</div>';
+  if(s.photo) return '<div class="ph"><img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" loading="lazy" decoding="async" onerror="this.parentNode.hidden=true">'+creditHtml(s,'cr')+'</div>';
   return ''; }
 function card(s){
   var c=color(s.category), unver=(s.hours==null||s.cost==null);
@@ -3369,7 +3399,7 @@ document.getElementById('aRoute').addEventListener('click',function(){
 });
 window.routeUrls=function(){ var l=routeStops(); return l.length?{google:googleRouteUrl(l),apple:appleRouteUrl(l),ids:l.map(function(s){return s.id;})}:null; };
 window.setRoute=setRoute;
-window.__tm={G:G,p:p,ul:ul,kv:kv,links:links,act:act,buildDetail:buildDetail,showSel:showSel,deselect:deselect,dirFor:dirFor,driveBadge:driveBadge,IC:IC,menu:menu,map:function(){return map;},onEngine:function(f){ engineHooks.push(f); },render:render,reveal:reveal,home:HOME,color:function(c){return c;},esc:esc,fmtMin:fmtMin,chip:chip};
+window.__tm={G:G,p:p,ul:ul,kv:kv,links:links,act:act,buildDetail:buildDetail,photoBlock:photoBlock,showSel:showSel,deselect:deselect,dirFor:dirFor,driveBadge:driveBadge,IC:IC,menu:menu,map:function(){return map;},onEngine:function(f){ engineHooks.push(f); },render:render,reveal:reveal,home:HOME,color:function(c){return c;},esc:esc,fmtMin:fmtMin,chip:chip};
 
 /* ---------- export ---------- */
 function xesc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -3521,6 +3551,7 @@ function where(e){ return (e.venue||'Venue not listed')+(e.venue_city?' · '+e.v
 function evPin(e,on){ return {size:on?[36,36]:[26,26],anchor:on?[18,18]:[13,13],z:on?2000:0,html:'<div class="evpin'+(on?' sel':'')+'" style="--c:'+(CC[e.category]||'#777')+'">'+(nums[e.id]||'')+'</div>'}; }
 function card(e){
   var c=CC[e.category]||'#777', h='<article class="ev'+(e.id===selId?' sel':'')+'" id="ev-'+esc(e.id)+'" data-id="'+esc(e.id)+'" style="--c:'+c+'">';
+  if(su(e.image)) h+=tm.photoBlock({photo:e.image,photo_credit:e.image_credit&&e.image_credit.source?{source_url:e.image_credit.source_url,source:e.image_credit.source,author:e.venue}:e.image_credit,name:e.title});
   h+='<div class="head"><span class="num sq">'+(nums[e.id]||'')+'</span><div class="ht"><h3>'+esc(e.title)+'</h3>';
   h+='<div class="where">'+esc(where(e))+'</div></div>';
   if(su(e.url)) h+='<a class="evlink" href="'+esc(e.url)+'" target="_blank" rel="noopener" aria-label="Open event page">'+tm.G.link+'</a>';

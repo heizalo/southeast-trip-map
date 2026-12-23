@@ -223,9 +223,9 @@ await ev(`document.getElementById('tabWeek').click()`); await sleep(2500);
   // fixed card grid: identical slot x-positions on >=6 consecutive cards at half and full; <=4 rows
   for(const snap of ['half','full']){
     await ev(`__sheet.snap('${snap}')`); await sleep(600);
-    const g=await J(`(()=>{const sh=document.getElementById('sheet').getBoundingClientRect();return [...document.querySelectorAll('#wside .ev')].filter(c=>{const r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.height>0}).map(c=>{const L=q=>c.querySelector(q).getBoundingClientRect().left,k=[...c.children].length;return {t:L('.badge.time'),c:L('.badge.cd'),d:L('.meta>:nth-child(3)'),rows:k,metaTop:c.querySelector('.meta').getBoundingClientRect().top-c.getBoundingClientRect().top}})})()`);
+    const g=await J(`(()=>{const sh=document.getElementById('sheet').getBoundingClientRect();return [...document.querySelectorAll('#wside .ev')].filter(c=>{const r=c.getBoundingClientRect();return r.width>0&&r.height>0}).map(c=>{const L=q=>c.querySelector(q).getBoundingClientRect().left,k=[...c.children].length;return {t:L('.badge.time'),c:L('.badge.cd'),d:L('.meta>:nth-child(3)'),rows:k,metaTop:c.querySelector('.meta').getBoundingClientRect().top-c.getBoundingClientRect().top}})})()`);
     const sp=k=>g.length?Math.max(...g.map(x=>x[k]))-Math.min(...g.map(x=>x[k])):99;
-    chk('week '+snap+': slot x identical (time/category/drive within 1px) across '+g.length+' visible cards', g.length>=(snap==='full'?6:2)&&sp('t')<=1&&sp('c')<=1&&sp('d')<=1, JSON.stringify([sp('t'),sp('c'),sp('d')]));
+    chk('week '+snap+': slot x identical (time/category/drive within 1px) across '+g.length+' laid-out cards', g.length>=(snap==='full'?6:2)&&sp('t')<=1&&sp('c')<=1&&sp('d')<=1, JSON.stringify([sp('t'),sp('c'),sp('d')]));
     chk('week '+snap+': no card more than 4 rows', g.every(x=>x.rows<=4));
   }
   // Near me filter + friendly empty state

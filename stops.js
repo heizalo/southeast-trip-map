@@ -795,8 +795,14 @@ const STOPS = [
       "https://deandrandmiketravel.com/bell-mountain-park-hiawassee-guide"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/bell-mountain.jpg",
+    "photo_credit": {
+      "author": "Thomson200",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bell_Mountain_viewed_from_Brasstown_Bald,_September_2015.jpg",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+    }
   },
   {
     "id": "amicalola-falls-state-park",
@@ -871,8 +877,14 @@ const STOPS = [
       "https://exploregeorgia.org/augusta/outdoors-nature/trails-tours/phinizy-swamp-nature-park"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/phinizy-swamp-nature-park.jpg",
+    "photo_credit": {
+      "author": "Ospr3yy",
+      "license": "CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Constructed_Wetland_Trail,_Phinizy_Swamp_Nature_Park.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+    }
   },
   {
     "id": "blood-mountain",
@@ -1087,8 +1099,14 @@ const STOPS = [
       "https://www.lakehartwellcountry.com/scenic-overlooks"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/jumping-off-rock-overlook.jpg",
+    "photo_credit": {
+      "author": "MMLewis0001",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_picture_I_took_at_Jumping_Off_Rock,_SC.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+    }
   },
   {
     "id": "dreher-island-state-park",
@@ -1275,8 +1293,13 @@ const STOPS = [
       "https://www.beaufort.com/henry-c-chambers-waterfront-park/"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/beaufort-waterfront.jpg",
+    "photo_credit": {
+      "author": "Cdamgen",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Beaufort.JPG",
+      "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+    }
   },
   {
     "id": "congaree-national-park",
@@ -1310,8 +1333,14 @@ const STOPS = [
       "https://www.nps.gov/cong/index.htm"
     ],
     "visited": false,
-    "photo": null,
-    "photo_credit": null
+    "photo": "photos/congaree-national-park.jpg",
+    "photo_credit": {
+      "author": "Fredlyfish4",
+      "license": "CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Congaree_boardwalk.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+    }
   },
   {
     "id": "falls-park-on-the-reedy",
