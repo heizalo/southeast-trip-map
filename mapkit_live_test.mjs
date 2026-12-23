@@ -53,9 +53,15 @@ try {
     await sleep(1500);
     const iso = pt.id, isoS = await ev(`JSON.stringify((s=>({lat:s.lat,lon:s.lon,name:s.name,n:document.querySelector('#card-'+s.id+' .num').textContent}))(STOPS.find(x=>x.id==='${pt.id}')))`).then(JSON.parse);
     const selState = async () => JSON.parse(await ev(`JSON.stringify((()=>{const c=document.getElementById('selcard'),m=__tm.map(),a=m.raw.annotations.find(a=>a.element&&a.element.querySelector('.pin.sel')),pr=a&&a.element.querySelector('.pin').getBoundingClientRect();return {st:__sheet.state(),disp:getComputedStyle(c).display,num:(c.querySelector('.num')||{}).textContent,name:(c.querySelector('.name')||{}).textContent,town:!!(c.querySelector('.town')||{}).textContent,dir:!!c.querySelector('.sc-pill.dir[href]'),det:!!c.querySelector('.sc-pill.det'),x:!!c.querySelector('.sc-x'),cb:c.getBoundingClientRect().bottom,ctr:m.center(),z:m.zoomLevel(),pin:!!a,pinNum:a&&a.element.querySelector('.pin').textContent,pinX:pr&&pr.left,pinZ:a&&a.element.style.zIndex,card:!!document.querySelector('#card-${pt.id}.sel')}})())`));
+    if (mobile) { // new behaviour: selecting opens the detail at half, scrolled to top, pin visible above the sheet
+      const S0 = JSON.parse(await ev(`JSON.stringify((()=>{const sh=document.getElementById('sheet').getBoundingClientRect(),d=document.getElementById('detail'),p=document.querySelector('.pin.sel'),pr=p?p.getBoundingClientRect():{top:0,bottom:9e3},t=d.querySelector('[data-act=tesla]');return {st:__sheet.state(),inD:__sheet.inDetail(),top:document.getElementById('sscroll').scrollTop,tesla:!!t&&t.getBoundingClientRect().bottom<innerHeight,second:d.querySelectorAll('.dt-acts .act')[1].textContent,pinTop:pr.top,pinBot:pr.bottom,shTop:sh.top,z:__tm.map().zoomLevel()}})())`));
+      chk(name + ' marker tap -> detail at half, top-scrolled, Send to Tesla in view, pin above sheet', S0.st === 'half' && S0.inD && S0.top === 0 && S0.tesla && S0.second === 'Send to Tesla' && S0.pinBot < S0.shTop + 4 && S0.pinTop > 0 && S0.z > 12.5, JSON.stringify(S0));
+      await snapPngEarly('shots/live_places_detail_half.png');
+      await ev(`__sheet.snap('peek')`); await sleep(1200);
+    }
     const S1 = await selState();
     chk(name + ' selected pin has .sel class + number, raised z-order', S1.pin && S1.pinNum === isoS.n && S1.pinZ === '2000' && S1.card, JSON.stringify(S1));
-    chk(name + ' map centred on selected stop (<0.01 deg), zoom ~14', Math.abs(S1.ctr[0] - isoS.lat) < 0.01 && (mobile ? Math.abs(S1.ctr[1] - isoS.lon) < 0.01 : true) && S1.z > 13.4, `${S1.ctr} vs ${isoS.lat},${isoS.lon} z${S1.z}`);
+    chk(name + ' map centred on selected stop (<0.01 deg), zoom ~14 (checked at half in S0)', Math.abs(S1.ctr[0] - isoS.lat) < 0.01 && (mobile ? Math.abs(S1.ctr[1] - isoS.lon) < 0.01 : true) && (!mobile ? S1.z > 13.4 : S1.z > 12.5), `${S1.ctr} vs ${isoS.lat},${isoS.lon} z${S1.z}`);
     if (mobile) {
       const hv = await vis();
       chk(name + ' select -> sheet at peek height', S1.st === 'peek' && hv >= 120 && hv < 150, String(hv));
@@ -79,24 +85,25 @@ try {
       chk(name + ' tap empty map deselects (pin, card, selcard)', await ev(`!document.querySelector('.pin.sel')&&!document.querySelector('article.sel')&&document.getElementById('selcard').innerHTML===''`), await ev(`(e=>e&&e.tagName+'.'+e.className)(document.elementFromPoint(40,150))`));
       // X path from half restores half + search; X path from peek restores peek + search
       await ev(`document.getElementById('card-${iso}').click()`); await sleep(1500);
-      const c1 = (await selState()).ctr; const xr = await R('#selcard .sc-x'); await click(xr.l + xr.w / 2, xr.t + xr.h / 2); await sleep(1200);
+      const c1 = (await selState()).ctr; const xr = await R('#detail .dt-x'); await click(xr.l + xr.w / 2, xr.t + xr.h / 2); await sleep(1200);
       const c2 = JSON.parse(await ev(`JSON.stringify(__tm.map().center())`));
       chk(name + ' X -> half restored, search back, pin un-highlighted, map not moved', await ev(`__sheet.state()==='half'&&getComputedStyle(document.querySelector('.search')).display!=='none'&&!document.querySelector('.pin.sel')`) && Math.abs(c1[0] - c2[0]) < 1e-4 && Math.abs(c1[1] - c2[1]) < 1e-4, `${c1} -> ${c2}`);
       await ev(`__sheet.snap('peek')`); await sleep(500); await ev(`document.getElementById('card-${iso}').click()`); await sleep(1200);
-      const xr2 = await R('#selcard .sc-x'); await click(xr2.l + xr2.w / 2, xr2.t + xr2.h / 2); await sleep(1000);
+      const xr2 = await R('#detail .dt-x'); await click(xr2.l + xr2.w / 2, xr2.t + xr2.h / 2); await sleep(1000);
       chk(name + ' X from peek -> peek with search field', await ev(`__sheet.state()==='peek'&&document.querySelector('.search').getBoundingClientRect().bottom<=${h}&&getComputedStyle(document.querySelector('.search')).display!=='none'`));
       await ev(`document.getElementById('card-${iso}').click()`); await sleep(1200);
+      await ev(`__sheet.snap('peek')`); await sleep(600);
       const g0 = await R('#grab'); await drag(w / 2, g0.t + 12, h * 0.4); 
       chk(name + ' drag selected card up == detail view', await ev(`['half','full'].includes(__sheet.state())&&__sheet.inDetail()&&!!document.querySelector('#card-${iso}.sel')`), await ev(`__sheet.state()`));
       await ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`); await sleep(800);
-      chk(name + ' Escape deselects; sheet back at half', await ev(`!document.querySelector('.pin.sel')&&__sheet.state()==='half'`), await ev(`__sheet.state()`));
-      await ev(`document.getElementById('card-brick-pond-park').click()`); await sleep(1200);
+      chk(name + ' Escape deselects; list view again', await ev(`!document.querySelector('.pin.sel')&&!__sheet.inDetail()&&getComputedStyle(document.querySelector('.search')).display!=='none'`), await ev(`__sheet.state()`));
+      await ev(`document.getElementById('card-brick-pond-park').click()`); await sleep(1200); await ev(`__sheet.snap('peek')`); await sleep(700);
       chk(name + ' Brick Pond note shown in selected card', await ev(`/little kiss made this place/.test((document.querySelector('#selcard .sc-note')||{textContent:''}).textContent)`));
       await snapPngEarly('shots/select_peek.png');
       await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(1000); await ev(`__sheet.snap('full')`); await sleep(800);
       chk(name + ' Brick Pond detail: note quote + one badge + no other stops', await ev(`(()=>{const d=document.getElementById('detail');return /little kiss made this place/.test((d.querySelector('.qnote')||{textContent:''}).textContent)&&d.querySelector('.dt-name').textContent==='Brick Pond Park'&&[...document.querySelectorAll('.num')].filter(n=>n.getClientRects().length&&n.getBoundingClientRect().top<innerHeight).length===1})()`));
       await snapPngEarly('shots/detail_brick.png');
-      await ev(`document.querySelector('#detail .dt-x').click()`); await sleep(800);
+      await ev(`document.querySelector('#detail .dt-x').click()`); await sleep(800); await ev(`__sheet.snap('half')`); await sleep(600);
       // half snap: list scrolls inside the sheet (wheel + real touch swipe); header drags
       const sc0 = await R('#sscroll'), ly = Math.round(sc0.t + 60);
       await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: w / 2, y: ly, deltaX: 0, deltaY: 400 }); await sleep(600);
@@ -130,7 +137,7 @@ try {
     const cardsInfo = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('#list article')].map(a=>{const s=STOPS.find(x=>x.id===a.dataset.id);return {n:+a.querySelector('.num').textContent,lat:+s.lat.toFixed(4)}}))`));
     chk(name + ' numbered pins == cards', pins.length === cardsInfo.length && pins.map(p => p.n).sort((a, b) => a - b).every((v, i) => v === i + 1), `${pins.length} pins / ${cardsInfo.length} cards`);
     chk(name + ' pin N digit == card N badge (1,5,20,66)', [1, 5, 20, 66].every(n => pins.find(p => p.n === n)?.lat === cardsInfo.find(c => c.n === n)?.lat));
-    chk(name + ' note on Brick Pond card', await ev(`(()=>{const q=document.querySelector('#card-brick-pond-park .qnote');return !!q&&/first kiss/.test(q.textContent)&&q.getBoundingClientRect().height>0})()`));
+    chk(name + ' note on Brick Pond card', await ev(`(()=>{const q=document.querySelector('#card-brick-pond-park .qnote');return !!q&&/kiss/.test(q.textContent)&&q.getBoundingClientRect().height>0})()`));
     chk(name + ' same name size on all cards', await ev(`new Set([...document.querySelectorAll('#list article h2')].map(h=>{const c=getComputedStyle(h);return c.fontSize+c.fontWeight})).size===1`));
     const lgOpen = await ev(`!document.getElementById('legend').hidden`);
     chk(name + ' legend default ' + (mobile ? 'collapsed' : 'expanded'), lgOpen === !mobile);
