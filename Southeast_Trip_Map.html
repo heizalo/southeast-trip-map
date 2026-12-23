@@ -51,7 +51,7 @@ body.tab-week .search{display:none}
 .legend small{display:block;color:var(--muted);margin-top:4px;font-size:12px;line-height:1.3}
 
 /* bottom sheet (phone) / docked panel (desktop) */
-#sheet{position:fixed;z-index:1000;left:8px;right:8px;bottom:8px;height:92dvh;display:flex;flex-direction:column;border-radius:26px;color:var(--ink);will-change:transform;transform:translateY(55%);touch-action:none}
+#sheet{position:fixed;z-index:1000;left:8px;right:8px;bottom:8px;height:92dvh;display:flex;flex-direction:column;border-radius:26px;color:var(--ink);will-change:transform;transform:translateY(55%)}
 #sheet.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .shead{position:relative;z-index:3;flex:none;padding:0 12px 10px;touch-action:none}
 .grab{display:flex;justify-content:center;align-items:center;height:22px;cursor:grab}
@@ -66,10 +66,30 @@ body.tab-week .search{display:none}
 .menus{position:relative;display:flex;gap:8px}
 .menus:empty{display:none}
 body.tab-week #menus{display:none}
-.sscroll{flex:1;min-height:0;padding:0 12px calc(var(--off,0px) + 16px + env(safe-area-inset-bottom));overflow:hidden;touch-action:none}
-#sheet.full .sscroll{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sscroll{flex:1;min-height:0;padding:0 12px calc(var(--off,0px) + 16px + env(safe-area-inset-bottom));overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #sheet[data-snap=peek] .menus,#sheet[data-snap=peek] .sscroll{opacity:0;pointer-events:none}
 .menus,.sscroll{transition:opacity .2s}
+/* selected-stop card: replaces title+search in the peek area while a stop is selected (phone) */
+.selcard{display:none;padding:0 4px;user-select:none;-webkit-user-select:none}
+.sc-top{display:flex;align-items:center;gap:12px}
+.sc-top .ht{flex:1;min-width:0}
+.sc-top .name,.sc-top .town{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-x{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:var(--fill);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sc-x svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+.sc-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sc-row .badge{margin:0}
+.sc-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:0}
+.sc-pills{margin-left:auto;display:flex;gap:6px}
+.sc-pill{font-size:14px;font-weight:600;min-height:40px;padding:0 12px;border-radius:999px;border:0;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.sc-pill.dir{background:var(--accent);color:#fff}
+.sc-pill.det{background:var(--fill);color:var(--ink)}
+.sc-note{margin:8px 0 0;font-size:13px;font-style:italic;line-height:1.35;color:#ffc2d0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:699px){
+  #sheet.has-sel[data-snap=peek] :is(.stitle,.search,.tabs,.menus){display:none}
+  #sheet.has-sel[data-snap=peek] .selcard{display:block}
+  .mapctl,.legend{transition:opacity .2s}
+  body.sheetfull :is(.mapctl,.legend){opacity:0;pointer-events:none} /* full snap covers the top-right buttons: fade them out */
+}
 /* controls */
 .tabs{display:flex;gap:2px;padding:2px;margin:4px 0 14px;background:var(--fill);border-radius:12px}
 .tab{flex:1;font-size:15px;font-weight:600;color:var(--ink);background:transparent;border:0;border-radius:10px;min-height:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -160,7 +180,7 @@ footer{font-size:13px;color:var(--muted);text-align:center;padding:8px 8px 16px}
 .pin,.evpin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.55);background:var(--c);color:#fff;font:700 12px/1 var(--sans);text-shadow:0 1px 1px rgba(0,0,0,.3);border-radius:50%;font-variant-numeric:tabular-nums}
 .evpin{border-radius:8px}
 .pin.visited{opacity:.5}
-.pin.sel,.evpin.sel{box-shadow:0 0 0 3px var(--accent),0 2px 8px rgba(0,0,0,.6);font-size:14px}
+.pin.sel,.evpin.sel{box-shadow:0 0 0 4px var(--accent),0 0 0 7px rgba(10,132,255,.35),0 3px 10px rgba(0,0,0,.65);font-size:15px}
 .pin.inroute{box-shadow:0 0 0 3px #30d158,0 1px 4px rgba(0,0,0,.5)}
 .home{width:100%;height:100%;border-radius:50%;background:#fff;color:#0071e3;box-shadow:0 1px 5px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
 .home .ic{width:16px;height:16px;margin:0}
@@ -225,6 +245,7 @@ details.wkend{margin-top:16px}details.wkend>summary{cursor:pointer;font-size:15p
 <aside id="sheet" class="glass" data-snap="half" aria-label="Stops and events">
   <div class="shead" id="shead">
     <div class="grab" id="grab" role="button" tabindex="0" aria-label="Resize panel"><i></i></div>
+    <div class="selcard" id="selcard"></div>
     <h1 class="stitle">Road trips from North Augusta<small>Day-trip &amp; weekend notebook</small></h1>
     <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search stops, towns, highlights" aria-label="Search stops" autocomplete="off"></label>
     <nav class="tabs" role="tablist" aria-label="View">
@@ -2934,7 +2955,7 @@ cats.forEach(function(c){ activeCats[c]=true; });
 states.forEach(function(c){ activeStates[c]=true; });
 
 /* ---------- map ---------- */
-var map=null, markers={}, homeMk=null, engineHooks=[];
+var map=null, markers={}, homeMk=null, engineHooks=[], lastSel=0;
 /* Map engines: Apple MapKit JS (default) or Leaflet/OSM (fallback). Both expose the same small surface:
    marker({ll,spec,title,z,popup,onClick}) -> {set,show,hide,shown,open,ll,destroy}, flyTo, fit, invalidate, destroy. */
 var USE_MAPKIT=(function(){ try{ return localStorage.getItem('tripmap.useMapkit')!=='0'; }catch(e){ return true; } })();
@@ -2947,11 +2968,11 @@ function leafletEngine(){
     marker:function(o){ var l=L.marker(o.ll,{icon:ic(o.spec),title:o.title,zIndexOffset:o.z||0});
       if(o.popup) l.bindPopup(o.popup); if(o.onClick) l.on('click',o.onClick);
       function hide(){ if(m.hasLayer(l)) m.removeLayer(l); }
-      return {set:function(sp){ l.setIcon(ic(sp)); }, show:function(){ if(!m.hasLayer(l)) l.addTo(m); }, hide:hide, shown:function(){ return m.hasLayer(l); },
+      return {set:function(sp){ l.setIcon(ic(sp)); l.setZIndexOffset(sp.z||0); }, show:function(){ if(!m.hasLayer(l)) l.addTo(m); }, hide:hide, shown:function(){ return m.hasLayer(l); },
         open:function(){ l.openPopup(); }, ll:function(){ return o.ll; }, destroy:hide}; },
     flyTo:function(ll,minZ){ var z=Math.max(m.getZoom(),minZ), p=m.project(L.latLng(ll),z); p.x-=ins[1]/2; p.y+=ins[0]/2; m.flyTo(m.unproject(p,z),z,{duration:.6}); },
     fit:function(pts,pad,maxZ){ m.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[pad+ins[1],pad],paddingBottomRight:[pad,pad+ins[0]],maxZoom:maxZ}); },
-    inset:function(b,l){ ins=[b,l]; }, zoomBy:function(d){ m.setZoom(m.getZoom()+d); },
+    inset:function(b,l){ ins=[b,l]; }, zoomBy:function(d){ m.setZoom(m.getZoom()+d); }, onTap:function(f){ m.on('click',f); }, center:function(){ var c=m.getCenter(); return [c.lat,c.lng]; }, zoomLevel:function(){ return m.getZoom(); },
     invalidate:function(){ m.invalidateSize(); }, destroy:function(){ m.remove(); }};
 }
 function mapkitEngine(){
@@ -2965,17 +2986,17 @@ function mapkitEngine(){
   return {name:'mapkit', raw:m,
     marker:function(o){ var d=document.createElement('div'), quiet=false, on=false; if(o.title) d.title=o.title;
       var a=new mapkit.Annotation(C(o.ll),function(){ return d; },{enabled:true,calloutEnabled:!!o.popup,animates:false,collisionMode:mapkit.Annotation.CollisionMode.None,displayPriority:o.z?1000:500});
-      function set(sp){ d.style.cssText='width:'+sp.size[0]+'px;height:'+sp.size[1]+'px'; d.innerHTML=sp.html; a.anchorOffset=new DOMPoint(sp.anchor[0]-sp.size[0]/2,sp.anchor[1]-sp.size[1]); } // MapKit anchors bottom-centre
+      function set(sp){ d.style.cssText='width:'+sp.size[0]+'px;height:'+sp.size[1]+'px'; d.innerHTML=sp.html; a.anchorOffset=new DOMPoint(sp.anchor[0]-sp.size[0]/2,sp.anchor[1]-sp.size[1]); a.displayPriority=sp.z?1000:(o.z?1000:500); try{ a.element.style.zIndex=sp.z?'2000':''; }catch(e){} } // MapKit anchors bottom-centre
       set(o.spec);
       if(o.popup) a.callout={calloutContentForAnnotation:function(){ var e=document.createElement('div'); e.className='mkc'; e.innerHTML=o.popup(); return e; }};
-      a.addEventListener('select',function(){ if(!quiet&&o.onClick) o.onClick(); });
+      a.addEventListener('select',function(){ if(!quiet&&o.onClick) o.onClick(); setTimeout(function(){ try{ a.selected=false; }catch(e){} },0); }); // never stay selected, so the same pin can be tapped again
       function hide(){ if(on){ try{ m.removeAnnotation(a); }catch(e){} on=false; } }
       return {set:set, show:function(){ if(!on){ m.addAnnotation(a); on=true; } }, hide:hide, shown:function(){ return on; },
         open:function(){ if(!on) return; quiet=true; a.selected=true; setTimeout(function(){ quiet=false; },400); }, ll:function(){ return o.ll; }, destroy:hide}; },
     flyTo:function(ll,minZ){ go(ll,Math.max(zoom(),minZ)); },
     fit:function(pts,pad,maxZ){ var la=pts.map(function(p){return p[0];}), lo=pts.map(function(p){return p[1];}), a=Math.min.apply(0,la), b=Math.max.apply(0,la), c=Math.min.apply(0,lo), d=Math.max.apply(0,lo), mid=[(a+b)/2,(c+d)/2], mn=span(maxZ,mid[0]);
       m.setRegionAnimated(new mapkit.CoordinateRegion(C(mid),new mapkit.CoordinateSpan(Math.max((b-a)*1.3,mn.latitudeDelta),Math.max((d-c)*1.3,mn.longitudeDelta))),false); },
-    inset:function(b,l){ m.padding=new mapkit.Padding(0,0,b,l); }, zoomBy:function(d){ go([m.center.latitude,m.center.longitude],zoom()+d); },
+    inset:function(b,l){ m.padding=new mapkit.Padding(0,0,b,l); }, zoomBy:function(d){ go([m.center.latitude,m.center.longitude],zoom()+d); }, onTap:function(f){ m.addEventListener('single-tap',f); }, center:function(){ return [m.center.latitude,m.center.longitude]; }, zoomLevel:zoom,
     invalidate:function(){}, destroy:function(){ m.destroy(); }};
 }
 function loadMapkit(){ return new Promise(function(ok,no){ if(window.mapkit&&mapkit.Map) return ok(); var s=document.createElement('script'); s.src=MAPKIT_JS; s.async=true; s.onload=function(){ ok(); }; s.onerror=function(){ no(new Error('mapkit.js')); }; document.head.appendChild(s); setTimeout(function(){ no(new Error('mapkit.js timeout')); },6000); }); }
@@ -2991,7 +3012,7 @@ function startMapkit(){ // resolves with a ready engine; rejects (-> Leaflet) on
   });
 }
 function pinSpec(s,sel){
-  return {size:sel?[36,36]:[28,28], anchor:sel?[18,18]:[14,14],
+  return {size:sel?[38,38]:[28,28], anchor:sel?[19,19]:[14,14], z:sel?2000:0,
     html:'<div class="pin'+(isVisited(s)?' visited':'')+(sel?' sel':'')+(inRoute(s.id)?' inroute':'')+'" style="--c:'+color(s.category)+'">'+(nums[s.id]||'')+'</div>'};
 }
 function noteHtml(s,cls){ return s.note?'<div class="'+cls+'">'+IC.heart+'<span>'+esc(s.note)+'</span></div>':''; }
@@ -3003,7 +3024,7 @@ function buildMarkers(){
   });
 }
 function setEngine(e){ // install an engine and replay state (also used after a MapKit -> Leaflet fallback)
-  map=e; buildMarkers(); window.__mapEngine=e.name; document.body.classList.toggle('mk',e.name==='mapkit');
+  map=e; buildMarkers(); if(e.onTap) e.onTap(function(){ if(Date.now()-lastSel>500) deselect(); }); window.__mapEngine=e.name; document.body.classList.toggle('mk',e.name==='mapkit');
   render(); if(selectedId){ var s=STOPS.filter(function(x){return x.id===selectedId;})[0]; if(s&&markers[s.id]){ markers[s.id].set(pinSpec(s,true)); markers[s.id].show(); } }
   engineHooks.forEach(function(f){ try{ f(); }catch(x){} });
   window.__mapReady=true;
@@ -3140,22 +3161,52 @@ function chip(parent,label,pressed,onclick,dot){
 
 /* ---------- selection ---------- */
 function reveal(el){ var sc=document.getElementById('sscroll'); sc.scrollTo({top:Math.max(0,el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-4),behavior:'smooth'}); }
-function select(id,opts){
-  opts=opts||{};
-  var prev=selectedId; selectedId=id;
-  var s=STOPS.filter(function(x){return x.id===id;})[0]; if(!s) return;
-  // make sure it's visible in the list
-  if(!document.getElementById('card-'+id)) render();
-  var cards=document.querySelectorAll('article.sel'); for(var i=0;i<cards.length;i++) cards[i].classList.remove('sel');
-  var el=document.getElementById('card-'+id);
-  if(el){ el.classList.add('sel'); reveal(el); if(window.__sheet) window.__sheet.reveal(); }
-  if(map){
-    if(prev&&markers[prev]) markers[prev].set(pinSpec(STOPS.filter(function(x){return x.id===prev;})[0],false));
-    var m=markers[id]; m.set(pinSpec(s,true)); m.show();
-    if(!opts.fromMap){ map.flyTo([s.lat,s.lon],9); }
-    m.open();
-  }
+function stopById(id){ return STOPS.filter(function(x){return x.id===id;})[0]; }
+function dirUrl(s){ return /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? amaps(s) : gmaps(s); }
+function renderSel(s){
+  var c=color(s.category), ev=document.getElementById('selcard');
+  ev.style.setProperty('--c',c);
+  ev.innerHTML='<div class="sc-top"><span class="num">'+(nums[s.id]||'')+'</span><div class="ht"><h2 class="name">'+esc(s.name)+'</h2><div class="town"><span class="sc-dot" title="'+esc(s.category)+'"></span>'+esc(s.town||'')+'</div></div>'+
+    '<button class="sc-x" type="button" aria-label="Deselect stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+    (s.note?'<div class="sc-note">'+esc(s.note)+'</div>':'')+
+    '<div class="sc-row"><span class="badge drive">'+IC.car+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':'')+'</span>'+
+    '<span class="sc-pills"><a class="sc-pill dir" href="'+esc(dirUrl(s))+'" target="_blank" rel="noopener">Directions</a><button class="sc-pill det" type="button">Details</button></span></div>';
 }
+var histPushed=false;
+function select(id,opts){
+  var prev=selectedId, s=stopById(id); if(!s) return; selectedId=id; lastSel=Date.now();
+  if(!document.getElementById('card-'+id)) render(); // make sure it's in the list
+  var cards=document.querySelectorAll('article.sel'); for(var i=0;i<cards.length;i++) cards[i].classList.remove('sel');
+  var el=document.getElementById('card-'+id); if(el){ el.classList.add('sel'); reveal(el); }
+  renderSel(s);
+  if(window.__sheet) window.__sheet.pick(); // phone: collapse to peek so the map is clear; desktop: panel stays
+  if(map){
+    if(prev&&prev!==id&&markers[prev]) markers[prev].set(pinSpec(stopById(prev),false));
+    var m=markers[id]; m.set(pinSpec(s,true)); m.show();
+    map.flyTo([s.lat,s.lon],14); // zoom in to ~14, never out
+  }
+  if(!histPushed){ histPushed=true; try{ history.pushState({tmsel:1},''); }catch(e){} }
+}
+function deselect(fromPop){
+  if(!selectedId) return;
+  var id=selectedId, s=stopById(id); selectedId=null;
+  var cards=document.querySelectorAll('article.sel'); for(var i=0;i<cards.length;i++) cards[i].classList.remove('sel');
+  if(map&&markers[id]&&s) markers[id].set(pinSpec(s,false)); // un-highlight; the map does not move
+  document.getElementById('selcard').innerHTML='';
+  if(window.__sheet) window.__sheet.unpick();
+  if(histPushed){ histPushed=false; if(fromPop!==true){ try{ history.back(); }catch(e){} } }
+}
+function details(){ // sheet to half with the selected card expanded and in view
+  if(!selectedId) return; if(window.__sheet) window.__sheet.snap('half');
+  var el=document.getElementById('card-'+selectedId); if(el){ reveal(el); setTimeout(function(){ if(el.classList.contains('sel')) reveal(el); },300); }
+}
+document.getElementById('selcard').addEventListener('click',function(e){
+  if(e.target.closest('.sc-x')) return deselect();
+  if(e.target.closest('a')) return;
+  details();
+});
+window.addEventListener('popstate',function(){ if(selectedId) deselect(true); else histPushed=false; });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&selectedId&&!document.querySelector('details.menu[open]')) deselect(); });
 document.getElementById('list').addEventListener('click',function(e){
   if(e.target.closest('a')) return;
   var chk=e.target.closest('.vchk'), art=e.target.closest('article'); if(!art) return;
@@ -3294,30 +3345,51 @@ window.buildKML=buildKML; window.buildGPX=buildGPX; window.downloadKML=downloadK
 /* ---------- bottom sheet (phone) / docked panel (desktop) + map controls ---------- */
 function sheetInit(){
   var sh=document.getElementById('sheet'), sc=document.getElementById('sscroll'), head=document.getElementById('shead'), mq=window.matchMedia('(min-width:700px)');
-  var ys={}, cur='half', curY=0, st=null, justDragged=false, PEEK=124;
+  var ys={}, cur='half', curY=0, st=null, tt=null, justDragged=false, prev=null, PEEK=124;
   function desktop(){ return mq.matches; }
-  function metrics(){ var H=sh.offsetHeight, vh=window.innerHeight; ys={full:0,half:Math.max(0,H-Math.round(vh*.5)),peek:H-PEEK}; }
+  function hasSel(){ return sh.classList.contains('has-sel'); }
+  function metrics(){ var H=sh.offsetHeight, vh=window.innerHeight, pk=PEEK;
+    if(!desktop()&&hasSel()&&sh.dataset.snap==='peek') pk=Math.max(PEEK,head.offsetHeight); // selected-stop card sets the peek height (124 unless a note makes it taller)
+    ys={full:0,half:Math.max(0,H-Math.round(vh*.5)),peek:H-pk}; }
   function inset(){ if(!map||!map.inset) return; if(desktop()) map.inset(0,404); else map.inset(Math.min(sh.offsetHeight-curY,Math.round(window.innerHeight*.5)),0); }
-  function snap(name,instant){ metrics(); cur=name; if(desktop()){ sh.style.transform=''; sh.style.removeProperty('--off'); sh.dataset.snap=name; inset(); return; }
+  function snap(name,instant){ cur=name; sh.dataset.snap=name; metrics(); document.body.classList.toggle('sheetfull',name==='full'&&!desktop());
+    if(desktop()){ sh.style.transform=''; sh.style.removeProperty('--off'); inset(); return; }
     curY=ys[name]; sh.style.transition=instant?'none':'transform .25s ease'; sh.style.transform='translateY('+curY+'px)';
-    sh.dataset.snap=name; sh.classList.toggle('full',name==='full'); sh.style.setProperty('--off',curY+'px'); inset(); if(name==='peek') document.activeElement&&document.activeElement.blur&&sc.contains(document.activeElement)&&document.activeElement.blur(); }
+    sh.classList.toggle('full',name==='full'); sh.style.setProperty('--off',curY+'px'); inset(); if(name==='peek') document.activeElement&&document.activeElement.blur&&sc.contains(document.activeElement)&&document.activeElement.blur(); }
   function nearest(y){ var best='half',bd=1e9; Object.keys(ys).forEach(function(k){ var d=Math.abs(ys[k]-y); if(d<bd){ bd=d; best=k; } }); return best; }
+  function begin(pid){ st.moved=true; sh.classList.add('dragging'); sh.style.transition='none'; if(pid!=null) try{ sh.setPointerCapture(pid); }catch(x){} }
+  function mv(y){ var v=Math.min(ys.peek,Math.max(0,st.y0+y-st.y)); curY=v; sh.style.transform='translateY('+v+'px)'; sh.style.setProperty('--off',v+'px'); st.h.push([performance.now(),v]); if(st.h.length>6) st.h.shift(); }
+  function fin(){ var s=st; st=null; if(!s||!s.moved) return; sh.classList.remove('dragging');
+    var a=s.h[0], b=s.h[s.h.length-1], v=(a&&b&&b[0]>a[0])?(b[1]-a[1])/(b[0]-a[0]):0, tgt=nearest(curY+v*180); // px/ms
+    justDragged=true; setTimeout(function(){ justDragged=false; },60);
+    if(cur==='peek'&&hasSel()&&tgt!=='peek') return details(); // dragging the selected-stop card up == Details
+    snap(tgt); }
   head.addEventListener('pointerdown',down); sc.addEventListener('pointerdown',down);
-  function down(e){ if(desktop()||(e.pointerType==='mouse'&&e.button)) return; if(e.target.closest('input,select,textarea,.mpanel,summary,a')) return; if(sc.contains(e.target)&&cur==='full') return;
-    st={y:e.clientY,y0:curY,id:e.pointerId,moved:false,h:[]}; }
+  function down(e){ if(desktop()||(e.pointerType==='mouse'&&e.button)) return; var inList=sc.contains(e.target); if(e.target.closest(inList?'input,select,textarea,.mpanel':'input,select,textarea,.mpanel,summary,a,.sc-x')) return;
+    if(inList&&(e.pointerType!=='mouse'||cur==='peek')) return; // touch in the list scrolls natively (see touch handlers)
+    st={y:e.clientY,y0:curY,id:e.pointerId,moved:false,h:[],list:inList}; }
   window.addEventListener('pointermove',function(e){ if(!st||e.pointerId!==st.id) return; var dy=e.clientY-st.y;
-    if(!st.moved){ if(Math.abs(dy)<6) return; st.moved=true; sh.classList.add('dragging'); sh.style.transition='none'; try{ sh.setPointerCapture(e.pointerId); }catch(x){} }
-    var y=Math.min(ys.peek,Math.max(0,st.y0+dy)); curY=y; sh.style.transform='translateY('+y+'px)'; sh.style.setProperty('--off',y+'px'); st.h.push([performance.now(),y]); if(st.h.length>6) st.h.shift(); });
-  function up(e){ if(!st||e.pointerId!==st.id) return; var s=st; st=null; if(!s.moved) return; sh.classList.remove('dragging');
-    var a=s.h[0], b=s.h[s.h.length-1], v=(a&&b&&b[0]>a[0])?(b[1]-a[1])/(b[0]-a[0]):0; // px/ms
-    justDragged=true; setTimeout(function(){ justDragged=false; },60); snap(nearest(curY+v*180)); }
+    if(st.list&&!st.moved&&(st.dead||dy<-6||sc.scrollTop>0)){ st.dead=true; if(Math.abs(dy)>=6){ justDragged=true; setTimeout(function(){ justDragged=false; },400); } return; } // list scroll attempt: no sheet drag, and no tap on the card under the finger
+    if(!st.moved){ if(Math.abs(dy)<6) return; begin(e.pointerId); }
+    mv(e.clientY); });
+  function up(e){ if(st&&e.pointerId===st.id) fin(); }
   window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
-  sh.addEventListener('click',function(e){ if(justDragged){ e.stopPropagation(); e.preventDefault(); } },true);
-  document.getElementById('grab').addEventListener('click',function(){ if(!desktop()) snap(cur==='peek'?'half':cur==='half'?'full':'peek'); });
+  // list: scrolls itself; the sheet only takes over a DOWNWARD gesture that starts with the list at the top (Apple's behaviour)
+  sc.addEventListener('touchstart',function(e){ tt=(desktop()||cur==='peek'||e.touches.length!==1)?null:{y:e.touches[0].clientY,top:sc.scrollTop<=0}; },{passive:true});
+  sc.addEventListener('touchmove',function(e){ if(!tt) return; var y=e.touches[0].clientY, dy=y-tt.y;
+    if(!st){ if(!tt.top||sc.scrollTop>0||dy<-6){ tt=null; return; } if(dy<6) return; st={y:tt.y,y0:curY,id:'t',moved:false,h:[]}; begin(); }
+    if(st&&st.id==='t'){ if(e.cancelable) e.preventDefault(); mv(y); } },{passive:false});
+  function tend(){ if(st&&st.id==='t') fin(); tt=null; }
+  sc.addEventListener('touchend',tend); sc.addEventListener('touchcancel',tend);
+  var dn=null; sh.addEventListener('pointerdown',function(e){ dn=[e.clientX,e.clientY]; },true);
+  sh.addEventListener('click',function(e){ var far=dn&&e.detail>0&&(Math.abs(e.clientX-dn[0])>8||Math.abs(e.clientY-dn[1])>8); if(justDragged||far){ e.stopPropagation(); e.preventDefault(); } },true); // a press-drag-release is never a tap
+  document.getElementById('grab').addEventListener('click',function(){ if(desktop()) return; if(cur==='peek'&&hasSel()) details(); else snap(cur==='peek'?'half':cur==='half'?'full':'peek'); });
   document.getElementById('q').addEventListener('focus',function(){ if(!desktop()&&cur==='peek') snap('half'); });
   mq.addEventListener('change',function(){ snap(cur,true); });
   window.addEventListener('resize',function(){ snap(cur,true); });
-  window.__sheet={snap:snap,state:function(){ return cur; },reveal:function(){ if(!desktop()&&cur==='peek') snap('half'); }};
+  function pick(){ if(!desktop()&&!hasSel()) prev=cur; sh.classList.add('has-sel'); if(!desktop()) snap('peek'); } // remember the height from before the first selection
+  function unpick(){ var was=hasSel(); sh.classList.remove('has-sel'); if(desktop()||!was) return; snap(cur==='peek'?(prev||'half'):cur); prev=null; }
+  window.__sheet={snap:snap,pick:pick,unpick:unpick,state:function(){ return cur; },reveal:function(){ if(!desktop()&&cur==='peek') snap('half'); }};
   snap('half',true); setTimeout(function(){ sh.style.transition=''; },0);
   document.getElementById('exportBtn').addEventListener('click',function(){ var b=document.getElementById('exportBox'); b.hidden=!b.hidden; this.setAttribute('aria-expanded',!b.hidden); });
   document.getElementById('locBtn').addEventListener('click',function(){ if(!map) return; var pts=[[HOME.lat,HOME.lon]]; STOPS.forEach(function(s){ if(markers[s.id]&&markers[s.id].shown()) pts.push([s.lat,s.lon]); }); map.fit(pts,40,10); });

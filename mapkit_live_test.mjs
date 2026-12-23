@@ -36,6 +36,11 @@ try {
     chk(name + ' canvas in map', s.canvas > 0, 'canvas=' + s.canvas);
     chk(name + ' annotations == STOPS + HOME', s.ann === s.stops + 1, `${s.ann} vs ${s.stops}+1`);
     chk(name + ' cards == STOPS', s.cards === s.stops, `${s.cards}`);
+    const snapPngEarly = async f => fs.writeFileSync(f, Buffer.from((await send('Page.captureScreenshot')).data, 'base64'));
+    const R = sel => ev(`JSON.stringify((()=>{const r=document.querySelector('${sel}').getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,w:r.width,h:r.height}})())`).then(JSON.parse);
+    const drag = async (x, y0, y1) => { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: y0 }); await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y: y0, button: 'left', buttons: 1, clickCount: 1 }); for (let k = 1; k <= 8; k++) { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: y0 + (y1 - y0) * k / 8, button: 'left', buttons: 1 }); await sleep(16); } await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y: y1, button: 'left', buttons: 0, clickCount: 1 }); await sleep(500); };
+    const vis = async () => { const r = await R('#sheet'); return Math.round(h - 8 - r.t); }; // visible sheet height above the 8px bottom margin
+    const click = async (x, y) => { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }); await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 }); await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 }); };
     // tap a real marker: centre on stop #2 then click its on-screen element
     const pt = JSON.parse(await ev(`JSON.stringify((()=>{const d=(a,b)=>Math.hypot(a.lat-b.lat,a.lon-b.lon),iso=STOPS.map(a=>[Math.min(...STOPS.filter(b=>b!==a).map(b=>d(a,b))),a]).sort((x,y)=>y[0]-x[0])[0][1];window.__iso=iso;const m=__tm.map().raw;m.setRegionAnimated(new mapkit.CoordinateRegion(new mapkit.Coordinate(iso.lat,iso.lon),new mapkit.CoordinateSpan(.3,.3)),false);return {id:iso.id}})())`)); await sleep(1500);
     const xy = JSON.parse(await ev(`JSON.stringify((()=>{const s=window.__iso,p=__tm.map().raw.convertCoordinateToPointOnPage(new mapkit.Coordinate(s.lat,s.lon));return {x:p.x,y:p.y-10}})())`));
@@ -44,8 +49,62 @@ try {
     const sel = await ev(`(()=>{const c=document.getElementById('card-${pt.id}');return {sel:(document.querySelector('article.sel')||{}).id&&document.querySelector('article.sel').getAttribute('data-id'),cls:c&&c.className,top:c&&Math.round(c.getBoundingClientRect().top)}})()`);
     chk(name + ' marker tap selects + highlights card', sel.sel === pt.id && /\bsel\b/.test(sel.cls || ''), JSON.stringify(sel));
     // card tap -> its callout opens on the map; This Week tab swaps in event pins; back restores stops
+    // --- select a stop (marker tap above): sheet collapses to peek, selected-stop card, map centred + zoomed, pin highlighted
+    await sleep(1500);
+    const iso = pt.id, isoS = await ev(`JSON.stringify((s=>({lat:s.lat,lon:s.lon,name:s.name,n:document.querySelector('#card-'+s.id+' .num').textContent}))(STOPS.find(x=>x.id==='${pt.id}')))`).then(JSON.parse);
+    const selState = async () => JSON.parse(await ev(`JSON.stringify((()=>{const c=document.getElementById('selcard'),m=__tm.map(),a=m.raw.annotations.find(a=>a.element&&a.element.querySelector('.pin.sel')),pr=a&&a.element.querySelector('.pin').getBoundingClientRect();return {st:__sheet.state(),disp:getComputedStyle(c).display,num:(c.querySelector('.num')||{}).textContent,name:(c.querySelector('.name')||{}).textContent,town:!!(c.querySelector('.town')||{}).textContent,dir:!!c.querySelector('.sc-pill.dir[href]'),det:!!c.querySelector('.sc-pill.det'),x:!!c.querySelector('.sc-x'),cb:c.getBoundingClientRect().bottom,ctr:m.center(),z:m.zoomLevel(),pin:!!a,pinNum:a&&a.element.querySelector('.pin').textContent,pinX:pr&&pr.left,pinZ:a&&a.element.style.zIndex,card:!!document.querySelector('#card-${pt.id}.sel')}})())`));
+    const S1 = await selState();
+    chk(name + ' selected pin has .sel class + number, raised z-order', S1.pin && S1.pinNum === isoS.n && S1.pinZ === '2000' && S1.card, JSON.stringify(S1));
+    chk(name + ' map centred on selected stop (<0.01 deg), zoom ~14', Math.abs(S1.ctr[0] - isoS.lat) < 0.01 && (mobile ? Math.abs(S1.ctr[1] - isoS.lon) < 0.01 : true) && S1.z > 13.4, `${S1.ctr} vs ${isoS.lat},${isoS.lon} z${S1.z}`);
+    if (mobile) {
+      const hv = await vis();
+      chk(name + ' select -> sheet at peek height', S1.st === 'peek' && hv >= 120 && hv < 150, String(hv));
+      chk(name + ' selected card in peek: number, name, town, drive, Directions, Details, X', S1.disp === 'block' && S1.num === isoS.n && S1.name === isoS.name && S1.town && S1.dir && S1.det && S1.x && S1.cb <= h, JSON.stringify(S1));
+      chk(name + ' search field replaced by card at peek', await ev(`getComputedStyle(document.querySelector('.search')).display==='none'`));
+      await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(1500);
+      const dd = JSON.parse(await ev(`JSON.stringify((()=>{const c=document.getElementById('card-${iso}'),r=c.getBoundingClientRect(),s=document.getElementById('sscroll').getBoundingClientRect();return {st:__sheet.state(),more:getComputedStyle(c.querySelector('.more')).display,inView:r.top>=s.top-4&&r.top<s.bottom-80}})())`));
+      chk(name + ' Details -> half, card expanded, scrolled into view', dd.st === 'half' && dd.more === 'block' && dd.inView, JSON.stringify(dd));
+      await click(40, 150); await sleep(1000);
+      chk(name + ' tap empty map deselects (pin, card, selcard)', await ev(`!document.querySelector('.pin.sel')&&!document.querySelector('article.sel')&&document.getElementById('selcard').innerHTML===''`), await ev(`(e=>e&&e.tagName+'.'+e.className)(document.elementFromPoint(40,150))`));
+      // X path from half restores half + search; X path from peek restores peek + search
+      await ev(`document.getElementById('card-${iso}').click()`); await sleep(1500);
+      const c1 = (await selState()).ctr; const xr = await R('#selcard .sc-x'); await click(xr.l + xr.w / 2, xr.t + xr.h / 2); await sleep(1200);
+      const c2 = JSON.parse(await ev(`JSON.stringify(__tm.map().center())`));
+      chk(name + ' X -> half restored, search back, pin un-highlighted, map not moved', await ev(`__sheet.state()==='half'&&getComputedStyle(document.querySelector('.search')).display!=='none'&&!document.querySelector('.pin.sel')`) && Math.abs(c1[0] - c2[0]) < 1e-4 && Math.abs(c1[1] - c2[1]) < 1e-4, `${c1} -> ${c2}`);
+      await ev(`__sheet.snap('peek')`); await sleep(500); await ev(`document.getElementById('card-${iso}').click()`); await sleep(1200);
+      const xr2 = await R('#selcard .sc-x'); await click(xr2.l + xr2.w / 2, xr2.t + xr2.h / 2); await sleep(1000);
+      chk(name + ' X from peek -> peek with search field', await ev(`__sheet.state()==='peek'&&document.querySelector('.search').getBoundingClientRect().bottom<=${h}&&getComputedStyle(document.querySelector('.search')).display!=='none'`));
+      await ev(`document.getElementById('card-${iso}').click()`); await sleep(1200);
+      const g0 = await R('#grab'); await drag(w / 2, g0.t + 12, h * 0.4); 
+      chk(name + ' drag selected card up == Details (half, card expanded)', await ev(`__sheet.state()==='half'&&!!document.querySelector('#card-${iso}.sel')`), await ev(`__sheet.state()`));
+      await ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`); await sleep(800);
+      chk(name + ' Escape deselects; sheet back at half', await ev(`!document.querySelector('.pin.sel')&&__sheet.state()==='half'`), await ev(`__sheet.state()`));
+      await ev(`document.getElementById('card-brick-pond-park').click()`); await sleep(1200);
+      chk(name + ' Brick Pond note shown in selected card', await ev(`/first kiss/.test((document.querySelector('#selcard .sc-note')||{textContent:''}).textContent)`));
+      await snapPngEarly('shots/select_peek_test.png');
+      await ev(`document.querySelector('#selcard .sc-x').click()`); await sleep(800);
+      // half snap: list scrolls inside the sheet (wheel + real touch swipe); header drags
+      const sc0 = await R('#sscroll'), ly = Math.round(sc0.t + 60);
+      await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: w / 2, y: ly, deltaX: 0, deltaY: 400 }); await sleep(600);
+      chk(name + ' half: wheel scrolls list, sheet stays half', await ev(`document.getElementById('sscroll').scrollTop>100&&__sheet.state()==='half'`));
+      await ev(`document.getElementById('sscroll').scrollTop=0`);
+      const swipe = async (y0, y1) => { await send('Input.synthesizeScrollGesture', { x: w / 2, y: y0, yDistance: y1 - y0, gestureSourceType: 'touch', speed: 800 }); await sleep(700); };
+      await swipe(ly + 120, ly - 100);
+      chk(name + ' half: touch swipe up scrolls the list (sheet stays half)', await ev(`document.getElementById('sscroll').scrollTop>30&&__sheet.state()==='half'`), await ev(`document.getElementById('sscroll').scrollTop+' '+__sheet.state()`));
+      await swipe(ly, ly + 120);
+      chk(name + ' half: touch swipe down on scrolled list scrolls back, sheet stays', await ev(`__sheet.state()==='half'`));
+      await ev(`document.getElementById('sscroll').scrollTop=0`); await swipe(ly, h - 5);
+      chk(name + ' half: touch swipe down with list at top drags the sheet', await ev(`__sheet.state()==='peek'`), await ev(`__sheet.state()`));
+      await ev(`__sheet.snap('half')`); await sleep(500);
+    } else {
+      chk(name + ' desktop: panel stays docked, selcard hidden, card expanded', await ev(`document.getElementById('sheet').getBoundingClientRect().width===380&&getComputedStyle(document.getElementById('selcard')).display==='none'&&getComputedStyle(document.querySelector('#card-${iso} .more')).display==='block'`));
+      chk(name + ' pin in clear map area (right of panel)', S1.pinX > 404, String(S1.pinX));
+      await click(w - 60, 600); await sleep(1000);
+      chk(name + ' tap empty map deselects', await ev(`!document.querySelector('.pin.sel')&&!document.querySelector('article.sel')`));
+    }
     await ev(`document.querySelectorAll('#list article')[0].click()`); await sleep(1500);
-    chk(name + ' card tap selects marker', await ev(`__tm.map().raw.selectedAnnotation!=null`));
+    chk(name + ' card tap selects + highlights its pin', await ev(`!!document.querySelector('#list article.sel')&&!!__tm.map().raw.annotations.find(a=>a.element&&a.element.querySelector('.pin.sel'))`));
+    await ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`); await sleep(1000);
     await ev(`document.getElementById('tabWeek').click()`); await sleep(2500);
     const wk = JSON.parse(await ev(`JSON.stringify({ann:__tm.map().raw.annotations.length,ev:document.querySelectorAll('#wside .ev').length})`));
     chk(name + ' week tab shows event pins only (+HOME)', wk.ann > 1 && wk.ann < 60, JSON.stringify(wk));
@@ -66,9 +125,6 @@ try {
     chk(name + ' category menu filters cards+pins', cf.cards < s.stops && cf.ann === cf.cards + 1 && /Category · 6/.test(cf.lbl), JSON.stringify(cf));
     await ev(`document.querySelector('#catMenu .mrow.all input').click()`); await ev(`document.querySelector('#catMenu').open=false`); await sleep(500);
     // --- bottom sheet (phone) / docked panel (desktop)
-    const R = sel => ev(`JSON.stringify((()=>{const r=document.querySelector('${sel}').getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,w:r.width,h:r.height}})())`).then(JSON.parse);
-    const drag = async (x, y0, y1) => { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: y0 }); await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y: y0, button: 'left', buttons: 1, clickCount: 1 }); for (let k = 1; k <= 8; k++) { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: y0 + (y1 - y0) * k / 8, button: 'left', buttons: 1 }); await sleep(16); } await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y: y1, button: 'left', buttons: 0, clickCount: 1 }); await sleep(500); };
-    const vis = async () => { const r = await R('#sheet'); return Math.round(h - 8 - r.t); }; // visible sheet height above the 8px bottom margin
     chk(name + ' map is full-bleed 100dvh, no page scroll', (await R('#map')).h === h && (await ev(`document.documentElement.scrollHeight<=innerHeight`)));
     chk(name + ' header gone; search, tabs, menus, list inside sheet', await ev(`!document.querySelector('header')&&['q','tabPlaces','menus','list','planBtn','exportBtn'].every(i=>document.getElementById('sheet').contains(document.getElementById(i)))`));
     chk(name + ' sheet is frosted glass', await ev(`/blur/.test(getComputedStyle(document.getElementById('sheet')).backdropFilter||getComputedStyle(document.getElementById('sheet')).webkitBackdropFilter||'')`));
@@ -78,6 +134,7 @@ try {
       const half = await vis(); chk(name + ' default snap half (~50%)', Math.abs(half - h / 2) < 12, String(half));
       const gr = await R('#grab');
       await drag(w / 2, gr.t + 10, 20); const full = await vis(); chk(name + ' drag up -> full (~92%)', Math.abs(full - h * 0.92) < 12 && await ev(`window.__sheet.state()==='full'`), String(full));
+      chk(name + ' full: map buttons hidden by fade (not left covered), back at half', await ev(`(m=>getComputedStyle(m).pointerEvents==='none'&&+getComputedStyle(m).opacity<.1)(document.querySelector('.mapctl'))`));
       await ev(`document.getElementById('sscroll').scrollTop=600`); chk(name + ' list scrolls inside sheet at full', await ev(`document.getElementById('sscroll').scrollTop>100`));
       await ev(`document.getElementById('sscroll').scrollTop=0`);
       await ev('window.scrollTo(0,0)'); await sleep(300); fs.writeFileSync('shots/apple_phone_full.png', Buffer.from((await send('Page.captureScreenshot')).data, 'base64'));
@@ -86,7 +143,7 @@ try {
       chk(name + ' map interactive above sheet', await ev(`!document.getElementById('sheet').contains(document.elementFromPoint(${w / 2},200))`), await ev(`(e=>e&&e.tagName+'.'+e.className+'#'+e.id)(document.elementFromPoint(${w / 2},200))`));
       fs.writeFileSync('shots/apple_phone_peek.png', Buffer.from((await send('Page.captureScreenshot')).data, 'base64'));
       chk(name + ' snap transition is 250ms ease', (await ev(`(()=>{const s=document.getElementById('sheet');return s.style.transition||getComputedStyle(s).transition})()`)).length >= 0 && /0\.25s|250ms|^$/.test(await ev(`(()=>{const s=document.getElementById('sheet');return s.style.transition.match(/0?\\.25s/)?'0.25s':''})()`) || ''));
-      const gr3 = await R('#grab'); await drag(w / 2, gr3.t + 10, h * 0.4); chk(name + ' drag up from peek -> half', await ev(`window.__sheet.state()==='half'`), await ev(`window.__sheet.state()`));
+      const gr3 = await R('#grab'); await drag(w / 2, gr3.t + 10, h * 0.5); chk(name + ' drag up from peek -> half', await ev(`window.__sheet.state()==='half'`), await ev(`window.__sheet.state()`));
       await ev(`document.getElementById('grab').click()`); await sleep(400); await ev(`document.getElementById('grab').click()`); await sleep(400); await ev(`document.getElementById('grab').click()`); await sleep(400);
       chk(name + ' grab tap cycles snaps', await ev(`window.__sheet.state()`) === 'half', await ev(`window.__sheet.state()`));
     } else {
