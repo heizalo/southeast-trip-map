@@ -26,9 +26,9 @@ await send('Page.navigate',{url}); await sleep(5000);
 console.log('url',url,'articles',await ev('document.querySelectorAll("article").length'));
 console.log('leaflet',await ev('typeof L'),'markers',await ev('document.querySelectorAll(".pin").length'),'tiles',await ev('document.querySelectorAll(".leaflet-tile-loaded").length'));
 // filter click: State Park category chip off then on
-console.log('chip click ->', await ev(`(()=>{const b=[...document.querySelectorAll('#timeChips .chip')].find(x=>x.textContent==='Under 1 h');b.click();return document.querySelectorAll('article').length})()`));
+console.log('chip click ->', await ev(`(()=>{const b=[...document.querySelectorAll('#timeMenu .mrow')].find(x=>x.textContent==='Under 1 h').querySelector('input');b.click();return document.querySelectorAll('article').length})()`));
 console.log('search ->', await ev(`(()=>{const q=document.getElementById('q');q.value='falls';q.dispatchEvent(new Event('input'));const n=document.querySelectorAll('article').length;return n})()`));
-await ev(`(()=>{document.getElementById('q').value='';document.getElementById('q').dispatchEvent(new Event('input'));[...document.querySelectorAll('#timeChips .chip')][0].click();})()`);
+await ev(`(()=>{document.getElementById('q').value='';document.getElementById('q').dispatchEvent(new Event('input'));[...document.querySelectorAll('#timeMenu .mrow')][0].querySelector('input').click();})()`);
 console.log('reset articles',await ev('document.querySelectorAll("article").length'));
 // open a card
 console.log('card open ->', await ev(`(()=>{const a=document.querySelectorAll('article')[3];a.click();return [a.className, getComputedStyle(a.querySelector('.more')).display, document.querySelector('.leaflet-popup')?'popup':'nopopup']})()`));
@@ -54,6 +54,35 @@ console.log('apple list items', await ev(`document.querySelectorAll('#planApple 
 await ev(`document.getElementById('planClear').click()`);
 console.log('after clear', await ev(`document.getElementById('planCount').textContent`));
 await ev(`document.getElementById('planBtn').click()`);
+// ---- Apple redesign checks (Leaflet engine locally)
+{
+  const chk=(n,ok,i='')=>console.log((ok?'ok  ':'FAIL ')+n,i);
+  const nb=await ev(`[...document.querySelectorAll('#list article')].map(a=>a.querySelector('.num').textContent).join(',')`);
+  const N=await ev('document.querySelectorAll("#list article").length');
+  chk('card badges 1..N in order', nb===Array.from({length:N},(_,i)=>i+1).join(','));
+  const pins=JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('.pin')].map(p=>+p.textContent).sort((a,b)=>a-b))`));
+  chk('pin digits == card badges', pins.length===N && pins.every((v,i)=>v===i+1), pins.length+' pins');
+  await ev(`(()=>{const x=document.getElementById('sort');x.value='name';x.dispatchEvent(new Event('change'))})()`);
+  const pair=JSON.parse(await ev(`JSON.stringify((()=>{const a=document.querySelectorAll('#list article')[4];return {id:a.dataset.id,n:a.querySelector('.num').textContent}})())`));
+  chk('renumber after re-sort: card 5 == pin 5', pair.n==='5' && await ev(`[...document.querySelectorAll('.pin')].filter(p=>p.textContent==='5').length===1`));
+  await ev(`(()=>{const x=document.getElementById('sort');x.value='time';x.dispatchEvent(new Event('change'))})()`);
+  chk('brick pond note on card face', await ev(`(()=>{const a=document.getElementById('card-brick-pond-park');const n=a&&a.querySelector('.qnote');return !!n&&/first kiss/.test(n.textContent)&&n.getBoundingClientRect().height>0&&!/first kiss/.test((a.querySelector('.tips')||{textContent:''}).textContent)})()`));
+  chk('name font identical on all cards', await ev(`new Set([...document.querySelectorAll('#list article h2')].map(h=>{const c=getComputedStyle(h);return c.fontSize+c.fontWeight})).size===1`));
+  await ev(`document.getElementById('hdrToggle').click()`); await sleep(600);
+  chk('header collapses to 44px bar', await ev(`Math.round(document.getElementById('top').getBoundingClientRect().height)<=46`), await ev(`document.getElementById('top').getBoundingClientRect().height`));
+  chk('collapsed state stored', await ev(`localStorage.getItem('tripmap.headerCollapsed')`)==='1');
+  await ev(`document.getElementById('hdrToggle').click()`); await sleep(600);
+  chk('header expands, stored 0', await ev(`document.getElementById('top').getBoundingClientRect().height>100 && localStorage.getItem('tripmap.headerCollapsed')==='0'`));
+  await ev(`document.querySelector('#catMenu summary').click()`); await sleep(200);
+  await ev(`[...document.querySelectorAll('#catMenu .mrow')].find(r=>r.textContent.trim()==='Food & Drink').querySelector('input').click()`);
+  chk('category menu filters', await ev(`document.querySelectorAll('#list article').length`)<N && /Category · 6/.test(await ev(`document.querySelector('#catMenu summary').textContent`)), await ev(`document.querySelector('#catMenu summary').textContent`));
+  await ev(`document.querySelector('#catMenu .mrow.all input').click()`);
+  chk('All resets', await ev(`document.querySelectorAll('#list article').length`)===N);
+  await ev(`document.getElementById('legendBtn').click()`);
+  const lg1=await ev(`document.getElementById('legend').hidden`);
+  await ev(`document.getElementById('legendBtn').click()`);
+  chk('legend toggles', lg1!==(await ev(`document.getElementById('legend').hidden`)));
+}
 // ---- This Week tab
 await ev(`document.getElementById('tabWeek').click()`); await sleep(2500);
 const wk = await ev(`(()=>({side:getComputedStyle(document.getElementById('side')).display, wside:getComputedStyle(document.getElementById('wside')).display,
@@ -65,6 +94,7 @@ const dataN = await ev(`fetch('events/this_week.json').then(r=>r.json()).then(d=
 console.log('week json events', dataN);
 if(wk.side!=='none' || wk.wside!=='block' || wk.days!==5 || wk.srcRows<1 || wk.scanOpen || !wk.weekend || wk.events!==dataN || wk.stoppins!==0) console.log('FAIL week tab render');
 await ev(`document.querySelectorAll('#wDays .ev, #wWkDays .ev')[0]?.click()`);
+console.log('week nums in order', await ev(`[...document.querySelectorAll('#wside .ev .num')].map(n=>+n.textContent).join(',')===Array.from({length:document.querySelectorAll('#wside .ev').length},(_,i)=>i+1).join(',')`), 'evpin digits', await ev(`[...document.querySelectorAll('.evpin')].map(p=>+p.textContent).sort((a,b)=>a-b).length`));
 console.log('week filter ->', await ev(`(()=>{[...document.querySelectorAll('#wNear .chip')].find(x=>/20 mi/.test(x.textContent)).click();const n=document.querySelectorAll('#wside .ev').length;[...document.querySelectorAll('#wNear .chip')].find(x=>x.textContent==='All').click();return [n,document.querySelectorAll('#wside .ev').length]})()`));
 await shot(process.argv[3]+'/week-desktop.png',1366,850,false);
 await shot(process.argv[3]+'/week-mobile.png',390,844,true);

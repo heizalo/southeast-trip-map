@@ -10,6 +10,7 @@
   python3 add_stop.py stop.json --no-photo  skip the Wikipedia/Commons photo fetch
 
 Required keys: name, town, address, lat, lon, category, description.
+Optional: note (string) = Sol's personal line, shown as a quote on the card face and in the map callout.
 """
 import datetime, json, os, re, ssl, subprocess, sys, urllib.error, urllib.request
 
@@ -20,7 +21,7 @@ SINGLE = os.path.join(HERE, 'Southeast_Trip_Map.html')
 REQUIRED = ['name', 'town', 'address', 'lat', 'lon', 'category', 'description']
 CATEGORIES = ['Food & Drink', 'Event', 'State Park', 'Hike/Nature', 'Historic', 'Scenic Overlook', 'Beach/Coast']
 KEY_ORDER = ['id', 'name', 'town', 'state', 'address', 'lat', 'lon', 'category', 'description', 'highlights',
-             'hours', 'cost', 'website', 'phone', 'best_time', 'tips', 'drive_estimate', 'drive_minutes',
+             'hours', 'cost', 'website', 'phone', 'best_time', 'note', 'tips', 'drive_estimate', 'drive_minutes',
              'drive_miles', 'drive_source', 'photo', 'photo_credit', 'source_urls', 'visited', 'added_on']
 
 
@@ -92,6 +93,7 @@ def cmd_add(raw, use_osrm):
     if not isinstance(d, dict): die('JSON must be an object')
     missing = [k for k in REQUIRED if d.get(k) in (None, '')]
     if missing: die('missing required key(s): ' + ', '.join(missing))
+    if d.get('note') is not None and not isinstance(d['note'], str): die('note must be a string')
     for k in ('name', 'town', 'address', 'description', 'category'):
         if not isinstance(d[k], str): die(f'{k} must be a string')
     try: d['lat'], d['lon'] = float(d['lat']), float(d['lon'])
