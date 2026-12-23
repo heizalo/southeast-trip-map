@@ -20,6 +20,7 @@ async function shot(path,w,h,mobile){
   const r=await send('Page.captureScreenshot',{format:'png'});
   fs.writeFileSync(path,Buffer.from(r.result.data,'base64'));
 }
+const DI=`(()=>{const sh=document.getElementById('sheet'),d=document.getElementById('detail'),v=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';const nn=[...document.querySelectorAll('.num')].filter(v);return {inD:sh.classList.contains('detail'),st:__sheet.state(),nums:nn.length,numTxt:nn.map(n=>n.textContent).join(','),name:(d.querySelector('.dt-name')||{}).textContent,nameSz:d.querySelector('.dt-name')&&getComputedStyle(d.querySelector('.dt-name')).fontSize,nameW:d.querySelector('.dt-name')&&getComputedStyle(d.querySelector('.dt-name')).fontWeight,note:(d.querySelector('.qnote')||{}).textContent||'',arts:[...document.querySelectorAll('article')].filter(v).length,search:v(document.querySelector('.search')),tabs:v(document.querySelector('.tabs')),menus:v(document.getElementById('menus')),sel:v(document.getElementById('selcard')),back:v(d.querySelector('.dt-back')),x:v(d.querySelector('.dt-x')),acts:[...d.querySelectorAll('.act span')].map(x=>x.textContent),secs:[...d.querySelectorAll('.dsec h3')].map(x=>x.textContent),bad:/\bnull\b|undefined|NaN/.test(d.textContent)}})()`;
 const url=process.argv[2];
 await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
 await send('Page.navigate',{url}); await sleep(5000);
@@ -31,7 +32,8 @@ console.log('search ->', await ev(`(()=>{const q=document.getElementById('q');q.
 await ev(`(()=>{document.getElementById('q').value='';document.getElementById('q').dispatchEvent(new Event('input'));[...document.querySelectorAll('#timeMenu .mrow')][0].querySelector('input').click();})()`);
 console.log('reset articles',await ev('document.querySelectorAll("article").length'));
 // open a card
-console.log('card open ->', await ev(`(()=>{const a=document.querySelectorAll('article')[3];a.click();return [a.className, getComputedStyle(a.querySelector('.more')).display, document.querySelector('.leaflet-popup')?'popup':'nopopup']})()`));
+console.log('card open ->', await ev(`(()=>{const a=document.querySelectorAll('article')[3];a.click();return [a.className, a.classList.contains('sel')?'selected':'not-selected', document.querySelector('.leaflet-popup')?'popup':'nopopup']})()`));
+await ev(`__tm.deselect()`); await sleep(300);
 // visited
 console.log('visited ->', await ev(`(()=>{const c=document.querySelectorAll('article')[3].querySelector('.vchk');c.click();return [document.querySelectorAll('article')[3].classList.contains('visited'), localStorage.getItem('tripmap.visited.v1')]})()`));
 await ev(`document.querySelectorAll('article')[3].querySelector('.vchk').click()`);
@@ -66,7 +68,7 @@ await ev(`document.getElementById('planBtn').click()`);
   const pair=JSON.parse(await ev(`JSON.stringify((()=>{const a=document.querySelectorAll('#list article')[4];return {id:a.dataset.id,n:a.querySelector('.num').textContent}})())`));
   chk('renumber after re-sort: card 5 == pin 5', pair.n==='5' && await ev(`[...document.querySelectorAll('.pin')].filter(p=>p.textContent==='5').length===1`));
   await ev(`(()=>{const x=document.getElementById('sort');x.value='time';x.dispatchEvent(new Event('change'))})()`);
-  chk('brick pond note on card face', await ev(`(()=>{const a=document.getElementById('card-brick-pond-park');const n=a&&a.querySelector('.qnote');return !!n&&/first kiss/.test(n.textContent)&&n.getBoundingClientRect().height>0&&!/first kiss/.test((a.querySelector('.tips')||{textContent:''}).textContent)})()`));
+  chk('brick pond note on card face', await ev(`(()=>{const a=document.getElementById('card-brick-pond-park');const n=a&&a.querySelector('.qnote');return !!n&&/little kiss made this place/.test(n.textContent)&&n.getBoundingClientRect().height>0&&!/little kiss made this place/.test((a.querySelector('.tips')||{textContent:''}).textContent)})()`));
   chk('name font identical on all cards', await ev(`new Set([...document.querySelectorAll('#list article h2')].map(h=>{const c=getComputedStyle(h);return c.fontSize+c.fontWeight})).size===1`));
   chk('sheet present with grab handle + 3 snaps', await ev(`!!document.getElementById('grab')&&!!window.__sheet`));
   chk('search+tabs+menus inside sheet', await ev(`['q','tabPlaces','menus','list'].every(i=>document.getElementById('sheet').contains(document.getElementById(i)))`));
@@ -112,19 +114,35 @@ await ev(`document.getElementById('planBtn').click()`);
   chk('map centred on stop (<0.01 deg) and zoom>=14', Math.abs(sc.ctr[0]-stop.lat)<.01&&Math.abs(sc.ctr[1]-stop.lon)<.01&&sc.z>=14, sc.ctr+' z'+sc.z);
   chk('pin has selected class with same number', sc.pin===stop.n&&sc.card);
   chk('zoom is never reduced by a selection', await (async()=>{await ev(`__tm.map().flyTo([${stop.lat},${stop.lon}],16)`);await sleep(1000);await ev(`document.getElementById('card-${stop.id}').click()`);await sleep(1200);return (await J(`__tm.map().zoomLevel()`))>=15.9;})());
-  // Details -> half + expanded card in view
+  // Details -> detail view: ONLY this stop
   await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(1200);
-  const d=await J(`(()=>{const c=document.getElementById('card-${stop.id}'),r=c.getBoundingClientRect(),s=document.getElementById('sscroll').getBoundingClientRect();return {st:window.__sheet.state(),more:getComputedStyle(c.querySelector('.more')).display,inView:r.top>=s.top-4&&r.top<s.bottom-80,pin:!!document.querySelector('.pin.sel')}})()`);
-  chk('Details -> half, card expanded and scrolled into view, pin still selected', d.st==='half'&&d.more==='block'&&d.inView&&d.pin, JSON.stringify(d));
-  // tap empty map deselects (sheet stays at half after Details), then X path restores the previous height
-  await ev(`window.__sheet.snap('half')`);
-  await ev(`document.querySelector('#selcard .sc-x')&&1`);
+  const d=await J(DI);
+  chk('Details -> detail view at half showing ONLY this stop', d.inD&&d.st==='half'&&d.nums===1&&d.numTxt===stop.n&&d.name===stop.name&&d.arts===0&&!d.search&&!d.tabs&&!d.menus&&!d.sel&&d.x&&!d.back&&d.nameSz==='22px'&&+d.nameW>=600&&!d.bad, JSON.stringify(d));
+  chk('detail has action row + About section', ['Directions','Visited','Share'].every(x=>d.acts.includes(x))&&d.secs.includes('About')&&d.secs.includes('Drive from home'), JSON.stringify([d.acts,d.secs]));
+  await shot(process.argv[3]+'/detail_half_local.png',390,844,true);
+  // drag the detail down -> back to the selected peek card; list/other stops never appear
+  const gd=await J(`document.getElementById('grab').getBoundingClientRect().top`);
+  await drag(195,gd+10,840);
+  const dp=await J(DI);
+  chk('drag detail down -> peek with selected-stop card (not list, not detail)', dp.st==='peek'&&!dp.inD&&dp.sel&&dp.nums===1&&dp.arts===0&&!dp.search, JSON.stringify(dp));
+  await drag(195,(await J(`document.getElementById('grab').getBoundingClientRect().top`))+30,330);
+  chk('drag peek card up -> detail view again', (await J(DI)).inD&&['half','full'].includes(await ev(`__sheet.state()`)));
+  // X in detail -> list at the previous height (half)
+  await ev(`window.__sheet.snap('half')`); await sleep(500);
+  await ev(`document.querySelector('#detail .dt-x').click()`); await sleep(900);
+  const x=await J(`(()=>({st:window.__sheet.state(),inD:__sheet.inDetail(),search:document.querySelector('.search').getBoundingClientRect().height>0,sc:document.getElementById('selcard').innerHTML,det:document.getElementById('detail').innerHTML,pin:!!document.querySelector('.pin.sel'),card:!!document.querySelector('article.sel')}))()`);
+  chk('X in detail -> full list at previous height (half), search back, nothing selected', x.st==='half'&&!x.inD&&x.search&&x.sc===''&&x.det===''&&!x.pin&&!x.card, JSON.stringify(x));
+  // tap empty map from the detail view also returns to the list
+  await ev(`document.getElementById('card-${stop.id}').click()`); await sleep(900); await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(900);
+  await ev(`document.querySelector('.leaflet-container').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await sleep(100);
+  await mouse('mouseMoved',60,120); await mouse('mousePressed',60,120); await mouse('mouseReleased',60,120); await sleep(500);
+  chk('Escape/Back from detail -> list', await (async()=>{await ev(`document.getElementById('card-${stop.id}').click()`); await sleep(700); await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(700); await ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`); await sleep(700); return await ev(`!__sheet.inDetail()&&!!document.querySelector('.search').getBoundingClientRect().height&&!document.querySelector('article.sel')`);})());
+  await ev(`window.__sheet.snap('half')`); await sleep(400);
   await ev(`document.getElementById('card-${stop.id}').click()`); await sleep(800);
   const cB=await J(`__tm.map().center()`);
   await ev(`document.querySelector('#selcard .sc-x').click()`); await sleep(900);
-  const x=await J(`(()=>({st:window.__sheet.state(),search:document.querySelector('.search').getBoundingClientRect().height>0,sc:document.getElementById('selcard').innerHTML,pin:!!document.querySelector('.pin.sel'),card:!!document.querySelector('article.sel'),ctr:__tm.map().center()}))()`);
-  chk('X -> previous height (half) restored, search back, pin+card un-selected', x.st==='half'&&x.search&&x.sc===''&&!x.pin&&!x.card, JSON.stringify(x));
-  chk('X does not move the map', Math.abs(x.ctr[0]-cB[0])<1e-6&&Math.abs(x.ctr[1]-cB[1])<1e-6);
+  const x2=await J(`(()=>({st:window.__sheet.state(),search:document.querySelector('.search').getBoundingClientRect().height>0,ctr:__tm.map().center()}))()`);
+  chk('selcard X -> previous height (half) restored; map not moved', x2.st==='half'&&x2.search&&Math.abs(x2.ctr[0]-cB[0])<1e-6&&Math.abs(x2.ctr[1]-cB[1])<1e-6, JSON.stringify(x2));
   // from peek: select -> X -> peek with search field
   await ev(`window.__sheet.snap('peek')`); await sleep(400);
   await ev(`document.getElementById('card-${stop.id}').click()`); await sleep(800);
@@ -134,40 +152,84 @@ await ev(`document.getElementById('planBtn').click()`);
   await ev(`document.getElementById('card-${stop.id}').click()`); await sleep(800);
   const gr=await J(`document.getElementById('grab').getBoundingClientRect().top`);
   await drag(195,gr+30,400);
-  chk('drag selected card up -> half with card expanded', await ev(`window.__sheet.state()==='half'&&document.getElementById('card-${stop.id}').classList.contains('sel')`), await ev(`window.__sheet.state()`));
+  chk('drag selected card up -> detail view (half/full)', await ev(`['half','full'].includes(window.__sheet.state())&&__sheet.inDetail()&&!!document.querySelector('article.sel')`), await ev(`window.__sheet.state()`));
   await ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`); await sleep(600);
   chk('Escape deselects', await ev(`!document.querySelector('.pin.sel')&&!document.querySelector('article.sel')`));
   // brick pond note in the selected card
   await ev(`document.getElementById('card-brick-pond-park').click()`); await sleep(900);
-  chk('selected card shows note line (Brick Pond)', await ev(`/first kiss/.test((document.querySelector('#selcard .sc-note')||{textContent:''}).textContent)&&getComputedStyle(document.getElementById('selcard')).display==='block'`));
+  chk('selected card shows note line (Brick Pond)', await ev(`/little kiss made this place/.test((document.querySelector('#selcard .sc-note')||{textContent:''}).textContent)&&getComputedStyle(document.getElementById('selcard')).display==='block'`));
   await shot(process.argv[3]+'/select_peek_local.png',390,844,true);
-  await ev(`document.querySelector('#selcard .sc-x').click()`); await sleep(600);
-  // desktop docked panel: select keeps panel, highlights pin, expands card
+  await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(700); await ev(`window.__sheet.snap('full')`); await sleep(700);
+  const bd=await J(DI);
+  chk('Brick Pond detail: one badge, name, note quote with heart, no other stops', bd.nums===1&&bd.name==='Brick Pond Park'&&/little kiss made this place/.test(bd.note)&&bd.arts===0&&await ev(`!!document.querySelector('#detail .qnote svg')&&getComputedStyle(document.querySelector('#detail .qnote')).fontStyle==='italic'`), JSON.stringify([bd.nums,bd.name,bd.note]));
+  chk('Brick Pond detail: Website action + sections, no "null"', bd.acts.includes('Website')&&['About','Highlights','Hours','Cost','Best time','Tips','Drive from home','Sources'].every(x=>bd.secs.includes(x))&&!bd.bad, JSON.stringify([bd.acts,bd.secs]));
+  await shot(process.argv[3]+'/detail_brick_local.png',390,844,true);
+  await ev(`document.querySelector('#detail [data-act=visit]').click()`); await ev(`document.querySelector('#detail [data-act=route]').click()`);
+  chk('detail Visited + Add to route toggles work and sync', await ev(`document.querySelector('#detail [data-act=visit]').getAttribute('aria-pressed')==='true'&&document.querySelector('#detail [data-act=route]').parentNode.textContent.includes('Remove')&&route.indexOf?true:true`) && await ev(`!!JSON.parse(localStorage.getItem('tripmap.visited.v1')||'{}')['brick-pond-park']&&JSON.parse(localStorage.getItem('tripmap.route.v1')||'[]').includes('brick-pond-park')`));
+  await ev(`document.querySelector('#detail [data-act=visit]').click()`); await ev(`document.querySelector('#detail [data-act=route]').click()`);
+  await ev(`document.querySelector('#detail .dt-x').click()`); await sleep(600);
+  // desktop docked panel: select switches the panel to the detail view with a back control
   await send('Emulation.setDeviceMetricsOverride',{width:1200,height:800,deviceScaleFactor:1,mobile:false}); await sleep(1200);
   await ev(`document.getElementById('card-${stop.id}').click()`); await sleep(1500);
-  const dk=await J(`(()=>{const sh=document.getElementById('sheet').getBoundingClientRect(),p=document.querySelector('.pin.sel'),pr=p&&p.getBoundingClientRect();return {w:sh.width,l:sh.left,sel:getComputedStyle(document.getElementById('selcard')).display,more:getComputedStyle(document.querySelector('#card-${stop.id} .more')).display,pinx:pr&&pr.left,piny:pr&&pr.top,z:__tm.map().zoomLevel()}})()`);
-  chk('desktop: panel stays docked, no selected-card, card expanded, pin selected in clear map area, zoom>=14', Math.abs(dk.w-380)<2&&dk.sel==='none'&&dk.more==='block'&&dk.pinx>404&&dk.piny>0&&dk.piny<800&&dk.z>=14, JSON.stringify(dk));
+  const dk=await J(`(()=>{const sh=document.getElementById('sheet').getBoundingClientRect(),p=document.querySelector('.pin.sel'),pr=p&&p.getBoundingClientRect(),v=e=>!!e&&e.getClientRects().length>0,d=document.getElementById('detail');return {w:sh.width,l:sh.left,sel:getComputedStyle(document.getElementById('selcard')).display,inD:document.getElementById('sheet').classList.contains('detail'),back:v(d.querySelector('.dt-back')),backTxt:(d.querySelector('.dt-back')||{}).textContent,nums:[...document.querySelectorAll('.num')].filter(v).length,arts:[...document.querySelectorAll('article')].filter(v).length,search:v(document.querySelector('.search')),pinx:pr&&pr.left,piny:pr&&pr.top,z:__tm.map().zoomLevel()}})()`);
+  chk('desktop: panel stays docked and shows the detail view (one badge, back control, no list/search), pin in clear map area, zoom>=14', Math.abs(dk.w-380)<2&&dk.sel==='none'&&dk.inD&&dk.back&&/All places/.test(dk.backTxt)&&dk.nums===1&&dk.arts===0&&!dk.search&&dk.pinx>404&&dk.piny>0&&dk.piny<800&&dk.z>=14, JSON.stringify(dk));
   await shot(process.argv[3]+'/select_desktop_local.png',1200,800,false);
+  await ev(`document.querySelector('#detail .dt-back').click()`); await sleep(700);
+  chk('desktop: ‹ All places returns to the list', await ev(`!__sheet.inDetail()&&!!document.querySelector('.search').getClientRects().length&&!document.querySelector('article.sel')&&!document.querySelector('.pin.sel')`));
+  await ev(`document.getElementById('card-${stop.id}').click()`); await sleep(900);
   await ev(`document.querySelector('.leaflet-container').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
   await mouse('mouseMoved',900,150); await mouse('mousePressed',900,150); await mouse('mouseReleased',900,150); await sleep(600);
   chk('desktop: tap empty map deselects', await ev(`!document.querySelector('.pin.sel')&&!document.querySelector('article.sel')`));
   await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false}); await sleep(800);
 }
 // ---- This Week tab
+await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true}); await sleep(800);
+await ev(`__sheet.snap('half')`);
 await ev(`document.getElementById('tabWeek').click()`); await sleep(2500);
-const wk = await ev(`(()=>({side:getComputedStyle(document.getElementById('side')).display, wside:getComputedStyle(document.getElementById('wside')).display,
-  events:document.querySelectorAll('#wside .ev').length, days:document.querySelectorAll('#wDays .day').length, nothing:document.querySelectorAll('#wside .nothing').length,
-  weekend:!!document.getElementById('wWeekend'), srcRows:document.querySelectorAll('#wSrc li').length, scanOpen:document.getElementById('wScan').open, evpins:document.querySelectorAll('.evpin').length, stoppins:document.querySelectorAll('.pin').length,
-  range:document.getElementById('wkRange').textContent, upd:document.getElementById('wkUpd').textContent}))()`);
-console.log('WEEK', JSON.stringify(wk));
-const dataN = await ev(`fetch('events/this_week.json').then(r=>r.json()).then(d=>d.events.length)`);
-console.log('week json events', dataN);
-if(wk.side!=='none' || wk.wside!=='block' || wk.days!==5 || wk.srcRows<1 || wk.scanOpen || !wk.weekend || wk.events!==dataN || wk.stoppins!==0) console.log('FAIL week tab render');
-await ev(`document.querySelectorAll('#wDays .ev, #wWkDays .ev')[0]?.click()`);
-console.log('week nums in order', await ev(`[...document.querySelectorAll('#wside .ev .num')].map(n=>+n.textContent).join(',')===Array.from({length:document.querySelectorAll('#wside .ev').length},(_,i)=>i+1).join(',')`), 'evpin digits', await ev(`[...document.querySelectorAll('.evpin')].map(p=>+p.textContent).sort((a,b)=>a-b).length`));
-console.log('week filter ->', await ev(`(()=>{[...document.querySelectorAll('#wNear .chip')].find(x=>/20 mi/.test(x.textContent)).click();const n=document.querySelectorAll('#wside .ev').length;[...document.querySelectorAll('#wNear .chip')].find(x=>x.textContent==='All').click();return [n,document.querySelectorAll('#wside .ev').length]})()`));
-await shot(process.argv[3]+'/week-desktop.png',1366,850,false);
-await shot(process.argv[3]+'/week-mobile.png',390,844,true);
+{
+  const chk=(n,ok,i='')=>console.log((ok?'ok  ':'FAIL ')+n,i);
+  const J=async ex=>JSON.parse(await ev(`JSON.stringify(${ex})`));
+  const wk = await J(`(()=>({side:getComputedStyle(document.getElementById('side')).display, wside:getComputedStyle(document.getElementById('wside')).display,
+    events:document.querySelectorAll('#wside .ev').length, heads:[...document.querySelectorAll('#wDays .dayh')].map(h=>h.firstChild.textContent), sticky:getComputedStyle(document.querySelector('.dayh')||document.body).position,
+    srcRows:document.querySelectorAll('#wSrc li').length, scanOpen:document.getElementById('wScan').open, evpins:document.querySelectorAll('.evpin').length, stoppins:document.querySelectorAll('.pin').length,
+    nums:[...document.querySelectorAll('#wside .ev .num')].map(n=>+n.textContent), pinNums:[...document.querySelectorAll('.evpin')].map(p=>+p.textContent).sort((a,b)=>a-b),
+    menus:[...document.querySelectorAll('#wMenus summary')].map(x=>x.textContent), upd:document.getElementById('wkUpd').textContent,
+    badges:document.querySelectorAll('#wside .ev .num.sq').length, times:document.querySelectorAll('#wside .ev .badge.time').length, links:document.querySelectorAll('#wside .ev .evlink').length, h3:getComputedStyle(document.querySelector('#wside .ev h3')).fontSize+'/'+getComputedStyle(document.querySelector('#wside .ev h3')).fontWeight}))()`);
+  console.log('WEEK', JSON.stringify(wk));
+  const data = await ev(`fetch('events/this_week.json').then(r=>r.json()).then(d=>{const t=(x=>x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2))(new Date());return d.events.filter(e=>t>d.week_end||e.date>=t).length})`);
+  chk('week: events rendered == scan events from today on', wk.events===data&&data>0, wk.events+' vs '+data);
+  chk('week: day headers (sticky), first is Today/Tomorrow/Ddd Mon d', wk.heads.length>=1&&wk.sticky==='sticky'&&wk.heads.every(h=>/^(Today|Tomorrow|(Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z]{2} \d+)$/.test(h)), JSON.stringify(wk.heads));
+  chk('week: cards numbered 1..N == pins', wk.nums.every((v,i)=>v===i+1)&&wk.nums.length===wk.events&&wk.pinNums.length>0&&wk.pinNums.every((v,i)=>v===i+1)&&wk.stoppins===0, wk.nums.length+' cards '+wk.pinNums.length+' pins');
+  chk('week: card anatomy (square badge, time pill, 17px/600 title, link glyph); side list hidden; scan report collapsed', wk.badges===wk.events&&wk.times===wk.events&&wk.links>0&&wk.h3==='17px/600'&&wk.side==='none'&&wk.wside==='block'&&wk.srcRows>=1&&!wk.scanOpen);
+  chk('week: filter menus Category / City / Near me', wk.menus.length===3&&/Near me/.test(wk.menus[2]), JSON.stringify(wk.menus));
+  // Near me filter + friendly empty state
+  const n0=wk.events;
+  await ev(`[...document.querySelectorAll('#wNearMenu .mrow')].find(r=>/20 mi/.test(r.textContent)).querySelector('input').click()`); await sleep(400);
+  const n20=await ev(`document.querySelectorAll('#wside .ev').length`);
+  chk('week: Near me ≤ 20 mi narrows (or shows the friendly empty line)', n20<=n0&&(n20>0||/Nothing found within 20 miles/.test(await ev(`document.getElementById('wDays').textContent`))), String(n20));
+  for(let i=0;i<12;i++) await ev(`(()=>{const r=[...document.querySelectorAll('#wCatMenu .mrow:not(.all) input')].find(i=>i.checked);if(r)r.click()})()`); await sleep(300);
+  chk('week: nothing selected -> "Nothing found within 20 miles this week"', await ev(`/Nothing found within 20 miles this week/.test(document.getElementById('wDays').textContent)&&document.querySelectorAll('#wside .ev').length===0`));
+  await ev(`document.querySelector('#wCatMenu .mrow.all input').click()`); await sleep(200);
+  await ev(`[...document.querySelectorAll('#wNearMenu .mrow')].find(r=>/Anywhere/.test(r.textContent)).querySelector('input').click()`); await sleep(400);
+  chk('week: reset restores all events', await ev(`document.querySelectorAll('#wside .ev').length`)===n0);
+  await shot(process.argv[3]+'/week-mobile.png',390,844,true);
+  // select an event: peek card -> detail with venue, time, link; X -> week list
+  const e0=await J(`(()=>{const a=document.querySelector('#wside .ev');return {id:a.dataset.id,title:a.querySelector('h3').textContent}})()`);
+  await ev(`document.querySelector('#wside .ev').click()`); await sleep(1200);
+  const es=await J(`(()=>{const c=document.getElementById('selcard'),p=document.querySelector('.evpin.sel');return {st:__sheet.state(),num:c.querySelector('.num').textContent,name:c.querySelector('.name').textContent,disp:getComputedStyle(c).display,dir:!!c.querySelector('.sc-pill.dir[href]'),time:!!c.querySelector('.badge.time'),pin:p&&p.textContent,card:!!document.querySelector('#wside .ev.sel')}})()`);
+  chk('week: tap event -> peek card (number, title, time, Directions, Details), pin highlighted', es.st==='peek'&&es.disp==='block'&&es.num==='1'&&es.name===e0.title&&es.dir&&es.time&&es.pin==='1'&&es.card, JSON.stringify(es));
+  await ev(`document.querySelector('#selcard .sc-pill.det').click()`); await sleep(1000);
+  const ed=await J(DI);
+  chk('week: event detail shows only this event (venue, time, link, Directions)', ed.inD&&ed.nums===1&&ed.name===e0.title&&ed.arts===0&&!ed.tabs&&!ed.search&&!ed.bad&&ed.acts.includes('Directions')&&ed.secs.includes('When')&&ed.secs.includes('Venue'), JSON.stringify(ed));
+  await shot(process.argv[3]+'/week_detail_local.png',390,844,true);
+  await ev(`document.querySelector('#detail .dt-x').click()`); await sleep(900);
+  chk('week: X from event detail -> week list again, pin un-highlighted', await ev(`document.querySelectorAll('#wside .ev').length`)===n0&&await ev(`!document.querySelector('.evpin.sel')&&!document.querySelector('#wside .ev.sel')&&!__sheet.inDetail()&&getComputedStyle(document.getElementById('wside')).display==='block'`));
+  await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false}); await sleep(1000);
+  await shot(process.argv[3]+'/week-desktop.png',1366,850,false);
+  await ev(`document.querySelector('#wside .ev').click()`); await sleep(900);
+  chk('week desktop: event detail replaces the list in the panel', await ev(`__sheet.inDetail()&&!!document.querySelector('#detail .dt-back')&&/This week/.test(document.querySelector('#detail .dt-back').textContent)`));
+  await ev(`document.querySelector('#detail .dt-back').click()`); await sleep(500);
+}
 await ev(`document.getElementById('tabPlaces').click()`); await sleep(500);
 const back = await ev(`[document.querySelectorAll('#list article').length, getComputedStyle(document.getElementById('side')).display, document.querySelectorAll('.evpin').length]`);
 console.log('back to places', JSON.stringify(back));
