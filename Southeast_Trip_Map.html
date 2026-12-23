@@ -205,10 +205,17 @@ article.ev{margin:8px 0;padding:14px}
 .ev h3{font-size:17px;font-weight:600;line-height:1.3;margin:0;overflow-wrap:break-word}
 .evlink{flex:none;width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--accent-l);display:flex;align-items:center;justify-content:center}
 .evlink svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ev .badges{margin-top:10px;align-items:center}
-.badge.time{background:var(--accent);color:#fff}
-.badge.cd{background:none;padding-left:2px;color:var(--muted);font-weight:500}
-.badge.cd i{width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;display:inline-block}
+.ev h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .meta{display:grid;grid-template-columns:64px 100px minmax(0,1fr);gap:6px;align-items:center;margin-top:10px;height:26px}
+.ev .meta>*{min-width:0;overflow:hidden;text-overflow:ellipsis;justify-content:flex-start}
+.ev .meta .dash{color:var(--muted);font-size:13px;padding-left:10px}
+.ev .badge.drive{background:var(--fill);color:#e5e5ea;padding:3px 8px}
+.ev .badge.drive .ic{margin-right:4px;width:14px;height:14px;flex:none}
+.ev .chips{display:flex;gap:6px;margin-top:8px;height:26px;overflow:hidden}
+.badge.time{background:var(--fill);color:#e5e5ea;justify-content:center}
+.badge.cd{background:none;padding-left:2px;color:var(--muted);font-weight:500;display:flex;white-space:nowrap}
+.badge.cd i{width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;flex:none}
 .wk .empty{padding:40px 24px}
 .wk .empty svg{width:34px;height:34px;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
 .wk .empty b{display:block;color:var(--ink);font-size:17px;font-weight:600;margin-bottom:4px}
@@ -3515,15 +3522,13 @@ function evPin(e,on){ return {size:on?[36,36]:[26,26],anchor:on?[18,18]:[13,13],
 function card(e){
   var c=CC[e.category]||'#777', h='<article class="ev'+(e.id===selId?' sel':'')+'" id="ev-'+esc(e.id)+'" data-id="'+esc(e.id)+'" style="--c:'+c+'">';
   h+='<div class="head"><span class="num sq">'+(nums[e.id]||'')+'</span><div class="ht"><h3>'+esc(e.title)+'</h3>';
-  if(e.performer&&e.performer!==e.title) h+='<div class="where">'+esc(e.performer)+'</div>';
   h+='<div class="where">'+esc(where(e))+'</div></div>';
   if(su(e.url)) h+='<a class="evlink" href="'+esc(e.url)+'" target="_blank" rel="noopener" aria-label="Open event page">'+tm.G.link+'</a>';
-  h+='</div><div class="badges"><span class="badge time">'+esc(when(e))+'</span>';
-  if(e.recurring) h+='<span class="badge est">Recurring</span>'; else if(e.date_inferred) h+='<span class="badge est" title="year/day inferred from the listing">Date inferred</span>';
-  h+='<span class="badge cd"><i></i>'+esc(e.category)+'</span>'+tm.driveBadge(e);
-  if(e.genre) h+='<span class="badge">'+esc(e.genre)+'</span>';
-  if(e.price) h+='<span class="badge">'+esc(e.price)+'</span>';
-  return h+'</div></article>';
+  var D='<span class="dash">—</span>', tm_=e.start_time?t12(e.start_time):'', dr=tm.driveBadge(e);
+  h+='</div><div class="meta"><span class="badge time" title="'+esc(when(e))+'">'+(tm_?esc(tm_):D)+'</span><span class="badge cd"><i></i>'+esc(e.category||'other')+'</span>'+(dr||D)+'</div>';
+  var ch=[]; if(e.recurring) ch.push('Recurring'); else if(e.date_inferred) ch.push('Date inferred'); if(e.genre) ch.push(e.genre); if(e.price) ch.push(e.price);
+  if(ch.length) h+='<div class="chips">'+ch.map(function(x){ return '<span class="badge">'+esc(x)+'</span>'; }).join('')+'</div>';
+  return h+'</article>';
 }
 function byTime(a,b){ var x=a.start_time||'99', y=b.start_time||'99'; if(x!==y) return x<y?-1:1; var m=miles(a),n=miles(b); return (m==null?1e9:m)-(n==null?1e9:n); }
 function dayLabel(d,today){ var k=ymd(d); return k===today?'Today':k===ymd(new Date(pd(today).getFullYear(),pd(today).getMonth(),pd(today).getDate()+1))?'Tomorrow':DAY3[d.getDay()]+' '+nice(d); }

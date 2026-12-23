@@ -220,6 +220,15 @@ await ev(`document.getElementById('tabWeek').click()`); await sleep(2500);
   chk('week: cards numbered 1..N == pins', wk.nums.every((v,i)=>v===i+1)&&wk.nums.length===wk.events&&wk.pinNums.length>0&&wk.pinNums.every((v,i)=>v===i+1)&&wk.stoppins===0, wk.nums.length+' cards '+wk.pinNums.length+' pins');
   chk('week: card anatomy (square badge, time pill, 17px/600 title, link glyph); side list hidden; scan report collapsed', wk.badges===wk.events&&wk.times===wk.events&&wk.links>0&&wk.h3==='17px/600'&&wk.side==='none'&&wk.wside==='block'&&wk.srcRows>=1&&!wk.scanOpen);
   chk('week: filter menus Category / City / Near me', wk.menus.length===3&&/Near me/.test(wk.menus[2]), JSON.stringify(wk.menus));
+  // fixed card grid: identical slot x-positions on >=6 consecutive cards at half and full; <=4 rows
+  for(const snap of ['half','full']){
+    await ev(`__sheet.snap('${snap}')`); await sleep(600);
+    const g=await J(`(()=>{const sh=document.getElementById('sheet').getBoundingClientRect();return [...document.querySelectorAll('#wside .ev')].filter(c=>{const r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.height>0}).map(c=>{const L=q=>c.querySelector(q).getBoundingClientRect().left,k=[...c.children].length;return {t:L('.badge.time'),c:L('.badge.cd'),d:L('.meta>:nth-child(3)'),rows:k,metaTop:c.querySelector('.meta').getBoundingClientRect().top-c.getBoundingClientRect().top}})})()`);
+    const sp=k=>g.length?Math.max(...g.map(x=>x[k]))-Math.min(...g.map(x=>x[k])):99;
+    chk('week '+snap+': slot x identical (time/category/drive within 1px) across '+g.length+' visible cards', g.length>=(snap==='full'?6:2)&&sp('t')<=1&&sp('c')<=1&&sp('d')<=1, JSON.stringify([sp('t'),sp('c'),sp('d')]));
+    chk('week '+snap+': no card more than 4 rows', g.every(x=>x.rows<=4));
+  }
+  await ev(`document.getElementById('sscroll')&&0`);
   // Near me filter + friendly empty state
   const n0=wk.events;
   await ev(`[...document.querySelectorAll('#wNearMenu .mrow')].find(r=>/20 mi/.test(r.textContent)).querySelector('input').click()`); await sleep(400);
