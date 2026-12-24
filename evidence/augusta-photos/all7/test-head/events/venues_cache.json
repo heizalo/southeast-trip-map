@@ -1,0 +1,2942 @@
+{
+ "miller theater": {
+  "name": "Miller Theater",
+  "lat": 33.4744368,
+  "lon": -81.9636703,
+  "drive_minutes": 5,
+  "drive_miles": 2.5,
+  "tries": 1,
+  "city": "Augusta",
+  "state": "GA"
+ },
+ "imperial theatre": {
+  "name": "Imperial Theatre",
+  "lat": 33.4754858,
+  "lon": -81.9644811,
+  "drive_minutes": 5,
+  "drive_miles": 2.4,
+  "tries": 1,
+  "city": "Augusta",
+  "state": "GA"
+ },
+ "bell auditorium": {
+  "name": "Bell Auditorium",
+  "lat": 33.4712729,
+  "lon": -81.9660715,
+  "drive_minutes": 6,
+  "drive_miles": 2.8,
+  "tries": 1,
+  "city": "Augusta",
+  "state": "GA"
+ },
+ "savannah river brewing co": {
+  "name": "Savannah River Brewing Co",
+  "lat": 33.4645793,
+  "lon": -81.9636924,
+  "drive_minutes": 6,
+  "drive_miles": 3.3,
+  "tries": 1,
+  "city": "Augusta",
+  "state": "GA"
+ },
+ "joes underground cafe": {
+  "name": "Joe's Underground Cafe",
+  "lat": 33.4754895,
+  "lon": -81.9650723,
+  "drive_minutes": 5,
+  "drive_miles": 2.4,
+  "tries": 1,
+  "city": "Augusta",
+  "state": "GA"
+ },
+ "stillwater taproom": {
+  "name": "Stillwater Taproom",
+  "lat": 33.4763378,
+  "lon": -81.9691644,
+  "drive_minutes": 5,
+  "drive_miles": 2.2,
+  "tries": 1,
+  "city": "Augusta",
+  "state": "GA"
+ },
+ "southbound smokehouse": {
+  "name": "Southbound Smokehouse",
+  "lat": 33.4859017,
+  "lon": -81.9746431,
+  "drive_minutes": 4,
+  "drive_miles": 1.3,
+  "tries": 1,
+  "city": "North Augusta",
+  "state": "SC"
+ },
+ "augusta common": {
+  "name": "Augusta Common",
+  "lat": 33.4763413,
+  "lon": -81.9660031,
+  "drive_minutes": 5,
+  "drive_miles": 2.3,
+  "tries": 1,
+  "city": "Augusta",
+  "state": "GA"
+ },
+ "columbia county performing arts center": {
+  "name": "Columbia County Performing Arts Center",
+  "lat": 33.54385,
+  "lon": -82.1275797,
+  "drive_minutes": 23,
+  "drive_miles": 13.1,
+  "tries": 1,
+  "city": "Evans",
+  "state": "GA"
+ },
+ "whiskey alley": {
+  "name": "Whiskey Alley",
+  "lat": 33.5601648,
+  "lon": -81.7223141,
+  "drive_minutes": 27,
+  "drive_miles": 16.6,
+  "tries": 1,
+  "city": "Aiken",
+  "state": "SC"
+ },
+ "aiken center for the arts": {
+  "name": "Aiken Center for the Arts",
+  "lat": 33.5606909,
+  "lon": -81.722578,
+  "drive_minutes": 27,
+  "drive_miles": 16.6,
+  "tries": 1,
+  "city": "Aiken",
+  "state": "SC"
+ },
+ "koger center for the arts": {
+  "name": "Koger Center for the Arts",
+  "lat": 33.9957145,
+  "lon": -81.0342494,
+  "drive_minutes": 83,
+  "drive_miles": 67.8,
+  "tries": 1,
+  "city": "Columbia",
+  "state": "SC"
+ },
+ "township auditorium": {
+  "name": "Township Auditorium",
+  "lat": 34.0094742,
+  "lon": -81.0276102,
+  "drive_minutes": 83,
+  "drive_miles": 67.9,
+  "tries": 1,
+  "city": "Columbia",
+  "state": "SC"
+ },
+ "the senate": {
+  "name": "The Senate",
+  "lat": 33.9984379,
+  "lon": -81.0353714,
+  "drive_minutes": 83,
+  "drive_miles": 67.6,
+  "tries": 1,
+  "city": "Columbia",
+  "state": "SC"
+ },
+ "tin roof": {
+  "name": "Tin Roof",
+  "lat": 33.9988251,
+  "lon": -81.0354299,
+  "drive_minutes": 82,
+  "drive_miles": 67.6,
+  "tries": 1,
+  "city": "Columbia",
+  "state": "SC"
+ },
+ "new brookland tavern": {
+  "name": "New Brookland Tavern",
+  "lat": 33.9980218,
+  "lon": -81.0153891,
+  "drive_minutes": 87,
+  "drive_miles": 69.2,
+  "tries": 1,
+  "city": "Columbia",
+  "state": "SC"
+ },
+ "the treehouse": {
+  "name": "The TREEHOUSE",
+  "lat": 33.474098,
+  "lon": -81.96613049999999,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 6,
+  "drive_miles": 2.5,
+  "tries": 2
+ },
+ "grace fellowship of augusta": {
+  "name": "Grace Fellowship of Augusta",
+  "lat": 33.4660077,
+  "lon": -82.0657246,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 15,
+  "drive_miles": 7.8,
+  "tries": 3
+ },
+ "the patio bar and grille": {
+  "name": "The Patio Bar and Grille",
+  "lat": 33.4465581,
+  "lon": -82.0131552,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 10,
+  "drive_miles": 5.4,
+  "tries": 2
+ },
+ "harbison theatre at midlands technical college": {
+  "name": "Harbison Theatre at Midlands Technical College",
+  "lat": 34.0856416,
+  "lon": -81.17295739999997,
+  "city": "Irmo",
+  "state": null,
+  "drive_minutes": 84,
+  "drive_miles": 70.2,
+  "tries": 2
+ },
+ "421 bush river rd unit 168": {
+  "name": "421 Bush River Rd unit 168",
+  "lat": 34.0329994,
+  "lon": -81.0921942,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 78,
+  "drive_miles": 65.5,
+  "tries": 2
+ },
+ "steel hands vista distilling and brewing": {
+  "name": "Steel Hands Vista Distilling and Brewing",
+  "lat": 33.9993666,
+  "lon": -81.0412645,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 82,
+  "drive_miles": 67.3,
+  "tries": 2
+ },
+ "ekko bar  and  lounge": {
+  "name": "Ekko Bar & Lounge",
+  "lat": 34.033151,
+  "lon": -81.0910689,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 78,
+  "drive_miles": 65.4,
+  "tries": 2
+ },
+ "kroc center of augusta": {
+  "name": "Kroc Center of Augusta",
+  "lat": 33.4857018,
+  "lon": -81.9950729,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 7,
+  "drive_miles": 3.1,
+  "tries": 2
+ },
+ "soultry sounds": {
+  "name": "Soultry Sounds",
+  "lat": 33.4763562,
+  "lon": -81.9713156,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 5,
+  "drive_miles": 2.1,
+  "tries": 2
+ },
+ "9221 two notch rd": {
+  "name": "9221 Two Notch Rd",
+  "lat": 34.0964859,
+  "lon": -80.92378769999999,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 92,
+  "drive_miles": 76.3,
+  "tries": 2
+ },
+ "srp park": {
+  "name": "SRP Park",
+  "lat": 33.4844131,
+  "lon": -81.9742113,
+  "city": "North Augusta",
+  "state": "SC",
+  "drive_minutes": 4,
+  "drive_miles": 1.4,
+  "tries": 1
+ },
+ "sacred heart cultural center": {
+  "name": "Sacred Heart Cultural Center",
+  "lat": 33.4773478,
+  "lon": -81.9764724,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 4,
+  "drive_miles": 1.9,
+  "tries": 1
+ },
+ "soul bar": {
+  "name": "Soul Bar",
+  "lat": 33.4768,
+  "lon": -81.9694,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 5,
+  "drive_miles": 2.3,
+  "tries": 1
+ },
+ "aiken county farmers market": {
+  "name": "Aiken County Farmers Market",
+  "lat": 33.5562953,
+  "lon": -81.7085851,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 28,
+  "drive_miles": 17.4,
+  "tries": 1
+ },
+ "cold creek nurseries": {
+  "name": "Cold Creek Nurseries",
+  "lat": 33.554151,
+  "lon": -81.7795561,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 22,
+  "drive_miles": 13.7,
+  "tries": 1
+ },
+ "the willcox": {
+  "name": "The Willcox",
+  "lat": 33.5571372,
+  "lon": -81.7218095,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 27,
+  "drive_miles": 17.0,
+  "tries": 1
+ },
+ "aiken county historical museum": {
+  "name": "Aiken County Historical Museum",
+  "lat": 33.5547289,
+  "lon": -81.7252846,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 28,
+  "drive_miles": 17.1,
+  "tries": 1
+ },
+ "eudora wildlife safari park": {
+  "name": "Eudora Wildlife Safari Park",
+  "lat": 33.6537715,
+  "lon": -81.2525847,
+  "city": "Salley",
+  "state": "SC",
+  "drive_minutes": 84,
+  "drive_miles": 53.2,
+  "tries": 1
+ },
+ "petco": {
+  "name": "Petco",
+  "lat": 33.5200262,
+  "lon": -81.7226869,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 30,
+  "drive_miles": 18.5,
+  "tries": 1
+ },
+ "barnwell city hall": {
+  "name": "Barnwell City Hall",
+  "lat": 33.2434229,
+  "lon": -81.3651096,
+  "city": "Barnwell",
+  "state": "SC",
+  "drive_minutes": 66,
+  "drive_miles": 44.5,
+  "tries": 1
+ },
+ "cedar creek church": {
+  "name": "Cedar Creek Church",
+  "lat": 33.4901468,
+  "lon": -81.6691348,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 39,
+  "drive_miles": 23.0,
+  "tries": 1
+ },
+ "kline town hall": {
+  "name": "Kline Town Hall",
+  "lat": 33.1223941,
+  "lon": -81.3417695,
+  "city": "Kline",
+  "state": "SC",
+  "drive_minutes": 79,
+  "drive_miles": 53.2,
+  "tries": 1
+ },
+ "elko fire department": {
+  "name": "Elko Fire Department",
+  "lat": 33.3807813,
+  "lon": -81.3804687,
+  "city": "Elko",
+  "state": "SC",
+  "drive_minutes": 58,
+  "drive_miles": 39.5,
+  "tries": 1
+ },
+ "cityaikensc": {
+  "name": "city:Aiken,SC",
+  "lat": 33.5723191,
+  "lon": -81.6182086,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 39,
+  "drive_miles": 23.9,
+  "tries": 1
+ },
+ "citynorth augustasc": {
+  "name": "city:North Augusta,SC",
+  "lat": 33.4943487,
+  "lon": -81.9705909,
+  "city": "North Augusta",
+  "state": "SC",
+  "drive_minutes": 2,
+  "drive_miles": 0.6,
+  "tries": 1
+ },
+ "cityjacksonsc": {
+  "name": "city:Jackson,SC",
+  "lat": 33.3254215,
+  "lon": -81.7878907,
+  "city": "Jackson",
+  "state": "SC",
+  "drive_minutes": 28,
+  "drive_miles": 18.0,
+  "tries": 1
+ },
+ "citynew ellentonsc": {
+  "name": "city:New Ellenton,SC",
+  "lat": 33.421531,
+  "lon": -81.6856654,
+  "city": "New Ellenton",
+  "state": "SC",
+  "drive_minutes": 34,
+  "drive_miles": 22.5,
+  "tries": 1
+ },
+ "citygranitevillesc": {
+  "name": "city:Graniteville,SC",
+  "lat": 33.5637483,
+  "lon": -81.8078887,
+  "city": "Graniteville",
+  "state": "SC",
+  "drive_minutes": 19,
+  "drive_miles": 11.9,
+  "tries": 1
+ },
+ "cityblackvillesc": {
+  "name": "city:Blackville,SC",
+  "lat": 33.3551173,
+  "lon": -81.2707218,
+  "city": "Blackville",
+  "state": "SC",
+  "drive_minutes": 69,
+  "drive_miles": 46.2,
+  "tries": 1
+ },
+ "citybarnwellsc": {
+  "name": "city:Barnwell,SC",
+  "lat": 33.2641009,
+  "lon": -81.4190808,
+  "city": "Barnwell",
+  "state": "SC",
+  "drive_minutes": 81,
+  "drive_miles": 44.1,
+  "tries": 1
+ },
+ "cityfairfaxsc": {
+  "name": "city:Fairfax,SC",
+  "lat": 32.9585379,
+  "lon": -81.2372124,
+  "city": "Fairfax",
+  "state": "SC",
+  "drive_minutes": 91,
+  "drive_miles": 61.4,
+  "tries": 1
+ },
+ "citywillistonsc": {
+  "name": "city:Williston,SC",
+  "lat": 33.4022393,
+  "lon": -81.42323,
+  "city": "Williston",
+  "state": "SC",
+  "drive_minutes": 53,
+  "drive_miles": 36.6,
+  "tries": 1
+ },
+ "cityspringfieldsc": {
+  "name": "city:Springfield,SC",
+  "lat": 33.4968163,
+  "lon": -81.2792711,
+  "city": "Springfield",
+  "state": "SC",
+  "drive_minutes": 70,
+  "drive_miles": 45.5,
+  "tries": 1
+ },
+ "citywagenersc": {
+  "name": "city:Wagener,SC",
+  "lat": 33.6523712,
+  "lon": -81.3612142,
+  "city": "Wagener",
+  "state": "SC",
+  "drive_minutes": 57,
+  "drive_miles": 44.6,
+  "tries": 1
+ },
+ "citydenmarksc": {
+  "name": "city:Denmark,SC",
+  "lat": 33.3226546,
+  "lon": -81.1423236,
+  "city": "Denmark",
+  "state": "SC",
+  "drive_minutes": 80,
+  "drive_miles": 54.4,
+  "tries": 1
+ },
+ "cityallendalesc": {
+  "name": "city:Allendale,SC",
+  "lat": 32.9635006,
+  "lon": -81.3400056,
+  "city": "Allendale",
+  "state": "SC",
+  "drive_minutes": 94,
+  "drive_miles": 60.2,
+  "tries": 1
+ },
+ "citywindsorsc": {
+  "name": "city:Windsor,SC",
+  "lat": 33.4818117,
+  "lon": -81.5137177,
+  "city": "Windsor",
+  "state": "SC",
+  "drive_minutes": 46,
+  "drive_miles": 29.9,
+  "tries": 1
+ },
+ "cityorangeburgsc": {
+  "name": "city:Orangeburg,SC",
+  "lat": 33.4918203,
+  "lon": -80.8556476,
+  "city": "Orangeburg",
+  "state": "SC",
+  "drive_minutes": 109,
+  "drive_miles": 78.0,
+  "tries": 1
+ },
+ "citybambergsc": {
+  "name": "city:Bamberg,SC",
+  "lat": 33.2130154,
+  "lon": -81.0166235,
+  "city": "Bamberg",
+  "state": "SC",
+  "drive_minutes": 100,
+  "drive_miles": 67.2,
+  "tries": 1
+ },
+ "cityhildasc": {
+  "name": "city:Hilda,SC",
+  "lat": 33.2739262,
+  "lon": -81.2470987,
+  "city": "Hilda",
+  "state": "SC",
+  "drive_minutes": 78,
+  "drive_miles": 51.9,
+  "tries": 1
+ },
+ "docs porchside": {
+  "name": "Doc's Porchside",
+  "lat": 33.491007,
+  "lon": -82.201336,
+  "city": "Grovetown",
+  "state": "GA",
+  "drive_minutes": 23,
+  "drive_miles": 17.1,
+  "tries": 3
+ },
+ "lady antebellum pavilion  lady a": {
+  "name": "Lady Antebellum Pavilion - \"Lady A\"",
+  "lat": 33.5426857,
+  "lon": -82.1303927,
+  "city": null,
+  "state": null,
+  "drive_minutes": 23,
+  "drive_miles": 13.1,
+  "tries": 3
+ },
+ "private event": {
+  "name": "Private Event",
+  "lat": 33.56042,
+  "lon": -81.71955,
+  "city": null,
+  "state": null,
+  "drive_minutes": 27,
+  "drive_miles": 16.6,
+  "tries": 3
+ },
+ "evans market": {
+  "name": "Evans Market",
+  "lat": 33.5432776,
+  "lon": -82.1271563,
+  "city": "Evans",
+  "state": "GA",
+  "drive_minutes": 22,
+  "drive_miles": 13.1,
+  "tries": 3
+ },
+ "william b bell memorial auditorium": {
+  "name": "William B. Bell Memorial Auditorium",
+  "lat": 33.4715601,
+  "lon": -81.9659185,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 6,
+  "drive_miles": 2.8,
+  "tries": 3
+ },
+ "good girl brewing co": {
+  "name": "Good Girl Brewing Co.",
+  "lat": 33.5398254,
+  "lon": -81.6971935,
+  "city": null,
+  "state": null,
+  "drive_minutes": 32,
+  "drive_miles": 18.9,
+  "tries": 3
+ },
+ "midlands gospel singing center": {
+  "name": "Midlands Gospel Singing Center",
+  "lat": 33.86428219999999,
+  "lon": -81.35508329999999,
+  "city": null,
+  "state": null,
+  "drive_minutes": 55,
+  "drive_miles": 45.9,
+  "tries": 3
+ },
+ "worship fellowship church of god": {
+  "name": "Worship Fellowship Church of God",
+  "lat": 33.90792,
+  "lon": -81.54733,
+  "city": null,
+  "state": null,
+  "drive_minutes": 58,
+  "drive_miles": 41.4,
+  "tries": 3
+ },
+ "wadley first united methodist church": {
+  "name": "Wadley First United Methodist Church",
+  "lat": 32.8667111,
+  "lon": -82.40590019999999,
+  "city": null,
+  "state": null,
+  "drive_minutes": 84,
+  "drive_miles": 58.7,
+  "tries": 3
+ },
+ "victory north": {
+  "name": "Victory North",
+  "lat": 32.0531,
+  "lon": -81.1031,
+  "city": "Savannah",
+  "state": null,
+  "drive_minutes": 170,
+  "drive_miles": 126.6,
+  "tries": 1
+ },
+ "johnny mercer theatre": {
+  "name": "Johnny Mercer Theatre",
+  "lat": 32.07658,
+  "lon": -81.09702,
+  "city": "Savannah",
+  "state": null,
+  "drive_minutes": 168,
+  "drive_miles": 125.2,
+  "tries": 1
+ },
+ "william b bell auditorium augustarichmond county civic center": {
+  "name": "William B. Bell Auditorium, Augusta-Richmond County Civic Center",
+  "lat": 33.46993,
+  "lon": -81.96652,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 6,
+  "drive_miles": 2.9,
+  "tries": 1
+ },
+ "wexford pub": {
+  "name": "Wexford Pub",
+  "lat": 32.08051,
+  "lon": -81.09465,
+  "city": "Savannah",
+  "state": null,
+  "drive_minutes": 167,
+  "drive_miles": 125.0,
+  "tries": 1
+ },
+ "enmarket arena": {
+  "name": "Enmarket Arena",
+  "lat": 32.07405,
+  "lon": -81.11158,
+  "city": "Savannah",
+  "state": null,
+  "drive_minutes": 167,
+  "drive_miles": 124.5,
+  "tries": 1
+ },
+ "south georgia state fair": {
+  "name": "South Georgia State Fair",
+  "lat": 32.00806,
+  "lon": -81.29052,
+  "city": "Savannah",
+  "state": null,
+  "drive_minutes": 163,
+  "drive_miles": 128.7,
+  "tries": 1
+ },
+ "carolina arts cafe  studios": {
+  "name": "Carolina Arts Cafe + Studios",
+  "lat": 33.9752806,
+  "lon": -81.0526374,
+  "city": null,
+  "state": null,
+  "drive_minutes": 83,
+  "drive_miles": 67.1,
+  "tries": 3
+ },
+ "newberry opera house": {
+  "name": "Newberry Opera House",
+  "lat": 34.2745359,
+  "lon": -81.6209092,
+  "city": null,
+  "state": null,
+  "drive_minutes": 97,
+  "drive_miles": 60.9,
+  "tries": 3
+ },
+ "riverbanks zoo  and  garden": {
+  "name": "Riverbanks Zoo & Garden",
+  "lat": 34.0086627,
+  "lon": -81.0733959,
+  "city": null,
+  "state": null,
+  "drive_minutes": 82,
+  "drive_miles": 67.2,
+  "tries": 3
+ },
+ "colonial life arena": {
+  "name": "Colonial Life Arena",
+  "lat": 33.9945666,
+  "lon": -81.03670499999998,
+  "city": null,
+  "state": null,
+  "drive_minutes": 83,
+  "drive_miles": 67.7,
+  "tries": 3
+ },
+ "ljs par and grill": {
+  "name": "LJ's Par and Grill",
+  "lat": 34.0117676,
+  "lon": -81.2382999,
+  "city": null,
+  "state": null,
+  "drive_minutes": 72,
+  "drive_miles": 58.9,
+  "tries": 3
+ },
+ "genesis hub": {
+  "name": "Genesis Hub",
+  "lat": 34.274207,
+  "lon": -81.6199482,
+  "city": null,
+  "state": null,
+  "drive_minutes": 97,
+  "drive_miles": 60.8,
+  "tries": 3
+ },
+ "boho pizza and brew": {
+  "name": "BOHO Pizza and Brew",
+  "lat": 33.9793538,
+  "lon": -81.3116722,
+  "city": null,
+  "state": null,
+  "drive_minutes": 67,
+  "drive_miles": 55.1,
+  "tries": 3
+ },
+ "gather cola": {
+  "name": "Gather COLA",
+  "lat": 34.0181463,
+  "lon": -81.0345177,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 84,
+  "drive_miles": 69.3,
+  "tries": 1
+ },
+ "columbia museum of art": {
+  "name": "Columbia Museum of Art",
+  "lat": 34.0059416,
+  "lon": -81.0362001,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 82,
+  "drive_miles": 67.5,
+  "tries": 1
+ },
+ "fine arts center of kershaw county": {
+  "name": "Fine Arts Center of Kershaw County",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "santee steak  and  seafood restaurant": {
+  "name": "Santee Steak & Seafood Restaurant",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "palmetto village of chester": {
+  "name": "Palmetto Village of Chester",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "cultural arts center": {
+  "name": "Cultural Arts Center",
+  "lat": 34.0099173,
+  "lon": -81.0224739,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 84,
+  "drive_miles": 68.2,
+  "tries": 1
+ },
+ "mt zion baptist church": {
+  "name": "Mt Zion Baptist Church",
+  "lat": 34.5286365,
+  "lon": -80.9549813,
+  "city": "Great Falls",
+  "state": "SC",
+  "drive_minutes": 126,
+  "drive_miles": 106.9,
+  "tries": 3
+ },
+ "aiken senior life services": {
+  "name": "Aiken Senior Life Services",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "calhoun park": {
+  "name": "Calhoun Park",
+  "lat": null,
+  "lon": null,
+  "city": "North Augusta",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "the etherredge center at usc aiken": {
+  "name": "The Etherredge Center at USC Aiken",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "stable view farm": {
+  "name": "Stable View Farm",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "the center for african american history art and culture": {
+  "name": "The Center for African American History, Art and Culture",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "crowne plaza north augusta": {
+  "name": "Crowne Plaza North Augusta",
+  "lat": null,
+  "lon": null,
+  "city": "North Augusta",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "tom young center for research and innovation": {
+  "name": "Tom Young Center for Research and Innovation",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "jackson community center": {
+  "name": "Jackson Community Center",
+  "lat": null,
+  "lon": null,
+  "city": "Jackson",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "newberry st festival center": {
+  "name": "Newberry St Festival Center",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "city of new ellenton town hall": {
+  "name": "City of New Ellenton Town Hall",
+  "lat": null,
+  "lon": null,
+  "city": "New Ellenton",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "st marys help of christians church": {
+  "name": "St. Mary’s Help of Christians Church",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "odell weeks activity center": {
+  "name": "Odell Weeks Activity Center",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "aiken downtown": {
+  "name": "Aiken Downtown",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "better world studios": {
+  "name": "Better World Studios",
+  "lat": null,
+  "lon": null,
+  "city": "Graniteville",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "virginia acres park outdoor pickleball courts": {
+  "name": "Virginia Acres Park Outdoor Pickleball Courts",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "downtown north augusta": {
+  "name": "Downtown North Augusta",
+  "lat": null,
+  "lon": null,
+  "city": "North Augusta",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "the village at woodside": {
+  "name": "The Village at Woodside",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "harry lee brown auditorium": {
+  "name": "Harry Lee Brown Auditorium",
+  "lat": null,
+  "lon": null,
+  "city": "Blackville",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "blackville first baptist church": {
+  "name": "Blackville First Baptist Church",
+  "lat": null,
+  "lon": null,
+  "city": "Blackville",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "barnwell circle theatre sc": {
+  "name": "Barnwell Circle Theatre, SC",
+  "lat": null,
+  "lon": null,
+  "city": "Barnwell",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "amentum center for the performing arts": {
+  "name": "Amentum Center for the Performing Arts",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "govans sports blues and soul food": {
+  "name": "Govan’s Sports, Blues, and Soul Food",
+  "lat": null,
+  "lon": null,
+  "city": "Fairfax",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "full gallop farm": {
+  "name": "Full Gallop Farm",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "barnwell city fire department": {
+  "name": "Barnwell City Fire Department",
+  "lat": null,
+  "lon": null,
+  "city": "Barnwell",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "the city of aikens visitor center and train museum": {
+  "name": "The City of Aiken’s Visitor Center and Train Museum",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "carolina dragway": {
+  "name": "Carolina Dragway",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "williston first baptist": {
+  "name": "Williston First Baptist",
+  "lat": null,
+  "lon": null,
+  "city": "Williston",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "town of springfield": {
+  "name": "Town of Springfield",
+  "lat": null,
+  "lon": null,
+  "city": "Springfield",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "careys farmstand": {
+  "name": "Carey’s Farmstand",
+  "lat": null,
+  "lon": null,
+  "city": "Wagener",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "gvw volunteer fire department": {
+  "name": "GVW Volunteer Fire Department",
+  "lat": null,
+  "lon": null,
+  "city": "Graniteville",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "usc aiken convocation center": {
+  "name": "USC Aiken Convocation Center",
+  "lat": null,
+  "lon": null,
+  "city": "Graniteville",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "town of williston": {
+  "name": "Town of Williston",
+  "lat": null,
+  "lon": null,
+  "city": "Williston",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "denmark gazebo": {
+  "name": "Denmark Gazebo",
+  "lat": null,
+  "lon": null,
+  "city": "Denmark",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "the dupont planetarium": {
+  "name": "The DuPont Planetarium",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "james brandt building": {
+  "name": "James Brandt Building",
+  "lat": null,
+  "lon": null,
+  "city": "Allendale",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "downtown aiken parade route": {
+  "name": "Downtown Aiken Parade Route",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "jackson middle school": {
+  "name": "Jackson Middle School",
+  "lat": null,
+  "lon": null,
+  "city": "Jackson",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "aikens first baptist church": {
+  "name": "Aiken’s First Baptist Church",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "town of windsor": {
+  "name": "Town of Windsor",
+  "lat": null,
+  "lon": null,
+  "city": "Windsor",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "downtown orangeburg": {
+  "name": "Downtown Orangeburg",
+  "lat": null,
+  "lon": null,
+  "city": "Orangeburg",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "bamberg veterans park": {
+  "name": "Bamberg Veterans Park",
+  "lat": null,
+  "lon": null,
+  "city": "Bamberg",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "town of hilda depot": {
+  "name": "Town of Hilda Depot",
+  "lat": null,
+  "lon": null,
+  "city": "Hilda",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "riverview park activities center": {
+  "name": "Riverview Park Activities Center",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "board of zoning  and  appeals meeting": {
+  "name": "Board of Zoning & Appeals Meeting",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "first baptist church": {
+  "name": "First Baptist Church",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "fairview presbyterian": {
+  "name": "Fairview Presbyterian",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "newberry street festival center": {
+  "name": "Newberry Street Festival Center",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "cityaugustaga": {
+  "name": "city:Augusta,GA",
+  "lat": 33.4735,
+  "lon": -81.9748,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 5,
+  "drive_miles": 2.2,
+  "tries": 1
+ },
+ "boyhood home of president woodrow wilson": {
+  "name": "Boyhood Home of President Woodrow Wilson",
+  "lat": null,
+  "lon": null,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "augusta  and  co": {
+  "name": "Augusta & Co.",
+  "lat": 33.4708948,
+  "lon": -81.9619274,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 7,
+  "drive_miles": 3.0,
+  "tries": 1
+ },
+ "laney walker blvd": {
+  "name": "Laney Walker Blvd",
+  "lat": 33.4666796,
+  "lon": -81.9820818,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 6,
+  "drive_miles": 3.0,
+  "tries": 1
+ },
+ "wrightsboro rd": {
+  "name": "Wrightsboro Rd",
+  "lat": 33.4701585,
+  "lon": -82.043988,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 12,
+  "drive_miles": 6.2,
+  "tries": 1
+ },
+ "4103 madeline drive mchenry square": {
+  "name": "4103 Madeline Drive@ Mchenry Square",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "meadow garden": {
+  "name": "Meadow Garden",
+  "lat": 33.4739084,
+  "lon": -81.9797312,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 5,
+  "drive_miles": 2.3,
+  "tries": 1
+ },
+ "liberty park": {
+  "name": "Liberty Park",
+  "lat": 33.4697833,
+  "lon": -82.0652099,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 15,
+  "drive_miles": 7.5,
+  "tries": 1
+ },
+ "morris museum of art": {
+  "name": "Morris Museum of Art",
+  "lat": 33.4793739,
+  "lon": -81.9684374,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 5,
+  "drive_miles": 2.2,
+  "tries": 1
+ },
+ "dead beat club": {
+  "name": "Dead Beat Club",
+  "lat": 33.9680286,
+  "lon": -83.3868421,
+  "city": "Athens",
+  "state": null,
+  "drive_minutes": 125,
+  "drive_miles": 100.7,
+  "tries": 1
+ },
+ "1045 crawford w long st": {
+  "name": "1045 Crawford W Long St",
+  "lat": 34.137512,
+  "lon": -83.231757,
+  "city": "Danielsville",
+  "state": null,
+  "drive_minutes": 135,
+  "drive_miles": 105.3,
+  "tries": 1
+ },
+ "hotel indigo rialto room": {
+  "name": "Hotel Indigo- Rialto Room",
+  "lat": 33.9620744,
+  "lon": -83.3762191,
+  "city": "Athens",
+  "state": null,
+  "drive_minutes": 123,
+  "drive_miles": 99.8,
+  "tries": 1
+ },
+ "willow lake church": {
+  "name": "Willow Lake Church",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "cityaikenga": {
+  "name": "city:Aiken,GA",
+  "lat": 33.5604,
+  "lon": -81.7196,
+  "city": "Aiken",
+  "state": "GA",
+  "drive_minutes": 27,
+  "drive_miles": 16.6,
+  "tries": 1
+ },
+ "40 watt club": {
+  "name": "40 Watt Club",
+  "lat": 33.9581242,
+  "lon": -83.37989879999999,
+  "city": "Athens",
+  "state": null,
+  "drive_minutes": 123,
+  "drive_miles": 99.8,
+  "tries": 1
+ },
+ "mt zion missionary baptist church": {
+  "name": "Mt Zion Missionary Baptist Church",
+  "lat": 33.9083749,
+  "lon": -80.3474371,
+  "city": "Sumter",
+  "state": null,
+  "drive_minutes": 144,
+  "drive_miles": 116.0,
+  "tries": 1
+ },
+ "saint pauls church": {
+  "name": "Saint Paul's Church",
+  "lat": 33.47601760000001,
+  "lon": -81.9613332,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 6,
+  "drive_miles": 2.5,
+  "tries": 1
+ },
+ "the bell auditorium": {
+  "name": "The Bell Auditorium",
+  "lat": 33.471683,
+  "lon": -81.965904,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 6,
+  "drive_miles": 2.8,
+  "tries": 3
+ },
+ "copacabanas sports bar garden city": {
+  "name": "Copacabana's Sports Bar, Garden City",
+  "lat": 32.09468,
+  "lon": -81.14722,
+  "city": "Savannah",
+  "state": null,
+  "drive_minutes": 163,
+  "drive_miles": 121.7,
+  "tries": 1
+ },
+ "hemingways music pub": {
+  "name": "Hemingway's Music Pub",
+  "lat": 34.0868633,
+  "lon": -81.18663700000002,
+  "city": "Irmo",
+  "state": "SC",
+  "drive_minutes": 83,
+  "drive_miles": 65.1,
+  "tries": 2
+ },
+ "mt tabor lutheran church": {
+  "name": "Mt. Tabor Lutheran Church",
+  "lat": 33.9881384,
+  "lon": -81.0688961,
+  "city": "West Columbia",
+  "state": "SC",
+  "drive_minutes": 80,
+  "drive_miles": 65.3,
+  "tries": 1
+ },
+ "122 laurens st sw aiken sc 29801": {
+  "name": "122 Laurens St SW, Aiken, SC 29801",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "downtown aiken sc": {
+  "name": "Downtown Aiken, SC",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "the augusta players": {
+  "name": "The Augusta Players",
+  "lat": null,
+  "lon": null,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "downtown harlem ga": {
+  "name": "Downtown Harlem, GA",
+  "lat": null,
+  "lon": null,
+  "city": "Harlem",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "cityharlemga": {
+  "name": "city:Harlem,GA",
+  "lat": 33.4143,
+  "lon": -82.3126,
+  "city": "Harlem",
+  "state": "GA",
+  "drive_minutes": 37,
+  "drive_miles": 23.5,
+  "tries": 1
+ },
+ "saras farm adventure": {
+  "name": "Sara's Farm Adventure",
+  "lat": 33.7215362,
+  "lon": -81.8476877,
+  "city": "Trenton",
+  "state": "SC",
+  "drive_minutes": 27,
+  "drive_miles": 17.4,
+  "tries": 3
+ },
+ "top dawg tavern  augusta": {
+  "name": "Top Dawg Tavern - Augusta",
+  "lat": 33.51096,
+  "lon": -82.0314109,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 12,
+  "drive_miles": 6.3,
+  "tries": 1
+ },
+ "3841 oxford dr": {
+  "name": "3841 Oxford Dr",
+  "lat": 33.3833169,
+  "lon": -82.0511301,
+  "city": "Hephzibah",
+  "state": null,
+  "drive_minutes": 26,
+  "drive_miles": 13.6,
+  "tries": 1
+ },
+ "9557 two notch rd": {
+  "name": "9557 Two Notch Rd",
+  "lat": 34.1019113,
+  "lon": -80.91260779999999,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 93,
+  "drive_miles": 76.9,
+  "tries": 1
+ },
+ "ml smith community development center": {
+  "name": "ML Smith Community Development Center",
+  "lat": 34.0438397,
+  "lon": -81.0186421,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 87,
+  "drive_miles": 70.3,
+  "tries": 1
+ },
+ "gilbert lambuth memorial chapel": {
+  "name": "Gilbert Lambuth Memorial Chapel",
+  "lat": 33.4695551,
+  "lon": -81.9932536,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 7,
+  "drive_miles": 3.2,
+  "tries": 1
+ },
+ "uncle festers music pub": {
+  "name": "Uncle Fester's Music Pub",
+  "lat": 33.990995,
+  "lon": -81.0408471,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 82,
+  "drive_miles": 67.5,
+  "tries": 1
+ },
+ "koger center": {
+  "name": "Koger Center",
+  "lat": 33.995404,
+  "lon": -81.03384799999999,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 84,
+  "drive_miles": 68.0,
+  "tries": 1
+ },
+ "grantski records": {
+  "name": "Grantski Records",
+  "lat": 33.477856,
+  "lon": -81.9721606,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 5,
+  "drive_miles": 2.1,
+  "tries": 1
+ },
+ "hardin auditorium": {
+  "name": "Hardin Auditorium",
+  "lat": 33.5466957,
+  "lon": -82.1327362,
+  "city": "Evans",
+  "state": null,
+  "drive_minutes": 23,
+  "drive_miles": 13.3,
+  "tries": 1
+ },
+ "high cotton music hall": {
+  "name": "High Cotton Music Hall",
+  "lat": 34.3518558,
+  "lon": -82.93363829999998,
+  "city": "Hartwell",
+  "state": null,
+  "drive_minutes": 136,
+  "drive_miles": 103.5,
+  "tries": 1
+ },
+ "unitarian universalist congregation of columbia": {
+  "name": "Unitarian Universalist Congregation of Columbia",
+  "lat": 33.991193,
+  "lon": -81.0058667,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 89,
+  "drive_miles": 69.9,
+  "tries": 1
+ },
+ "athentic brewing company": {
+  "name": "Athentic Brewing Company",
+  "lat": 33.9630867,
+  "lon": -83.3978379,
+  "city": "Athens",
+  "state": null,
+  "drive_minutes": 126,
+  "drive_miles": 101.0,
+  "tries": 1
+ },
+ "hendershots": {
+  "name": "Hendershot's",
+  "lat": 33.960048,
+  "lon": -83.382717,
+  "city": "Athens",
+  "state": null,
+  "drive_minutes": 123,
+  "drive_miles": 100.1,
+  "tries": 1
+ },
+ "augusta technical college": {
+  "name": "Augusta Technical College",
+  "lat": 33.4177363,
+  "lon": -82.05105139999999,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 18,
+  "drive_miles": 8.8,
+  "tries": 1
+ },
+ "cavaliers coffeehouse": {
+  "name": "Cavalier's Coffeehouse",
+  "lat": 33.4920595,
+  "lon": -81.9719592,
+  "city": "North Augusta",
+  "state": null,
+  "drive_minutes": 3,
+  "drive_miles": 0.9,
+  "tries": 1
+ },
+ "aiken": {
+  "name": "Aiken",
+  "lat": 33.5604168,
+  "lon": -81.7195533,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": 27,
+  "drive_miles": 16.6,
+  "tries": 1
+ },
+ "regal suites  and  spaces": {
+  "name": "Regal Suites & Spaces",
+  "lat": 33.5462246,
+  "lon": -82.1503275,
+  "city": "Evans",
+  "state": null,
+  "drive_minutes": 24,
+  "drive_miles": 14.0,
+  "tries": 1
+ },
+ "vsa": {
+  "name": "VSA",
+  "lat": 33.4768004,
+  "lon": -81.9706875,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 5,
+  "drive_miles": 2.1,
+  "tries": 1
+ },
+ "chayz lounge": {
+  "name": "Chayz Lounge",
+  "lat": 33.9928628,
+  "lon": -81.0610193,
+  "city": "West Columbia",
+  "state": null,
+  "drive_minutes": 80,
+  "drive_miles": 65.8,
+  "tries": 1
+ },
+ "project 658": {
+  "name": "Project 658",
+  "lat": 35.2146169,
+  "lon": -80.78281799999999,
+  "city": "Charlotte",
+  "state": null,
+  "drive_minutes": 193,
+  "drive_miles": 162.7,
+  "tries": 1
+ },
+ "superstarz clt": {
+  "name": "Superstarz CLT",
+  "lat": 35.2270052,
+  "lon": -80.8639063,
+  "city": "Charlotte",
+  "state": null,
+  "drive_minutes": 185,
+  "drive_miles": 157.4,
+  "tries": 1
+ },
+ "china grove ame zion church": {
+  "name": "China Grove A.M.E. Zion Church",
+  "lat": 35.1098467,
+  "lon": -80.885302,
+  "city": "Pineville",
+  "state": null,
+  "drive_minutes": 176,
+  "drive_miles": 150.5,
+  "tries": 1
+ },
+ "2815 crisman st": {
+  "name": "2815 Crisman St",
+  "lat": 35.2381209,
+  "lon": -80.8869254,
+  "city": "Charlotte",
+  "state": null,
+  "drive_minutes": 187,
+  "drive_miles": 158.6,
+  "tries": 1
+ },
+ "qc social lounge": {
+  "name": "QC Social Lounge",
+  "lat": 35.2279656,
+  "lon": -80.8390776,
+  "city": "Charlotte",
+  "state": null,
+  "drive_minutes": 187,
+  "drive_miles": 158.3,
+  "tries": 1
+ },
+ "hermanita": {
+  "name": "Hermanita",
+  "lat": 35.2206513,
+  "lon": -80.8100709,
+  "city": "Charlotte",
+  "state": null,
+  "drive_minutes": 190,
+  "drive_miles": 160.2,
+  "tries": 1
+ },
+ "event masterz llc": {
+  "name": "Event Masterz LLC",
+  "lat": 35.2055742,
+  "lon": -80.86869589999999,
+  "city": "Charlotte",
+  "state": null,
+  "drive_minutes": 182,
+  "drive_miles": 155.7,
+  "tries": 1
+ },
+ "shiloh global methodist church": {
+  "name": "Shiloh global Methodist church",
+  "lat": 34.00152,
+  "lon": -81.77205,
+  "city": "Saluda",
+  "state": "SC",
+  "drive_minutes": 64,
+  "drive_miles": 38.8,
+  "tries": 2
+ },
+ "loft of augusta": {
+  "name": "Loft of Augusta",
+  "lat": 33.47666299999999,
+  "lon": -81.967949,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 5,
+  "drive_miles": 2.2,
+  "tries": 2
+ },
+ "towne center tavern": {
+  "name": "Towne Center Tavern",
+  "lat": 33.5437349,
+  "lon": -82.1296184,
+  "city": "Evans",
+  "state": "GA",
+  "drive_minutes": 22,
+  "drive_miles": 13.0,
+  "tries": 2
+ },
+ "tacocat augusta": {
+  "name": "TACOCAT Augusta",
+  "lat": 33.476095,
+  "lon": -81.9698604,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": 5,
+  "drive_miles": 2.2,
+  "tries": 1
+ },
+ "western carolina state fairgrounds": {
+  "name": "Western Carolina State Fairgrounds",
+  "lat": 33.588274,
+  "lon": -81.69031799999999,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 30,
+  "drive_miles": 20.1,
+  "tries": 2
+ },
+ "langley tavern": {
+  "name": "Langley Tavern",
+  "lat": 33.5265957,
+  "lon": -81.8454722,
+  "city": "Warrenville",
+  "state": "SC",
+  "drive_minutes": 14,
+  "drive_miles": 8.5,
+  "tries": 2
+ },
+ "charity community church": {
+  "name": "Charity Community Church",
+  "lat": 33.92431,
+  "lon": -81.39371,
+  "city": "Gilbert",
+  "state": "SC",
+  "drive_minutes": 61,
+  "drive_miles": 49.2,
+  "tries": 2
+ },
+ "the loft": {
+  "name": "The Loft",
+  "lat": 33.47666,
+  "lon": -81.96795,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 5,
+  "drive_miles": 2.2,
+  "tries": 1
+ },
+ "clemson university": {
+  "name": "Clemson University",
+  "lat": 34.68021,
+  "lon": -82.84643,
+  "city": "Clemson",
+  "state": null,
+  "drive_minutes": 169,
+  "drive_miles": 111.5,
+  "tries": 1
+ },
+ "joes underground": {
+  "name": "Joe’s Underground",
+  "lat": 33.47554,
+  "lon": -81.96503,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 5,
+  "drive_miles": 2.4,
+  "tries": 1
+ },
+ "coastal empire beer co": {
+  "name": "Coastal Empire Beer Co.",
+  "lat": null,
+  "lon": null,
+  "city": "Savannah",
+  "state": "GA",
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "citysavannahga": {
+  "name": "city:Savannah,GA",
+  "lat": null,
+  "lon": null,
+  "city": "Savannah",
+  "state": "GA",
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "timberlake country club": {
+  "name": "Timberlake Country Club",
+  "lat": 34.08043110000001,
+  "lon": -81.3709152,
+  "city": "Chapin",
+  "state": "SC",
+  "drive_minutes": 114,
+  "drive_miles": 82.6,
+  "tries": 3
+ },
+ "the shack": {
+  "name": "The Shack",
+  "lat": 34.1667099,
+  "lon": -81.3530684,
+  "city": "Chapin",
+  "state": "SC",
+  "drive_minutes": 98,
+  "drive_miles": 75.3,
+  "tries": 2
+ },
+ "lazy creek taphouse": {
+  "name": "Lazy Creek Taphouse",
+  "lat": 34.1661194,
+  "lon": -81.36363709999999,
+  "city": "Chapin",
+  "state": "SC",
+  "drive_minutes": 100,
+  "drive_miles": 76.0,
+  "tries": 2
+ },
+ "boho links": {
+  "name": "BOHO Links",
+  "lat": 34.1387526,
+  "lon": -81.3116926,
+  "city": "Chapin",
+  "state": "SC",
+  "drive_minutes": 96,
+  "drive_miles": 72.5,
+  "tries": 2
+ },
+ "oharas public house": {
+  "name": "O'Hara's Public House",
+  "lat": 33.9814591,
+  "lon": -81.23667189999999,
+  "city": "Lexington",
+  "state": "SC",
+  "drive_minutes": 68,
+  "drive_miles": 56.5,
+  "tries": 2
+ },
+ "wings  and  ale": {
+  "name": "Wings & Ale",
+  "lat": 34.0313092,
+  "lon": -81.1242874,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 76,
+  "drive_miles": 63.6,
+  "tries": 2
+ },
+ "zorbas restaurant  and  sports bar": {
+  "name": "Zorba's Restaurant & Sports Bar",
+  "lat": 34.166934,
+  "lon": -81.35379879999999,
+  "city": "Chapin",
+  "state": "SC",
+  "drive_minutes": 99,
+  "drive_miles": 75.4,
+  "tries": 2
+ },
+ "polliwogs": {
+  "name": "Polliwogs",
+  "lat": 34.1129543,
+  "lon": -80.89477339999999,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 95,
+  "drive_miles": 78.3,
+  "tries": 2
+ },
+ "chubbys burgers  and  brewhouse": {
+  "name": "Chubby’s Burgers & Brewhouse",
+  "lat": 34.2157783,
+  "lon": -80.9802093,
+  "city": "Blythewood",
+  "state": "SC",
+  "drive_minutes": 100,
+  "drive_miles": 83.6,
+  "tries": 2
+ },
+ "greener pastures brewing company": {
+  "name": "Greener Pastures Brewing Company",
+  "lat": 34.242477,
+  "lon": -80.6064474,
+  "city": "Camden",
+  "state": "SC",
+  "drive_minutes": 118,
+  "drive_miles": 99.7,
+  "tries": 2
+ },
+ "driftwood grill home of the lazy gator": {
+  "name": "Driftwood Grill Home of the Lazy Gator",
+  "lat": 33.5165241,
+  "lon": -80.4325997,
+  "city": "Summerton",
+  "state": "SC",
+  "drive_minutes": 145,
+  "drive_miles": 108.3,
+  "tries": 2
+ },
+ "the hoot": {
+  "name": "The Hoot",
+  "lat": 33.9879493,
+  "lon": -81.0010451,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 89,
+  "drive_miles": 70.4,
+  "tries": 1
+ },
+ "icehouse amphitheater": {
+  "name": "Icehouse Amphitheater",
+  "lat": 33.9816926,
+  "lon": -81.2388405,
+  "city": "Lexington",
+  "state": "SC",
+  "drive_minutes": 68,
+  "drive_miles": 56.6,
+  "tries": 2
+ },
+ "wesco brew and bowl": {
+  "name": "WesCo Brew and Bowl",
+  "lat": 33.9284291,
+  "lon": -81.07914600000001,
+  "city": "Cayce",
+  "state": "SC",
+  "drive_minutes": 82,
+  "drive_miles": 67.0,
+  "tries": 2
+ },
+ "smithville pentecostal church": {
+  "name": "Smithville Pentecostal Church",
+  "lat": 33.944847,
+  "lon": -80.31474299999999,
+  "city": "Sumter",
+  "state": "SC",
+  "drive_minutes": 141,
+  "drive_miles": 114.9,
+  "tries": 2
+ },
+ "crestview baptist church": {
+  "name": "Crestview Baptist Church",
+  "lat": 34.6583882,
+  "lon": -80.77508859999999,
+  "city": "Lancaster",
+  "state": "SC",
+  "drive_minutes": 155,
+  "drive_miles": 123.0,
+  "tries": 2
+ },
+ "lugoff first baptist church": {
+  "name": "Lugoff First Baptist Church",
+  "lat": 34.2403322,
+  "lon": -80.668994,
+  "city": "Lugoff",
+  "state": "SC",
+  "drive_minutes": 116,
+  "drive_miles": 96.3,
+  "tries": 2
+ },
+ "breezy hill baptist church": {
+  "name": "Breezy Hill Baptist Church",
+  "lat": 33.5713172,
+  "lon": -81.8481525,
+  "city": "Graniteville",
+  "state": "SC",
+  "drive_minutes": 20,
+  "drive_miles": 9.5,
+  "tries": 1
+ },
+ "srs badge office": {
+  "name": "SRS Badge Office",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "downtown aiken": {
+  "name": "Downtown Aiken",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "farm dogs aiken": {
+  "name": "Farm Dogs Aiken",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "allendale presbyterian church": {
+  "name": "Allendale Presbyterian Church",
+  "lat": null,
+  "lon": null,
+  "city": "Allendale",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "adventure farms": {
+  "name": "Adventure Farms",
+  "lat": null,
+  "lon": null,
+  "city": "Barnwell",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "swallow savannah methodist church": {
+  "name": "Swallow Savannah Methodist Church",
+  "lat": null,
+  "lon": null,
+  "city": "Allendale",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "millbrook baptist": {
+  "name": "Millbrook Baptist",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "harrisoncaver park": {
+  "name": "Harrison-Caver Park",
+  "lat": null,
+  "lon": null,
+  "city": "Warrenville",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "citywarrenvillesc": {
+  "name": "city:Warrenville,SC",
+  "lat": 33.5509706,
+  "lon": -81.8039998,
+  "city": "Warrenville",
+  "state": "SC",
+  "drive_minutes": 20,
+  "drive_miles": 11.9,
+  "tries": 1
+ },
+ "gaston livery stable": {
+  "name": "Gaston Livery Stable",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "lessie b price aiken senior  and  youth center": {
+  "name": "Lessie B. Price Aiken Senior & Youth Center",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "boondock farms": {
+  "name": "Boondock Farms",
+  "lat": null,
+  "lon": null,
+  "city": "Jackson",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "battle of rivers bridge state historic site": {
+  "name": "Battle of Rivers Bridge State Historic Site",
+  "lat": null,
+  "lon": null,
+  "city": "Ehrhardt",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "cityehrhardtsc": {
+  "name": "city:Ehrhardt,SC",
+  "lat": 33.0968264,
+  "lon": -81.0142681,
+  "city": "Ehrhardt",
+  "state": "SC",
+  "drive_minutes": 109,
+  "drive_miles": 69.1,
+  "tries": 1
+ },
+ "wagener pavilion": {
+  "name": "Wagener Pavilion",
+  "lat": null,
+  "lon": null,
+  "city": "Wagener",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "burnettown municipal building": {
+  "name": "Burnettown Municipal Building",
+  "lat": null,
+  "lon": null,
+  "city": "Warrenville",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "st paul lutheran church": {
+  "name": "St. Paul Lutheran Church",
+  "lat": 33.5296706,
+  "lon": -81.7516686,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 27,
+  "drive_miles": 16.4,
+  "tries": 1
+ },
+ "carriage house inn": {
+  "name": "Carriage House Inn",
+  "lat": 33.5628726,
+  "lon": -81.7221568,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 27,
+  "drive_miles": 16.6,
+  "tries": 1
+ },
+ "blackville community center": {
+  "name": "Blackville Community Center",
+  "lat": 33.3575629,
+  "lon": -81.2701914,
+  "city": "Blackville",
+  "state": "SC",
+  "drive_minutes": 69,
+  "drive_miles": 46.5,
+  "tries": 1
+ },
+ "downtown allendale": {
+  "name": "Downtown Allendale",
+  "lat": null,
+  "lon": null,
+  "city": "Allendale",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "st thaddeus episcopal church": {
+  "name": "St. Thaddeus Episcopal Church",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "hopelands gardens": {
+  "name": "Hopelands Gardens",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "voorhees university leonard e dawson gymnasium": {
+  "name": "Voorhees University, Leonard E. Dawson Gymnasium",
+  "lat": null,
+  "lon": null,
+  "city": "Denmark",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "couchton fire  and  rescue": {
+  "name": "Couchton Fire & Rescue",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "langley pond": {
+  "name": "Langley Pond",
+  "lat": null,
+  "lon": null,
+  "city": "Warrenville",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "carolina highway": {
+  "name": "Carolina Highway",
+  "lat": null,
+  "lon": null,
+  "city": "Denmark",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "community center": {
+  "name": "Community Center",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "hub for community innovation augusta": {
+  "name": "HUB for Community Innovation Augusta",
+  "lat": 33.476872,
+  "lon": -81.989351,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 7,
+  "drive_miles": 2.8,
+  "tries": 1
+ },
+ "654 holder rd": {
+  "name": "654 Holder Rd",
+  "lat": 33.7832332,
+  "lon": -81.5024651,
+  "city": "Batesburg-Leesville",
+  "state": null,
+  "drive_minutes": 50,
+  "drive_miles": 35.9,
+  "tries": 1
+ },
+ "haynes theatre": {
+  "name": "Haynes Theatre",
+  "lat": 33.9231662,
+  "lon": -81.51574049999999,
+  "city": "Batesburg-Leesville",
+  "state": null,
+  "drive_minutes": 60,
+  "drive_miles": 47.5,
+  "tries": 1
+ },
+ "alumni music center": {
+  "name": "Alumni Music Center",
+  "lat": 34.2867002,
+  "lon": -81.61997339999999,
+  "city": "Newberry",
+  "state": null,
+  "drive_minutes": 101,
+  "drive_miles": 62.0,
+  "tries": 1
+ },
+ "brookland banquet  and  conference": {
+  "name": "Brookland Banquet & Conference",
+  "lat": 33.9991874,
+  "lon": -81.07308189999999,
+  "city": "West Columbia",
+  "state": null,
+  "drive_minutes": 81,
+  "drive_miles": 65.7,
+  "tries": 1
+ },
+ "columbia metropolitan convention center": {
+  "name": "Columbia Metropolitan Convention Center",
+  "lat": 33.9976612,
+  "lon": -81.03821239999999,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 82,
+  "drive_miles": 67.4,
+  "tries": 1
+ },
+ "trustus theatre": {
+  "name": "Trustus Theatre",
+  "lat": 33.9990976,
+  "lon": -81.04439099999999,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 81,
+  "drive_miles": 66.9,
+  "tries": 1
+ },
+ "gathercola": {
+  "name": "GatherCola",
+  "lat": 34.0181629,
+  "lon": -81.03423830000001,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 84,
+  "drive_miles": 69.3,
+  "tries": 1
+ },
+ "brothersville event center": {
+  "name": "Brothersville Event Center",
+  "lat": 33.3057375,
+  "lon": -82.0961281,
+  "city": "Hephzibah",
+  "state": null,
+  "drive_minutes": 29,
+  "drive_miles": 17.5,
+  "tries": 1
+ },
+ "cavaliers coffehouse": {
+  "name": "Cavaliers Coffehouse",
+  "lat": 33.4921383,
+  "lon": -81.971802,
+  "city": "North Augusta",
+  "state": null,
+  "drive_minutes": 2,
+  "drive_miles": 0.8,
+  "tries": 1
+ },
+ "suite sixty": {
+  "name": "Suite Sixty",
+  "lat": 34.0968837,
+  "lon": -80.9233185,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 92,
+  "drive_miles": 76.3,
+  "tries": 1
+ },
+ "7101 parklane rd suite e": {
+  "name": "7101 Parklane Rd suite e",
+  "lat": 34.0672967,
+  "lon": -80.9583524,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 89,
+  "drive_miles": 74.6,
+  "tries": 1
+ },
+ "aiken county library": {
+  "name": "Aiken County Library",
+  "lat": 33.5559737,
+  "lon": -81.7208757,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 28,
+  "drive_miles": 17.0,
+  "tries": 2
+ },
+ "georgia baptist association": {
+  "name": "Georgia Baptist Association",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "wrens church of god": {
+  "name": "Wrens Church of God",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "macie  and  milos brew pup": {
+  "name": "Macie & Milo’s Brew Pup",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "bistro on the boulevard": {
+  "name": "Bistro on the Boulevard",
+  "lat": 34.0874716,
+  "lon": -81.1776526,
+  "city": "Irmo",
+  "state": "SC",
+  "drive_minutes": 83,
+  "drive_miles": 65.5,
+  "tries": 3
+ },
+ "the spirit of lake murray": {
+  "name": "The Spirit of Lake Murray",
+  "lat": 34.1293912,
+  "lon": -81.25142079999999,
+  "city": "Irmo",
+  "state": "SC",
+  "drive_minutes": 88,
+  "drive_miles": 68.1,
+  "tries": 2
+ },
+ "one more grill  and  pub": {
+  "name": "One More Grill & Pub",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "town theatre": {
+  "name": "Town Theatre",
+  "lat": 33.9996382,
+  "lon": -81.030715,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 83,
+  "drive_miles": 67.9,
+  "tries": 1
+ },
+ "second chance fellowship church": {
+  "name": "Second Chance Fellowship Church",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "hotel everett": {
+  "name": "Hotel Everett",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "allendalefairfax high school center for the performing arts": {
+  "name": "Allendale-Fairfax High School Center for the Performing Arts",
+  "lat": null,
+  "lon": null,
+  "city": "Fairfax",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "hitchcock woods  stable on the woods entrance": {
+  "name": "Hitchcock Woods – Stable on the Woods Entrance",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "arts and heritage center of north augusta": {
+  "name": "Arts and Heritage Center of North Augusta",
+  "lat": null,
+  "lon": null,
+  "city": "North Augusta",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "aiken high school performing arts theater": {
+  "name": "Aiken High School Performing Arts Theater",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "multiple locations": {
+  "name": "Multiple Locations",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "bamberg civic center": {
+  "name": "Bamberg Civic Center",
+  "lat": null,
+  "lon": null,
+  "city": "Bamberg",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "barnwell county family ymca": {
+  "name": "Barnwell County Family YMCA",
+  "lat": null,
+  "lon": null,
+  "city": "Barnwell",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "rack  and  grill iii": {
+  "name": "Rack & Grill III",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "barnwell state park": {
+  "name": "Barnwell State Park",
+  "lat": 33.3311971,
+  "lon": -81.3042179,
+  "city": "Blackville",
+  "state": "SC",
+  "drive_minutes": 74,
+  "drive_miles": 48.4,
+  "tries": 1
+ },
+ "the river golf club": {
+  "name": "The River Golf Club",
+  "lat": 33.4835907,
+  "lon": -81.9623232,
+  "city": "North Augusta",
+  "state": "SC",
+  "drive_minutes": 8,
+  "drive_miles": 2.1,
+  "tries": 1
+ },
+ "depot avenue": {
+  "name": "Depot Avenue",
+  "lat": null,
+  "lon": null,
+  "city": "Salley",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "citysalleysc": {
+  "name": "city:Salley,SC",
+  "lat": 33.565705,
+  "lon": -81.3034371,
+  "city": "Salley",
+  "state": "SC",
+  "drive_minutes": 67,
+  "drive_miles": 42.1,
+  "tries": 1
+ },
+ "ehrhardt community center": {
+  "name": "Ehrhardt Community Center",
+  "lat": null,
+  "lon": null,
+  "city": "Ehrhardt",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "nancy carson library": {
+  "name": "Nancy Carson Library",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "city council meeting": {
+  "name": "City Council Meeting",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "st bartholomew church": {
+  "name": "St. Bartholomew Church",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "ikonz sportsbar  and  grill": {
+  "name": "Ikonz Sportsbar & Grill",
+  "lat": 33.466777,
+  "lon": -82.06823360000001,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 15,
+  "drive_miles": 7.8,
+  "tries": 1
+ },
+ "inn on the square an ascend collection hotel": {
+  "name": "Inn On The Square, an Ascend Collection Hotel",
+  "lat": 34.1883788,
+  "lon": -82.1594628,
+  "city": "Greenwood",
+  "state": null,
+  "drive_minutes": 82,
+  "drive_miles": 57.5,
+  "tries": 1
+ },
+ "market square": {
+  "name": "Market Square",
+  "lat": 32.8504178,
+  "lon": -81.0809416,
+  "city": "Varnville",
+  "state": null,
+  "drive_minutes": 108,
+  "drive_miles": 73.2,
+  "tries": 1
+ },
+ "the granary event center": {
+  "name": "The Granary Event Center",
+  "lat": 34.0298389,
+  "lon": -81.00704840000002,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 87,
+  "drive_miles": 70.0,
+  "tries": 1
+ },
+ "eastminster presbyterian church": {
+  "name": "Eastminster Presbyterian Church",
+  "lat": 34.0081137,
+  "lon": -80.9939824,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 89,
+  "drive_miles": 70.2,
+  "tries": 1
+ },
+ "american legion post 215": {
+  "name": "American Legion Post 215",
+  "lat": 34.036594,
+  "lon": -81.0236582,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 87,
+  "drive_miles": 69.9,
+  "tries": 1
+ },
+ "topgolf": {
+  "name": "Topgolf",
+  "lat": 33.525569,
+  "lon": -82.015002,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 12,
+  "drive_miles": 6.3,
+  "tries": 1
+ },
+ "rotonda banquet facility": {
+  "name": "Rotonda Banquet Facility",
+  "lat": 33.475851,
+  "lon": -80.48577,
+  "city": "Santee",
+  "state": null,
+  "drive_minutes": 137,
+  "drive_miles": 102.2,
+  "tries": 1
+ },
+ "deepwood estates by barclay house": {
+  "name": "Deepwood Estates by Barclay House",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "merrill gardens at columbia": {
+  "name": "Merrill Gardens at Columbia",
+  "lat": 34.0193742,
+  "lon": -81.0294653,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 85,
+  "drive_miles": 69.6,
+  "tries": 1
+ },
+ "forest lake manor": {
+  "name": "Forest Lake Manor",
+  "lat": 34.0217241,
+  "lon": -80.9764442,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 91,
+  "drive_miles": 71.1,
+  "tries": 2
+ },
+ "market on main": {
+  "name": "Market On Main",
+  "lat": 34.0031395,
+  "lon": -81.0340806,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 83,
+  "drive_miles": 67.6,
+  "tries": 1
+ },
+ "boyd pond park": {
+  "name": "Boyd Pond Park",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "radioactive pinball arcade": {
+  "name": "Radioactive Pinball Arcade",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ }
+}

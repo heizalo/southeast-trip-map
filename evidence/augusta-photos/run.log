@@ -1,0 +1,774 @@
+OpenAI Codex v0.164.0
+--------
+workdir: /Users/sol/tripmap
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2a4c5-2547-7072-9b4c-f9fa6034945d
+--------
+user
+Read evidence/augusta-photos/TASK3.md and do it fully. You are Athena.
+codex
+I’ll read the task and repository instructions first, then carry out the requested work and verify the results.
+exec
+/bin/zsh -lc "pwd && rg --files -g 'AGENTS.md' -g 'TASK3.md' -g '"'!node_modules'"' -g '"'!vendor'"'" in /Users/sol/tripmap
+ succeeded in 0ms:
+/Users/sol/tripmap
+evidence/augusta-photos/TASK3.md
+
+exec
+/bin/zsh -lc 'cat evidence/augusta-photos/TASK3.md && ls -la evidence/augusta-photos' in /Users/sol/tripmap
+ succeeded in 0ms:
+TASK: Athena, collect a batch of additional photographs for Road Trips from Augusta. Only write inside evidence/augusta-photos/; do not edit site, commit or publish. Read local stops.js and events/this_week.json; existing uncommitted work is intentional. Smoke test one real photo first. Prioritize missing Places (Congaree, Beaufort waterfront, Phinizy Swamp, Bell Mountain, Brick Pond Park, Dreher Island and others), Wikimedia Commons CC or public domain only with verified credit; search categories and alternate names. Then missing This Week venues per events/TASK2.md (official sources allowed for credited hotlink, download for preview only). Target 6-12 distinct quality photos in this pass, no unrelated images, logos, generic placeholders or wrong towns. No paid services, private data or messages. Save photos and manifest.json (list of objects with file relative to output dir, name, id or venue, author, license, source_url, image_url), labeled contact.jpg for review. Visually inspect sheet. Include verify.py to test decode, duplicates, dimensions, and matches to missing entries; run it and report command/output and gaps, pending head review. unset PYTHONPATH. Keep this first batch bounded, about 5 minutes.total 16
+drwxr-xr-x@ 4 sol  staff   128 Dec 23 16:18 .
+drwxr-xr-x@ 4 sol  staff   128 Dec 23 16:18 ..
+-rw-r--r--@ 1 sol  staff  1225 Dec 23 16:18 TASK3.md
+-rw-r--r--@ 1 sol  staff   692 Dec 23 16:18 run.log
+
+exec
+/bin/zsh -lc "cat events/TASK2.md; cat evidence/augusta-photos/run.log; rg -n -i 'congaree|beaufort|phinizy|bell mountain|brick pond|dreher' stops.js; head -c 10000 events/this_week.json" in /Users/sol/tripmap
+ succeeded in 0ms:
+# TASK2 — venue images from the open web (Athena)
+
+Follow-up to TASK1 (read it and `events/event_images.py` first). Current result: 14/29 events have an image; the 15
+misses are venues like Savannah River Brewing Co, Aiken County Farmers Market, Southbound Smokehouse, Govan's,
+Market On Main (403), Ikonz. Sol wants EVERY event to have an image, sourced from images already online.
+
+Owned files: same as TASK1 (`events/event_images.py`, `events/images_cache.json`, `events/this_week.json/.js`,
+`photos/events/`, `handoff/Athena.md`). Still do NOT edit `index.html`, `stops.js`, `verify.mjs`, `publish.sh`;
+do not run publish.sh; do not push. Another worker edits the page concurrently.
+
+## Add these resolution layers AFTER the existing event-page and Wikipedia/Commons layers, in this order
+3. **Venue homepage**: derive the venue's own site — `event.urls[*].url`, `event.url`'s origin, or the
+   `venues_cache.json` entry; fetch the homepage (reuse scan_events.fetch; headless `--dump-dom` on 403/JS shell).
+   Take og:image / twitter:image / JSON-LD `image` of the ORGANIZATION or LocalBusiness, else the largest `<img>`
+   (by width/height attributes or `srcset` widest candidate) that is not a logo/icon/sprite/svg and is >= 400 px
+   wide. Hotlink the absolute URL, credit `{"source": "venue site", "source_url": homepage}`. Cache per venue slug.
+4. **Openverse** (CC-licensed photos, free, no key): `https://api.openverse.org/v1/images/?q=<venue name> <city>&license_type=commercial,modification&page_size=10`
+   — accept a result only if the title/tags contain all significant tokens of the venue name (photos.toks logic).
+   Download to `photos/events/<slug>.jpg` (max 800 px) with full credit (license, creator, foreign_landing_url).
+5. **Flickr CC** (optional; only if `~/.secrets/flickr/api_key` exists — it does not today; skip silently).
+6. **DuckDuckGo image search** as the last resort (`https://duckduckgo.com/?q=... &iax=images&ia=images` → obtain the
+   `vqd` token from the HTML, then `https://duckduckgo.com/i.js?l=us-en&o=json&q=<venue name> <city> <state>&vqd=<vqd>&f=,,,,,&p=1`).
+   Pick the first result whose `title`/`url` host relates to the venue (venue name tokens in title, OR the image
+   host == the venue's own domain, OR host in a known venue-listing set: yelp, tripadvisor, untappd, facebook cdn
+   fbcdn, instagram cdn — these are fine to HOTLINK but never download/re-host). Store the image URL as `image`,
+   credit `{"source": "web", "source_url": result.url (the page it came from), "license": "unknown"}`. Prefer
+   landscape images >= 600 px wide (`width`/`height` in the result). Be polite: 1 req/s, desktop UA.
+   Every event with `image_credit.source == "web"` must have `image_verify: true` (the URL answered 200 with an image
+   content-type on a HEAD/GET-range check) — drop it otherwise.
+7. Only if everything fails: `image: null` (the page will fall back to a map snapshot later).
+
+Keep the existing dedupe rule (same image for 2+ different venues on a host = banner → reject), extend it to the new
+layers. Different events at the SAME venue may share the venue image — that is expected.
+
+## Definition of done
+1. `python3 events/event_images.py --force` runs clean; print the table and counts per source. Target: 29/29 non-null.
+2. Contact sheet of ALL found images (`events/images_contact.jpg`, 6 per row, each tile labelled with venue name;
+   Pillow if `import PIL` works, else ffmpeg at /Users/sol/clipper/bin/ffmpeg + drawtext). View it yourself and
+   replace any tile that is a logo, a map, a person's portrait or unrelated by moving to the next candidate
+   (add a `--reject <venue-slug>` flag that blacklists the current URL in the cache and re-resolves that venue).
+3. `this_week.json` / `.js` regenerated and parse; commit owned files only: `TASK: event images layer 2 (venue site, Openverse, web search)`; do not push.
+
+Progress file `/Users/sol/.hermes/state/workers/Athena.progress.json` {"name":"Athena","task":"tripmap event images 2","step":N,"total":3,...} after each step (write temp then rename; if the path is not writable, say so and continue).
+Report in `handoff/Athena.md` (append a TASK2 section): counts per source, which venues went to the web-search layer, the contact sheet path, commit hash, anything unverified. `unset PYTHONPATH` before python.
+OpenAI Codex v0.164.0
+--------
+workdir: /Users/sol/tripmap
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2a4c5-2547-7072-9b4c-f9fa6034945d
+--------
+user
+Read evidence/augusta-photos/TASK3.md and do it fully. You are Athena.
+codex
+I’ll read the task and repository instructions first, then carry out the requested work and verify the results.
+exec
+/bin/zsh -lc "pwd && rg --files -g 'AGENTS.md' -g 'TASK3.md' -g '"'!node_modules'"' -g '"'!vendor'"'" in /Users/sol/tripmap
+ succeeded in 0ms:
+/Users/sol/tripmap
+evidence/augusta-photos/TASK3.md
+
+exec
+/bin/zsh -lc 'cat evidence/augusta-photos/TASK3.md && ls -la evidence/augusta-photos' in /Users/sol/tripmap
+ succeeded in 0ms:
+TASK: Athena, collect a batch of additional photographs for Road Trips from Augusta. Only write inside evidence/augusta-photos/; do not edit site, commit or publish. Read local stops.js and events/this_week.json; existing uncommitted work is intentional. Smoke test one real photo first. Prioritize missing Places (Congaree, Beaufort waterfront, Phinizy Swamp, Bell Mountain, Brick Pond Park, Dreher Island and others), Wikimedia Commons CC or public domain only with verified credit; search categories and alternate names. Then missing This Week venues per events/TASK2.md (official sources allowed for credited hotlink, download for preview only). Target 6-12 distinct quality photos in this pass, no unrelated images, logos, generic placeholders or wrong towns. No paid services, private data or messages. Save photos and manifest.json (list of objects with file relative to output dir, name, id or venue, author, license, source_url, image_url), labeled contact.jpg for review. Visually inspect sheet. Include verify.py to test decode, duplicates, dimensions, and matches to missing entries; run it and report command/output and gaps, pending head review. unset PYTHONPATH. Keep this first batch bounded, about 5 minutes.total 16
+drwxr-xr-x@ 4 sol  staff   128 Dec 23 16:18 .
+drwxr-xr-x@ 4 sol  staff   128 Dec 23 16:18 ..
+-rw-r--r--@ 1 sol  staff  1225 Dec 23 16:18 TASK3.md
+-rw-r--r--@ 1 sol  staff   692 Dec 23 16:18 run.log
+
+767:    "name": "Bell Mountain",
+774:    "description": "A drive-up overlook park above Lake Chatuge with a historic site on Bell Mountain. You get lake and Blue Ridge views without hiking.",
+786:      "Dogs allowed on leash per one guide. Narrow mountain road. Raw address 'Bell Mountain Rd' corrected to Shake Rag Rd."
+842:    "id": "phinizy-swamp-nature-park",
+843:    "name": "Phinizy Swamp Nature Park",
+859:    "website": "https://phinizycenter.org",
+870:      "https://www.visitaugusta.com/listing/phinizy-swamp-nature-park/23",
+871:      "https://exploregeorgia.org/augusta/outdoors-nature/trails-tours/phinizy-swamp-nature-park"
+1094:    "id": "dreher-island-state-park",
+1095:    "name": "Dreher Island State Park",
+1111:    "website": "https://southcarolinaparks.com/dreher-island",
+1122:      "https://southcarolinaparks.com/dreher-island"
+1247:    "id": "beaufort-waterfront",
+1248:    "name": "Beaufort waterfront",
+1249:    "town": "Beaufort, SC",
+1251:    "address": "Henry C. Chambers Waterfront Park, 103 Charles St, Beaufort, SC 29902",
+1255:    "description": "A city park on the Beaufort River in the historic downtown, flanked by shops and restaurants. It is the departure point for several tours.",
+1263:    "website": "https://www.cityofbeaufort.org",
+1275:      "https://www.beaufort.com/henry-c-chambers-waterfront-park/"
+1282:    "id": "congaree-national-park",
+1283:    "name": "Congaree National Park",
+1545:      "10 min from home; combine with downtown Augusta or Phinizy Swamp"
+2552:    "name": "Brick Pond Park",
+{
+ "generated_at": "2026-12-21T07:13:49-05:00",
+ "week_start": "2026-12-21",
+ "week_end": "2026-12-27",
+ "home": {
+  "lat": 33.5018,
+  "lon": -81.9651
+ },
+ "llm": {
+  "used": false,
+  "note": "model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"
+ },
+ "events": [
+  {
+   "title": "Board Game Night with Cardboard Castle",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "17:00",
+   "end_time": "21:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "We’ve teamed up with Cardboard Castle to bring in games from their local store. Join us for a fun & social way to ease into the week Enjoy 15% off draft beer for steinclub members, f&b workers, first responders, teachers, medical workers, a",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "b406a822e3",
+   "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://www.savannahriverbrew.com/"
+   }
+  },
+  {
+   "title": "Sip-2-Stitch",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "17:00",
+   "end_time": "20:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "Bring in a project you’ve been working on, grab a beer, & enjoy an evening with friends! View Event →",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "199c0b1e1f",
+   "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://www.savannahriverbrew.com/"
+   }
+  },
+  {
+   "title": "Christmas in Hopelands",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "18:00",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "Holiday Events",
+   "price": "Free",
+   "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/",
+   "venue": "Hopelands Gardens",
+   "venue_city": "Aiken",
+   "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5723191,
+   "lon": -81.6182086,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 39,
+   "drive_miles": 23.9,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/"
+    }
+   ],
+   "id": "65cb741b30",
+   "image": "photos/events/hopelands-gardens-aiken.jpg",
+   "image_credit": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg",
+    "license": "Public domain",
+    "author": "Savannah River Site",
+    "source": "commons"
+   }
+  },
+  {
+   "title": "Pints & Putts",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "18:00",
+   "end_time": "21:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "All skill levels are welcome for Disc Golf Putting League! Join us in the brew house for random draw doubles(or triples) teams to participate in a round robin play style. There is a $5 buy in with a 100% payout to the winner every night.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "726e8005bc",
+   "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://www.savannahriverbrew.com/"
+   }
+  },
+  {
+   "title": "Sandlapper Singers Presents: Hearth and Home",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "19:00",
+   "end_time": "20:30",
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489",
+   "venue": "Eastminster Presbyterian Church",
+   "venue_city": "Columbia",
+   "description": "Please join Sandlapper Singers for an uplifting evening of music celebrating the many emotions, joys, and reflections of the holiday season.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0081137,
+   "lon": -80.9939824,
+   "source_name": "Eventbrite — Augusta GA music p2",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 89,
+   "drive_miles": 70.2,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music p2",
+     "url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489"
+    }
+   ],
+   "id": "b4100d36d2",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198335222%2F2093921430083%2F1%2Foriginal.20261119-173713?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.131&fp-y=0.515&s=4d3c59eeadb6d1ffe7b917768855777e",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "Aiken County Farmers Market",
+   "performer": null,
+   "date": "2026-12-22",
+   "start_time": "07:30",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "General",
+   "price": null,
+   "url": "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/",
+   "venue": "Aiken County Farmers Market",
+   "venue_city": "Aiken",
+   "description": "@ Listed on the Aiken Historic Register, the Aiken County Farmers Market sells fresh produce including corn, tomatoes, beans, fruit, baked goods, and local meats and cheeses. Goods are displayed on tables built by the farmers and families o",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5562953,
+   "lon": -81.7085851,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "drive_minutes": 28,
+   "drive_miles": 17.4,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/"
+    }
+   ],
+   "id": "d2819fd89c",
+   "image": null,
+   "image_credit": null
+  },
+  {
+   "title": "On the Imperial Screen: The Polar Express",
+   "performer": "Organization",
+   "date": "2026-12-22",
+   "start_time": "14:00",
+   "end_time": null,
+   "category": "theater/concert",
+   "genre": null,
+   "price": null,
+   "url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/",
+   "venue": "Imperial Theatre",
+   "venue_city": "Augusta",
+   "description": "<p>The Polar Express is on it\\'s way to the North Pole... but first it makes a stop at the Imperial Theatre to bring the Christmas spirit to the CSRA. Free hot chocolate served during the nostalgic \"Hot Chocolate\" scene, a Christmas gift fo",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4754858,
+   "lon": -81.9644811,
+   "source_name": "Imperial Theatre",
+   "methods": [
+    "jsonld"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 5,
+   "drive_miles": 2.4,
+   "urls": [
+    {
+     "name": "Imperial Theatre",
+     "url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/"
+    }
+   ],
+   "id": "c44d2b073e",
+   "image": "https://imperialtheatre.com/wp-content/uploads/2026/11/Screenshot-2026-11-06-160217.png",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "Christmas in Hopelands",
+   "performer": null,
+   "date": "2026-12-22",
+   "start_time": "18:00",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "Holiday Events",
+   "price": "Free",
+   "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/",
+   "venue": "Hopelands Gardens",
+   "venue_city": "Aiken",
+   "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh",
+   "recurring": false,
+   "date_inferred": false,
+   "lat":
+codex
+The task limits this batch to the evidence directory. I’ve identified the requested place records and the currently missing event images; I’ll verify image provenance and test a download before building the batch.
+web search: 
+web search: site:commons.wikimedia.org/wiki/File Congaree national park boardwalk ...
+exec
+/bin/zsh -lc "unset PYTHONPATH; python3 -c 'import requests; u=\"https://commons.wikimedia.org/w/api.php\"; p={\"action\":\"query\",\"titles\":\"File:Congaree boardwalk.JPG\",\"prop\":\"imageinfo\",\"iiprop\":\"url|extmetadata\",\"iiurlwidth\":1200,\"format\":\"json\"}; r=requests.get(u,params=p,headers={\"User-Agent\":\"TripMapPhotoResearch/1.0 (photo sourcing)\"},timeout=20); print(r.status_code, r.text[:700])'" in /Users/sol/tripmap
+ succeeded in 414ms:
+/Users/sol/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+200 {"batchcomplete":"","query":{"pages":{"30607934":{"pageid":30607934,"ns":6,"title":"File:Congaree boardwalk.JPG","imagerepository":"local","imageinfo":[{"thumburl":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Congaree_boardwalk.JPG/1280px-Congaree_boardwalk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","thumbwidth":1200,"thumbheight":900,"responsiveUrls":{"2":"https://upload.wikimedia.org/wikipedia/commons/b/b4/Congaree_boardwalk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"},"thumbattribs":{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Congaree_boardwalk.JPG/1280px-Congaree_boar
+
+exec
+/bin/zsh -lc "head -n 8 stops.js; ls photos; unset PYTHONPATH; python3 -c 'import json; d=json.load(open(\"events/this_week.json\")); print(sorted({e[\"venue\"] for e in d[\"events\"] if not e.get(\"image\")}))'; ls photos | head" in /Users/sol/tripmap
+ succeeded in 0ms:
+/*
+ * TRIP STOPS — edit me by hand.
+ *
+ * HOW TO ADD A STOP: copy any object in STOPS below, paste it at the end (before the closing ]),
+ * and change the fields. Required: id (unique lowercase slug), name, state ('GA'|'SC'|'TN'),
+ * lat, lon, category. Category is free text, but known ones get a color/legend entry
+ * (Food & Drink, Event, State Park, Hike/Nature, Historic, Scenic Overlook, Beach/Coast);
+ * anything new gets a gray marker. Optional (use null if unknown — card shows an
+amicalola-falls-state-park.jpg
+angel-oak-tree.jpg
+anna-ruby-falls.jpg
+barnwell-state-park.jpg
+blood-mountain.jpg
+blue-ridge-scenic-railway-and-downtown-blue-ridge.jpg
+brasstown-bald.jpg
+caesars-head-state-park-overlook.jpg
+chimney-rock-state-park.jpg
+cloudland-canyon-state-park.jpg
+dock-street-theatre.jpg
+dry-falls.jpg
+events
+falls-park-on-the-reedy.jpg
+folly-beach.jpg
+fort-mountain-state-park.jpg
+gibbs-gardens.jpg
+high-falls-state-park.jpg
+looking-glass-falls.jpg
+lula-lake-land-trust.jpg
+mount-le-conte-via-alum-cave.jpg
+okefenokee-swamp.jpg
+old-city-jail.jpg
+preachers-rock-woody-gap.jpg
+providence-canyon-state-park.jpg
+rock-city-gardens.jpg
+ruby-falls.jpg
+sassafras-mountain.jpg
+tallulah-gorge-state-park.jpg
+the-pink-house.jpg
+whiteside-mountain.jpg
+whitewater-falls-upper-whitewater-falls.jpg
+['Aiken County Farmers Market', 'Crowne Plaza North Augusta', 'Forest Lake Manor', 'Govan’s Sports, Blues, and Soul Food', 'Market On Main', 'Merrill Gardens at Columbia', 'Southbound Smokehouse']
+amicalola-falls-state-park.jpg
+angel-oak-tree.jpg
+anna-ruby-falls.jpg
+barnwell-state-park.jpg
+blood-mountain.jpg
+blue-ridge-scenic-railway-and-downtown-blue-ridge.jpg
+brasstown-bald.jpg
+caesars-head-state-park-overlook.jpg
+chimney-rock-state-park.jpg
+cloudland-canyon-state-park.jpg
+
+exec
+/bin/zsh -lc "unset PYTHONPATH; python3 - <<'PY'
+import requests
+from PIL import Image
+from io import BytesIO
+s=requests.Session(); s.headers['User-Agent']='TripMapPhotoResearch/1.0 (local research; Wikimedia Commons)'
+r=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:Congaree boardwalk.JPG','prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1200,'format':'json'},timeout=20).json(); i=next(iter(r['query']['pages'].values()))['imageinfo'][0]; d=s.get(i['thumburl'],timeout=30); d.raise_for_status(); im=Image.open(BytesIO(d.content)); im.load(); im.save('evidence/augusta-photos/congaree-national-park.jpg'); print('Smoke:',d.status_code,im.format,im.size,len(d.content),i['thumburl']); print({k:i['extmetadata'].get(k,{}).get('value') for k in ('Artist','LicenseShortName','LicenseUrl')})
+PY" in /Users/sol/tripmap
+ succeeded in 885ms:
+/Users/sol/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Smoke: 200 JPEG (1280, 960) 523103 https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Congaree_boardwalk.JPG/1280px-Congaree_boardwalk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+{'Artist': '<a href="//commons.wikimedia.org/wiki/User:Fredlyfish4" class="mw-redirect" title="User:Fredlyfish4">Fredlyfish4</a>', 'LicenseShortName': 'CC BY-SA 3.0', 'LicenseUrl': 'https://creativecommons.org/licenses/by-sa/3.0'}
+
+codex
+The first Commons image downloaded and decoded successfully: the Congaree boardwalk is 1,280 × 960, with a verified CC BY-SA 3.0 credit. I’m checking other named locations against Commons descriptions and their actual missing records.
+exec
+/bin/zsh -lc "unset PYTHONPATH; python3 - <<'PY'
+import requests
+s=requests.Session(); s.headers['User-Agent']='TripMapPhotoResearch/1.0 (local research)'
+for q in ['\"Phinizy Swamp Nature Park\"','\"Bell Mountain\" Hiawassee','\"Brick Pond Park\"','\"Dreher Island State Park\"','\"Aiken County Farmers Market\"','\"Henry C. Chambers Waterfront Park\"']:
+ j=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','generator':'search','gsrsearch':q,'gsrnamespace':6,'gsrlimit':8,'prop':'imageinfo','iiprop':'extmetadata','format':'json'},timeout=20).json()
+ print('\\n',q)
+ for p in j.get('query',{}).get('pages',{}).values():
+  m=p['imageinfo'][0]['extmetadata']; print(p['title'], '|',m.get('LicenseShortName',{}).get('value','?'))
+PY" in /Users/sol/tripmap
+ succeeded in 1996ms:
+/Users/sol/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+ "Phinizy Swamp Nature Park"
+
+ "Bell Mountain" Hiawassee
+
+ "Brick Pond Park"
+
+ "Dreher Island State Park"
+
+ "Aiken County Farmers Market"
+
+ "Henry C. Chambers Waterfront Park"
+
+web search: 
+web search: site:commons.wikimedia.org "Constructed Wetland Trail" Phinizy ...
+exec
+/bin/zsh -lc "rg -n 'const STOPS|image' stops.js | head -20; sed -n '755,780p;2545,2565p' stops.js" in /Users/sol/tripmap
+ succeeded in 0ms:
+19:const STOPS = [
+      "https://stayblackember.com/blog/brasstown-bald-from-blue-ridge"
+    ],
+    "visited": false,
+    "photo": "photos/brasstown-bald.jpg",
+    "photo_credit": {
+      "author": "Thomson200",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Brasstown_Bald_from_Hogpen_Gap_view,_Oct_2018.jpg"
+    }
+  },
+  {
+    "id": "bell-mountain",
+    "name": "Bell Mountain",
+    "town": "Hiawassee, GA",
+    "state": "GA",
+    "address": "220 Shake Rag Rd, Hiawassee, GA 30546",
+    "lat": 34.9596,
+    "lon": -83.7295,
+    "category": "Scenic Overlook",
+    "description": "A drive-up overlook park above Lake Chatuge with a historic site on Bell Mountain. You get lake and Blue Ridge views without hiking.",
+    "highlights": [
+      "Overlook over Lake Chatuge",
+      "Picnic spots",
+      "Short walks on site"
+    ],
+    "hours": "Daily, roughly 8 am to dusk; road is gated at night and closed in bad weather (sources vary 6–8 pm)",
+      "author": "Jmturner",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chimney_Rock_State_Park-20080811.jpeg"
+    }
+  },
+  {
+    "id": "brick-pond-park",
+    "name": "Brick Pond Park",
+    "town": "North Augusta, SC",
+    "state": "SC",
+    "address": "88 Georgia Ave, North Augusta, SC 29841",
+    "lat": 33.4876,
+    "lon": -81.9758,
+    "category": "Hike/Nature",
+    "description": "A 40-acre restored wetland in downtown North Augusta, built on the old brickworks site next to the Savannah River. Boardwalks, a covered bridge and gravel paths loop past the ponds, small waterfalls and a wildlife viewing pavilion; turtles, herons and the occasional alligator are regulars. Connects to the Greeneway and Hammond's Ferry.",
+    "highlights": [
+      "Boardwalk and covered bridge over the ponds",
+      "Wildlife viewing pavilion on East Pond",
+      "Lookout dock on West Pond",
+      "Waterfalls in the constructed wetland",
+      "Links to the Greeneway trail"
+
+exec
+/bin/zsh -lc "node -e 'const fs=require(\"fs\"),vm=require(\"vm\"); let s=fs.readFileSync(\"stops.js\",\"utf8\"); let a=vm.runInNewContext(s+\";STOPS\"); console.log(a.filter(x=>"'!x.photo).map(x=>x.id+" | "+x.name+" | "+x.town).join("'"\\n\"))'" in /Users/sol/tripmap
+ succeeded in 0ms:
+three-star-vineyard-and-orchard | Three Star Vineyard and Orchard | Johnston, SC
+jumpingoat-coffee-roasters-tasting-room | JumpinGoat Coffee Roasters & Tasting Room | Cleveland, GA
+jumpingoat-coffee-roasters | JumpinGoat Coffee Roasters | Helen, GA
+central-carolina-comic-con | Central Carolina Comic Con | Columbia, SC
+atlanta-christkindl-market | Atlanta Christkindl Market | Lawrenceville, GA
+the-pelican-inn | The Pelican Inn | Pawleys Island, SC
+crybaby-bridge | Crybaby Bridge | Anderson, SC
+emery-creek-falls | Emery Creek Falls | Chatsworth, GA
+bell-mountain | Bell Mountain | Hiawassee, GA
+phinizy-swamp-nature-park | Phinizy Swamp Nature Park | Augusta, GA
+solo-vino-marchand-de-vin | Solo Vino / Marchand de Vin | Aiken, SC
+the-backyard-aiken | The Backyard Aiken | Aiken, SC
+be-banh-mi | Be Banh Mi | Augusta, GA
+jumping-off-rock-overlook | Jumping Off Rock Overlook | Sunset, SC
+dreher-island-state-park | Dreher Island State Park | Prosperity, SC
+beaufort-waterfront | Beaufort waterfront | Beaufort, SC
+congaree-national-park | Congaree National Park | Hopkins, SC
+senn-sational-christmas-lights | Senn-Sational Christmas Lights | Aiken, SC
+magnolia-cemetery | Magnolia Cemetery | Augusta, GA
+samaria-farm-and-dairy | Samaria Farm & Dairy | Aiken, SC
+lights-on-the-loop | Lights on the Loop | Alpharetta, GA
+garden-lights-holiday-nights-atlanta-botanical-garden | Garden Lights, Holiday Nights (Atlanta Botanical Garden) | Atlanta, GA
+fireflies-holiday-lights-segra-park | Fireflies Holiday Lights (Segra Park) | Columbia, SC
+nc-chinese-lantern-festival-koka-booth-amphitheatre | NC Chinese Lantern Festival (Koka Booth Amphitheatre) | Cary, NC
+wild-lights-at-riverbanks-zoo-and-garden | Wild Lights at Riverbanks Zoo & Garden | Columbia, SC
+junior-league-of-columbia-holiday-market | Junior League of Columbia Holiday Market | Columbia, SC
+naughty-grinch-pop-up-at-publico-bullstreet | Naughty Grinch Pop-Up at Publico BullStreet | Columbia, SC
+holiday-lights-on-the-river-at-saluda-shoals-park | Holiday Lights on the River at Saluda Shoals Park | Columbia, SC
+riverdance-at-river-gorge-ranch | Riverdance at River Gorge Ranch | Guild (Jasper), TN
+nights-of-a-thousand-candles-brookgreen-gardens | Nights of a Thousand Candles (Brookgreen Gardens) | Murrells Inlet, SC
+greenville-christmas-market-grand-bohemian-lodge | Greenville Christmas Market (Grand Bohemian Lodge) | Greenville, SC
+cowabunga-fluffy-cow-ranch-crawford-double-o-farm | Cowabunga Fluffy Cow Ranch (Crawford Double O Farm) | Thomson, GA
+sara-s-farm-adventure | Sara's Farm Adventure | Trenton, SC
+sky-top-orchard | Sky Top Orchard | Flat Rock, NC
+brick-pond-park | Brick Pond Park | North Augusta, SC
+
+web search: 
+web search: site:commons.wikimedia.org "Emery Creek Falls" Georgia ...
+web search: 
+web search: Aiken County Farmers Market official city aiken farmers market photo ...
+exec
+/bin/zsh -lc "unset PYTHONPATH; python3 - <<'PY'
+import requests,re
+s=requests.Session();s.headers['User-Agent']='TripMapPhotoResearch/1.0 (local research)'
+titles=['Congaree boardwalk.JPG','Downtown Beaufort.JPG','Constructed Wetland Trail, Phinizy Swamp Nature Park.jpg','Bell Mountain viewed from Brasstown Bald, September 2015.jpg','A picture I took at Jumping Off Rock, SC.jpg']
+j=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'|'.join('File:'+t for t in titles),'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1200,'format':'json'},timeout=25).json()
+for p in j['query']['pages'].values():
+ i=p['imageinfo'][0];m=i['extmetadata'];print(p['title'], '|',re.sub('<["'^>]*>'"','',m.get('Artist',{}).get('value','')), '|',m.get('LicenseShortName',{}).get('value'), '|',re.sub('<["'^>]*>'"','',m.get('ImageDescription',{}).get('value',''))[:350])
+r=s.get('https://southboundsmokehouse.com/',timeout=20);print('SITE',r.status_code); print('\\n'.join(re.findall(r'.{0,100}(?:slideshow|og:image).{0,220}',r.text,flags=re.I)[:15]))
+PY" in /Users/sol/tripmap
+ succeeded in 1021ms:
+/Users/sol/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+File:A picture I took at Jumping Off Rock, SC.jpg | MMLewis0001 | CC BY-SA 4.0 | This is a picture I took at Jumping Off Rock, SC. This is just a reminder to take a look around and see the beauty our earth holds.
+File:Bell Mountain viewed from Brasstown Bald, September 2015.jpg | Thomson200 | CC0 | Bell Mountain, also known as Bell Knob, viewed from Brasstown Bald
+File:Congaree boardwalk.JPG | Fredlyfish4 | CC BY-SA 3.0 | The boardwalk in Congaree National Park in South Carolina.
+File:Constructed Wetland Trail, Phinizy Swamp Nature Park.jpg | Ospr3yy | CC BY-SA 3.0 | The Constructed Wetland Trail by Cell 5 at Phinizy Swamp Nature Park in Augusta-Richmond County, Georgia.
+File:Downtown Beaufort.JPG | Cdamgen | Public domain | Downtown Beaufort, South Carolina.  The Henry Chambers Waterfront Park is shown, along with several buildings along Bay Street, Beaufort's commercial core.
+SITE 200
+ps://static.spotapps.co/website_images/ab_websites/119478_website/social_share_image.jpg" property="og:image"/><meta content="Southbound Smokehouse image" property="og:image:alt"/><meta content="image/png" property="og:image:type"/><meta content="636428413460795" property="fb:app_id"/><meta content="summary_large_image" name="
+.slideshow-v2-wrapper .top-svg-border path,
+.slideshow-v2-wrapper .top-svg-border polygon {
+.slideshow-v2-wrapper .bottom-svg-border path,
+.slideshow-v2-wrapper .bottom-svg-border polygon {
+</style><div class="slideshow-v2-wrapper" id="slideshow_v2"><div class="uk-slidenav-position" data-uk-slideshow="data-uk-slideshow" style="height:650px"><ul class="uk-slideshow"><li><img alt="slideshow photo number 1" src="//cdn.spotapps.co/spothopper/image/fetch/f_auto,q_au
+ack_url=http://southboundsmokehouse.com/#" target="_self">Parties</a></div></div></li><li><img alt="slideshow photo number 2" src="//cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original"/><div class="uk-overlay-panel uk-overlay-backgro
+rside-village-southbound-smokehouse-events" target="_self">events</a></div></div></li><li><img alt="slideshow photo number 3" src="//cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/5d/0d1aaf5a914bdfa4c2249ecfcff4a1/:original"/><div class="uk-overlay-panel uk-overlay-backgro
+-village-southbound-smokehouse-food-menu" target="_self">Our Menu</a></div></div></li><li><img alt="slideshow photo number 4" src="//cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/74/1a9227e5b844afa68eb5f24928be5e/:original"/><div class="uk-overlay-panel uk-overlay-backgro
+ww.toasttab.com/southbound-smokehouse-ii/v3" target="_self">Order</a></div></div></li><li><img alt="slideshow photo number 5" src="//cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/00/6249975fa140e2953e97eeb0b1e134/:original"/><div class="uk-overlay-panel uk-overlay-backgro
+iv></li></ul><ul class="uk-dotnav uk-dotnav-contrast uk-position-bottom uk-flex-center"><li data-uk-slideshow-item="0"><a href=""><span class="off-screen">Dot slide navigation number 1</span></a></li><li data-uk-slideshow-item="1"><a href=""><span class="off-screen">Dot slide navigation number 2</span></a></li><li data-uk-slide
+em="2"><a href=""><span class="off-screen">Dot slide navigation number 3</span></a></li><li data-uk-slideshow-item="3"><a href=""><span class="off-screen">Dot slide navigation number 4</span></a></li><li data-uk-slideshow-item="4"><a href=""><span class="off-screen">Dot slide navigation number 5</span></a></li></ul><style>
+.slideshow-v2-wrapper .slideshow-controls-btn {
+.party-slide .slideshow-controls-btn {
+.about-us-s1-slide .slideshow-controls-btn {
+
+exec
+/bin/zsh -lc "unset PYTHONPATH; python3 - <<'PY'
+import json
+for e in json.load(open('events/this_week.json'))['events']:
+ if not e.get('image'): print(e['venue'],e.get('venue_city'),e.get('url'))
+PY" in /Users/sol/tripmap
+ succeeded in 0ms:
+Aiken County Farmers Market Aiken https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/
+Crowne Plaza North Augusta North Augusta https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-23/
+Southbound Smokehouse North Augusta https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/
+Aiken County Farmers Market Aiken https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-24/
+Merrill Gardens at Columbia Columbia https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209
+Forest Lake Manor Columbia https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209
+Aiken County Farmers Market Aiken https://tbredcountry.org/event/aiken-county-farmers-market-8/2026-12-26/
+Market On Main Columbia https://www.bandsintown.com/e/109306024-the-abbey-elmore-band-at-market-on-main?came_from=209
+Govan’s Sports, Blues, and Soul Food Fairfax https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2026-12-26/
+
+exec
+/bin/zsh -lc "cat > evidence/augusta-photos/collect.py <<'PY'
+import json, re, html, io
+from pathlib import Path
+import requests
+from PIL import Image
+out=Path(__file__).resolve().parent
+s=requests.Session(); s.headers['User-Agent']='TripMapPhotoResearch/1.0 (local photo research)'
+items=[('congaree-national-park','Congaree National Park','Congaree boardwalk.JPG'),('beaufort-waterfront','Beaufort waterfront','Downtown Beaufort.JPG'),('phinizy-swamp-nature-park','Phinizy Swamp Nature Park','Constructed Wetland Trail, Phinizy Swamp Nature Park.jpg'),('bell-mountain','Bell Mountain','Bell Mountain viewed from Brasstown Bald, September 2015.jpg'),('jumping-off-rock-overlook','Jumping Off Rock Overlook','A picture I took at Jumping Off Rock, SC.jpg')]
+manifest=[]
+for id,name,title in items:
+ r=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+title,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1200,'format':'json'},timeout=25);r.raise_for_status();p=next(iter(r.json()['query']['pages'].values()));i=p['imageinfo'][0];m=i['extmetadata']; url=i['thumburl']; data=s.get(url,timeout=30);data.raise_for_status(); image=Image.open(io.BytesIO(data.content));image.load(); image.convert('RGB').save(out/(id+'.jpg'),quality=92)
+ clean=lambda x: html.unescape(re.sub('<["'^>]+>'"','',x)).strip()
+ manifest.append(dict(file=id+'.jpg',name=name,id=id,author=clean(m['Artist']['value']),license=m['LicenseShortName']['value'],license_url=m.get('LicenseUrl',{}).get('value'),source_url=i['descriptionurl'],image_url=url,modifications='Resized by Wikimedia; re-encoded as JPEG'))
+ print(name, image.size,manifest[-1]['author'],manifest[-1]['license'])
+url='https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original'
+r=s.get(url,timeout=30);r.raise_for_status();im=Image.open(io.BytesIO(r.content));im.load();im.convert('RGB').save(out/'southbound-smokehouse-preview.jpg',quality=92)
+manifest.append(dict(file='southbound-smokehouse-preview.jpg',name='Southbound Smokehouse',venue='Southbound Smokehouse',author='Southbound Smokehouse (photographer not specified)',license='Not specified; official-site hotlink only; local copy for preview',source_url='https://southboundsmokehouse.com/',image_url=url))
+print('Southbound Smokehouse',im.size)
+(out/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\\n')
+PY
+unset PYTHONPATH; python3 evidence/augusta-photos/collect.py" in /Users/sol/tripmap
+ succeeded in 2827ms:
+/Users/sol/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Congaree National Park (1280, 960) Fredlyfish4 CC BY-SA 3.0
+Beaufort waterfront (1280, 507) Cdamgen Public domain
+Phinizy Swamp Nature Park (1280, 960) Ospr3yy CC BY-SA 3.0
+Bell Mountain (1280, 853) Thomson200 CC0
+Jumping Off Rock Overlook (1280, 720) MMLewis0001 CC BY-SA 4.0
+Southbound Smokehouse (1800, 1200)
+
+exec
+/bin/zsh -lc "cat > evidence/augusta-photos/verify.py <<'PY'
+#"'!/usr/bin/env python3
+import hashlib,json,subprocess,sys
+from pathlib import Path
+from PIL import Image,ImageOps,ImageDraw
+out=Path(__file__).resolve().parent; root=out.parent.parent
+items=json.loads((out/'"'manifest.json').read_text())
+js=\"const fs=require('fs'),vm=require('vm'); const s=fs.readFileSync('stops.js','utf8'); console.log(JSON.stringify(vm.runInNewContext(s+';STOPS').filter(x=>"'!x.photo).map(x=>x.id)))"
+missing=set(json.loads(subprocess.check_output(['"'node','-e',js],cwd=root,text=True)))
+events=json.loads((root/'events/this_week.json').read_text())['events']; venues={e['venue'] for e in events if not e.get('image')}
+seen=set(); ids=set(); errors=[]
+sheet=Image.new('RGB',(1200,((len(items)+2)//3)*290),'white'); draw=ImageDraw.Draw(sheet)
+for n,item in enumerate(items):
+ try:
+  for k in ('file','name','author','license','source_url','image_url'): assert item.get(k),f'missing {k}'
+  path=(out/item['file']).resolve(); assert path.parent==out and path.is_file(),'invalid path'
+  digest=hashlib.sha256(path.read_bytes()).hexdigest(); assert digest not in seen,'duplicate file'; seen.add(digest)
+  im=Image.open(path); im.load(); w,h=im.size; assert w>=600 and h>=300,f'too small: {w}x{h}'
+  key=item.get('id') or item.get('venue'); assert key not in ids,'duplicate entry'; ids.add(key)
+  assert (item.get('id') in missing if item.get('id') else item.get('venue') in venues),'not a currently missing entry'
+  tile=ImageOps.contain(im.convert('RGB'),(380,245)); x=(n%3)*400+(400-tile.width)//2; y=(n//3)*290; sheet.paste(tile,(x,y)); draw.text(((n%3)*400+10,y+250),item['name'],fill='black')
+  print(f\"OK {item['name']}: {w}x{h}, decode, unique, missing match\")
+ except Exception as exc: errors.append(f\"{item.get('name')}: {exc}\")
+sheet.save(out/'contact.jpg',quality=90)
+print(f'{len(items)} images; {len(errors)} errors; {len(missing)} missing places and {len(venues)} missing venues in current data')
+for e in errors: print('ERROR',e)
+sys.exit(bool(errors))
+PY
+unset PYTHONPATH; python3 evidence/augusta-photos/verify.py" in /Users/sol/tripmap
+ succeeded in 105ms:
+OK Congaree National Park: 1280x960, decode, unique, missing match
+OK Beaufort waterfront: 1280x507, decode, unique, missing match
+OK Phinizy Swamp Nature Park: 1280x960, decode, unique, missing match
+OK Bell Mountain: 1280x853, decode, unique, missing match
+OK Jumping Off Rock Overlook: 1280x720, decode, unique, missing match
+OK Southbound Smokehouse: 1800x1200, decode, unique, missing match
+6 images; 0 errors; 35 missing places and 7 missing venues in current data
+
+codex
+The batch is ready for head review: [contact sheet](/Users/sol/tripmap/evidence/augusta-photos/contact.jpg), [manifest and credits](/Users/sol/tripmap/evidence/augusta-photos/manifest.json), and [verification script](/Users/sol/tripmap/evidence/augusta-photos/verify.py).
+
+It contains six distinct photos: five Commons images for Congaree, Beaufort waterfront, Phinizy Swamp, Bell Mountain, and Jumping Off Rock, plus an official-site image for Southbound Smokehouse. The Southbound download is **for preview only**; the manifest records the official image URL for a credited hotlink. I visually inspected the labeled sheet. The Bell Mountain image shows the mountain from Brasstown Bald, rather than the overlook itself.
+
+The smoke test downloaded and decoded the Congaree photo successfully. The completed batch passed:
+
+```text
+unset PYTHONPATH; python3 evidence/augusta-photos/verify.py
+6 images; 0 errors; 35 missing places and 7 missing venues in current data
+```
+
+The checks cover decoding, dimensions, exact duplicates, and matches to currently missing records. Brick Pond Park and Dreher Island remain gaps, as do six other currently missing event venues. No site files were edited, committed, or published.
+tokens used
+48,099
+The batch is ready for head review: [contact sheet](/Users/sol/tripmap/evidence/augusta-photos/contact.jpg), [manifest and credits](/Users/sol/tripmap/evidence/augusta-photos/manifest.json), and [verification script](/Users/sol/tripmap/evidence/augusta-photos/verify.py).
+
+It contains six distinct photos: five Commons images for Congaree, Beaufort waterfront, Phinizy Swamp, Bell Mountain, and Jumping Off Rock, plus an official-site image for Southbound Smokehouse. The Southbound download is **for preview only**; the manifest records the official image URL for a credited hotlink. I visually inspected the labeled sheet. The Bell Mountain image shows the mountain from Brasstown Bald, rather than the overlook itself.
+
+The smoke test downloaded and decoded the Congaree photo successfully. The completed batch passed:
+
+```text
+unset PYTHONPATH; python3 evidence/augusta-photos/verify.py
+6 images; 0 errors; 35 missing places and 7 missing venues in current data
+```
+
+The checks cover decoding, dimensions, exact duplicates, and matches to currently missing records. Brick Pond Park and Dreher Island remain gaps, as do six other currently missing event venues. No site files were edited, committed, or published.

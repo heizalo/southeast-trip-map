@@ -1,0 +1,235 @@
+{
+ "https://www.savannahriverbrew.com/events-calendar": {
+  "reason": "image rejected or inaccessible",
+  "checked_at": 1797995995.909594
+ },
+ "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/": {
+  "reason": "no image metadata",
+  "checked_at": 1797995998.5716019
+ },
+ "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198335222%2F2093921430083%2F1%2Foriginal.20261119-173713?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.131&fp-y=0.515&s=4d3c59eeadb6d1ffe7b917768855777e",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797995999.007112
+ },
+ "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/": {
+  "reason": "no image metadata",
+  "checked_at": 1797996001.597091
+ },
+ "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/": {
+  "image": "https://imperialtheatre.com/wp-content/uploads/2026/11/Screenshot-2026-11-06-160217.png",
+  "kind": "og",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996003.1626198
+ },
+ "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/": {
+  "reason": "no image metadata",
+  "checked_at": 1797996005.83977
+ },
+ "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198586334%2F206547765874%2F1%2Foriginal.20261124-043743?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=140be96a03812bb88a1513fe96b66de0",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996006.406566
+ },
+ "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/": {
+  "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+  "kind": "og",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996009.334383
+ },
+ "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1186361077%2F3004587359143%2F1%2Foriginal.20260607-214640?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ffcc76b66ef812c97e59e1eea5049099",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996009.927577
+ },
+ "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-23/": {
+  "reason": "no image metadata",
+  "checked_at": 1797996012.931394
+ },
+ "https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-23/": {
+  "reason": "no image metadata",
+  "checked_at": 1797996015.622964
+ },
+ "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F686432419%2F1910693832643%2F1%2Foriginal.20240131-034511?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C45%2C1440%2C720&s=d1af766b2749a0b7afb1dca539cd1ded",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996016.102582
+ },
+ "https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/": {
+  "reason": "no image metadata",
+  "checked_at": 1797996018.845071
+ },
+ "https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-24/": {
+  "reason": "no image metadata",
+  "checked_at": 1797996021.407418
+ },
+ "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/": {
+  "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+  "kind": "og",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996024.503029
+ },
+ "https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/19955430.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996070.576015
+ },
+ "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/": {
+  "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+  "kind": "og",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996073.593347
+ },
+ "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/19955430.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996114.238313
+ },
+ "https://tbredcountry.org/event/aiken-county-farmers-market-8/2026-12-26/": {
+  "reason": "no image metadata",
+  "checked_at": 1797996116.853166
+ },
+ "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/": {
+  "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+  "kind": "og",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996119.956595
+ },
+ "https://www.bandsintown.com/e/109306024-the-abbey-elmore-band-at-market-on-main?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1797996190.277898
+ },
+ "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2026-12-26/": {
+  "reason": "no image metadata",
+  "checked_at": 1797996192.907267
+ },
+ "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196589928%2F133834028921%2F1%2Foriginal.20261026-123109?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=2ec498498888869fbd5d8d645e35d405",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996193.825238
+ },
+ "https://tbredcountry.org/event/christmas-in-hopelands-4/": {
+  "image": "https://tbredcountry.org/wp-content/uploads/2026/01/35th-Annual-Christmas-in-Hopelands-2026.jpg",
+  "kind": "og",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://tbredcountry.org/event/christmas-in-hopelands-4/",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1797996196.876859
+ },
+ "savannah-river-brewing-co-augusta": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797996202.449025
+ },
+ "hopelands-gardens-aiken": {
+  "image": "photos/events/hopelands-gardens-aiken.jpg",
+  "credit": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg",
+   "license": "Public domain",
+   "author": "Savannah River Site",
+   "source": "commons"
+  },
+  "checked_at": 1797996205.2148101
+ },
+ "aiken-county-farmers-market-aiken": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995955.5101619
+ },
+ "the-center-for-african-american-history-art-and-culture-aiken": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995798.4806159
+ },
+ "crowne-plaza-north-augusta-north-augusta": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995801.049005
+ },
+ "southbound-smokehouse-north-augusta": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995806.00089
+ },
+ "merrill-gardens-at-columbia-columbia": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995808.80101
+ },
+ "forest-lake-manor-columbia": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995810.972352
+ },
+ "market-on-main-columbia": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995829.137824
+ },
+ "govan-s-sports-blues-and-soul-food-fairfax": {
+  "reason": "no matching Commons or Wikipedia photo",
+  "checked_at": 1797995832.192467
+ }
+}

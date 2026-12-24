@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cloudland-canyon-state-park",
+    "name": "Cloudland Canyon State Park",
+    "file": "cloudland-canyon-state-park.jpg",
+    "author": "Thomsonmg2000",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cloudland_canyon_view.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cloudland_canyon_view.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "id": "providence-canyon-state-park",
+    "name": "Providence Canyon State Park",
+    "file": "providence-canyon-state-park.jpg",
+    "author": "Thomsonmg2000",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Providence_Canyon_Overlook.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Providence_Canyon_Overlook.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "id": "congaree-national-park",
+    "name": "Congaree National Park",
+    "file": "congaree-national-park.jpg",
+    "author": "Runner1928",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Congaree_National_Park_South_Carolina_Boardwalk_horizontal.JPG",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Congaree_National_Park_South_Carolina_Boardwalk_horizontal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "id": "brasstown-bald",
+    "name": "Brasstown Bald",
+    "file": "brasstown-bald.jpg",
+    "author": "Thomson200",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Brasstown_Bald_view_looking_towards_Young_Lick,_May_2019.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Brasstown_Bald_view_looking_towards_Young_Lick%2C_May_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "id": "sassafras-mountain",
+    "name": "Sassafras Mountain",
+    "file": "sassafras-mountain.jpg",
+    "author": "DXR",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Blue_Ridge_Mountains_from_Sassafras_Mountain,_Pickens_County_SC_20160701_1.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/View_of_Blue_Ridge_Mountains_from_Sassafras_Mountain%2C_Pickens_County_SC_20160701_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  }
+]

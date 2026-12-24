@@ -1,0 +1,66 @@
+[
+  {
+    "file": "congaree-national-park.jpg",
+    "name": "Congaree National Park",
+    "id": "congaree-national-park",
+    "author": "Fredlyfish4",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Congaree_boardwalk.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Congaree_boardwalk.JPG/1280px-Congaree_boardwalk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "beaufort-waterfront.jpg",
+    "name": "Beaufort waterfront",
+    "id": "beaufort-waterfront",
+    "author": "Cdamgen",
+    "license": "Public domain",
+    "license_url": null,
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Beaufort.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Downtown_Beaufort.JPG/1280px-Downtown_Beaufort.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "phinizy-swamp-nature-park.jpg",
+    "name": "Phinizy Swamp Nature Park",
+    "id": "phinizy-swamp-nature-park",
+    "author": "Ospr3yy",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Constructed_Wetland_Trail,_Phinizy_Swamp_Nature_Park.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Constructed_Wetland_Trail%2C_Phinizy_Swamp_Nature_Park.jpg/1280px-Constructed_Wetland_Trail%2C_Phinizy_Swamp_Nature_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "bell-mountain.jpg",
+    "name": "Bell Mountain",
+    "id": "bell-mountain",
+    "author": "Thomson200",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bell_Mountain_viewed_from_Brasstown_Bald,_September_2015.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Bell_Mountain_viewed_from_Brasstown_Bald%2C_September_2015.jpg/1280px-Bell_Mountain_viewed_from_Brasstown_Bald%2C_September_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "jumping-off-rock-overlook.jpg",
+    "name": "Jumping Off Rock Overlook",
+    "id": "jumping-off-rock-overlook",
+    "author": "MMLewis0001",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_picture_I_took_at_Jumping_Off_Rock,_SC.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_picture_I_took_at_Jumping_Off_Rock%2C_SC.jpg/1280px-A_picture_I_took_at_Jumping_Off_Rock%2C_SC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "southbound-smokehouse-preview.jpg",
+    "name": "Southbound Smokehouse",
+    "venue": "Southbound Smokehouse",
+    "author": "Southbound Smokehouse (photographer not specified)",
+    "license": "Not specified; official-site hotlink only; local copy for preview",
+    "source_url": "https://southboundsmokehouse.com/",
+    "image_url": "https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original"
+  }
+]

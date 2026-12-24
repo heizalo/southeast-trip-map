@@ -1,0 +1,470 @@
+{
+  "places": [
+    {
+      "id": "three-star-vineyard-and-orchard",
+      "name": "Three Star Vineyard and Orchard",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://threestarvando.com/",
+        "https://m.yelp.com/biz/three-star-vineyard-johnston",
+        "http://threestarvando.com"
+      ]
+    },
+    {
+      "id": "jumpingoat-coffee-roasters-tasting-room",
+      "name": "JumpinGoat Coffee Roasters & Tasting Room",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.jumpingoatcoffeeroasters.com",
+        "https://www.youtube.com/watch?v=deeZ_qIpZis",
+        "https://gamountainsguide.com/jumpingoat-coffee-roasters-and-tasting-room"
+      ]
+    },
+    {
+      "id": "jumpingoat-coffee-roasters",
+      "name": "JumpinGoat Coffee Roasters",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://nacoocheevillage.com/pf/jumpingoat-coffee",
+        "https://www.jumpingoatcoffeeroasters.com/pages/locations"
+      ]
+    },
+    {
+      "id": "central-carolina-comic-con",
+      "name": "Central Carolina Comic Con",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.centralcarolinacomiccon.com/faq",
+        "https://www.centralcarolinacomiccon.com/tickets",
+        "https://www.centralcarolinacomiccon.com"
+      ]
+    },
+    {
+      "id": "atlanta-christkindl-market",
+      "name": "Atlanta Christkindl Market",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.lawrencevillega.org/CivicAlerts.aspx?AID=579",
+        "https://www.christkindlmarket.com",
+        "https://wonderfulwanderings.com/united-states/atlanta/christmas-markets"
+      ]
+    },
+    {
+      "id": "the-pelican-inn",
+      "name": "The Pelican Inn",
+      "status": "reviewed match in manifest",
+      "attempted_sources": [
+        "batch6 Flickr wedding image rejected",
+        "https://www.scpictureproject.org/georgetown-county/pelican-inn.html",
+        "https://www.pawleyspelican.com",
+        "https://www.pawleyspelican.com/our-story-1",
+        "https://www.outerbanks.com/the-pelican-inn.html"
+      ]
+    },
+    {
+      "id": "crybaby-bridge",
+      "name": "Crybaby Bridge",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.southcarolinahauntedhouses.com/real-haunt/cry-baby-bridge.html"
+      ]
+    },
+    {
+      "id": "emery-creek-falls",
+      "name": "Emery Creek Falls",
+      "status": "reviewed match in manifest",
+      "attempted_sources": [
+        "https://www.atlantatrails.com?p=1618",
+        "https://www.hikingproject.com/trail/7088014/emery-creek-falls"
+      ]
+    },
+    {
+      "id": "solo-vino-marchand-de-vin",
+      "name": "Solo Vino / Marchand de Vin",
+      "status": "unresolved",
+      "attempted_sources": [
+        "http://solovinoaiken.com",
+        "https://www.yelp.com/biz/solo-vino-marchand-aiken",
+        "https://www.facebook.com/p/Solo-Vino-Marchand-de-Vin-100090303526778"
+      ]
+    },
+    {
+      "id": "the-backyard-aiken",
+      "name": "The Backyard Aiken",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://thebackyardaiken.com/visit",
+        "https://thebackyardaiken.com",
+        "https://www.yelp.com/biz/the-backyard-aiken"
+      ]
+    },
+    {
+      "id": "be-banh-mi",
+      "name": "Be Banh Mi",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.yelp.com/biz/be-banh-mi-augusta-2",
+        "https://maps.apple.com/place?place-id=IFCFB8E074ABBDDAE"
+      ]
+    },
+    {
+      "id": "dreher-island-state-park",
+      "name": "Dreher Island State Park",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://southcarolinaparks.com/dreher-island"
+      ]
+    },
+    {
+      "id": "senn-sational-christmas-lights",
+      "name": "Senn-Sational Christmas Lights",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.tiktok.com/t/ZTP3pjqHd",
+        "https://www.tackylighttour.com/christmas-lights/sensational-christmas-lights",
+        "https://www.facebook.com/p/Senn-Sational-Christmas-Lights-61551994862770",
+        "https://www.wrdw.com/2022/12/09/sennsational-christmas-lights-display-aiken-county"
+      ]
+    },
+    {
+      "id": "magnolia-cemetery",
+      "name": "Magnolia Cemetery",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.tiktok.com/t/ZPNHmQXUp",
+        "https://en.wikipedia.org/wiki/Magnolia_Cemetery_(Augusta,_Georgia)",
+        "https://www.augustamuseum.org/Magnolia-Cemetery",
+        "https://www.augustaga.gov/352/Magnolia"
+      ]
+    },
+    {
+      "id": "samaria-farm-and-dairy",
+      "name": "Samaria Farm & Dairy",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.realmilk.com/farm-directory/samaria-farm-dairy-llc",
+        "https://www.tiktok.com/t/ZPNHuG6QV",
+        "https://www.farmallegiance.com/farms/samaria-farm-and-dairy-llc",
+        "https://agriculture.sc.gov/roadside-market/samaria-farm-dairy-llc"
+      ]
+    },
+    {
+      "id": "lights-on-the-loop",
+      "name": "Lights on the Loop",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.tiktok.com/t/ZTP3v3BGK",
+        "https://www.awesomealpharetta.com/lights-on-the-loop-2026",
+        "https://alpharettalist.com/blog/christmas-lights-near-alpharetta-ga-2026"
+      ]
+    },
+    {
+      "id": "garden-lights-holiday-nights-atlanta-botanical-garden",
+      "name": "Garden Lights, Holiday Nights (Atlanta Botanical Garden)",
+      "status": "reviewed match in manifest",
+      "attempted_sources": [
+        "https://www.atlantanewsfirst.com/2026/11/12/atlanta-botanical-gardens-garden-lights-holiday-nights-begins-this-weekend",
+        "https://atlantabg.org/calendar/garden-lights-holiday-nights/",
+        "https://www.tiktok.com/t/ZTPwvW3Xn"
+      ]
+    },
+    {
+      "id": "fireflies-holiday-lights-segra-park",
+      "name": "Fireflies Holiday Lights (Segra Park)",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.southcarolinaexplorer.com/fireflies-holiday-lights-at-segra-park",
+        "https://www.mlb.com/milb/columbia/news/261009-fireflies-holiday-lights-tickets-on-sale-now",
+        "https://www.milb.com/columbia/news/261009-fireflies-holiday-lights-tickets-on-sale-now",
+        "https://www.tiktok.com/t/ZTPwvgNv3"
+      ]
+    },
+    {
+      "id": "nc-chinese-lantern-festival-koka-booth-amphitheatre",
+      "name": "NC Chinese Lantern Festival (Koka Booth Amphitheatre)",
+      "status": "reviewed match in manifest",
+      "attempted_sources": [
+        "https://bullcitynow.com/nc-chinese-lantern-festival",
+        "https://www.tiktok.com/t/ZPNxGSKdU",
+        "https://www.boothamphitheatre.com/",
+        "https://carydaily.com/chinese-lantern-festival",
+        "https://www.tiktok.com/t/ZTPKt3NY4"
+      ]
+    },
+    {
+      "id": "wild-lights-at-riverbanks-zoo-and-garden",
+      "name": "Wild Lights at Riverbanks Zoo & Garden",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.riverbanks.org/events/brew-lights",
+        "https://www.riverbanks.org/events/wild-lights",
+        "https://www.tiktok.com/t/ZPNxGXcNp/"
+      ]
+    },
+    {
+      "id": "junior-league-of-columbia-holiday-market",
+      "name": "Junior League of Columbia Holiday Market",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://events.southcarolina.deals/e/110840/junior-league-of-columbia-holiday-market-2026",
+        "https://www.lakemurraycountry.com/event/junior-league-of-columbia-holiday-market/2026-12-03",
+        "https://www.jlcolumbia.org/",
+        "https://www.tiktok.com/t/ZPNxGXcNp/"
+      ]
+    },
+    {
+      "id": "naughty-grinch-pop-up-at-publico-bullstreet",
+      "name": "Naughty Grinch Pop-Up at Publico BullStreet",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://publicoatbullstreet.com/columbia-bullstreet-publico-kitchen-and-tap-bull-street-events",
+        "https://publicokitchenandtap.com/columbia-five-points-publico-kitchen-and-tap-5-points-locations",
+        "https://www.tiktok.com/t/ZPNxGXcNp/"
+      ]
+    },
+    {
+      "id": "holiday-lights-on-the-river-at-saluda-shoals-park",
+      "name": "Holiday Lights on the River at Saluda Shoals Park",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://kiddingaroundcolumbia.com/holiday-lights-on-the-river-columbia",
+        "https://icrc.net",
+        "https://www.lakemurraycountry.com/event/holiday-lights-on-the-river-2/2026-11-25",
+        "https://www.tiktok.com/t/ZPNxGXcNp/"
+      ]
+    },
+    {
+      "id": "riverdance-at-river-gorge-ranch",
+      "name": "Riverdance at River Gorge Ranch",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.tiktok.com/t/ZTPwvqe7n",
+        "https://www.riverdancetn.com/",
+        "https://www.visitchattanooga.com/blog/post/outdoor-eating-options",
+        "https://www.rivergorge.com/riverdance",
+        "https://www.riverdancetn.com/contact"
+      ]
+    },
+    {
+      "id": "nights-of-a-thousand-candles-brookgreen-gardens",
+      "name": "Nights of a Thousand Candles (Brookgreen Gardens)",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.tiktok.com/t/ZTPwcdymd",
+        "https://www.brookgreen.org/events/nights-thousand-candles",
+        "https://www.wmbfnews.com/2026/07/31/nights-thousand-candles-returning-brookgreen-gardens-this-holiday-season"
+      ]
+    },
+    {
+      "id": "greenville-christmas-market-grand-bohemian-lodge",
+      "name": "Greenville Christmas Market (Grand Bohemian Lodge)",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.tiktok.com/t/ZTPwc8Yet",
+        "https://greenvillechristmasmarket.com/"
+      ]
+    },
+    {
+      "id": "cowabunga-fluffy-cow-ranch-crawford-double-o-farm",
+      "name": "Cowabunga Fluffy Cow Ranch (Crawford Double O Farm)",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.eventbrite.com/e/cowabunga-cafe-crawfords-double-o-farm-georgia-tickets-1983543237218",
+        "https://crawford.thehavenfieldexperience.com/",
+        "https://www.airbnb.com/rooms/1390751555091649585",
+        "https://www.tiktok.com/t/ZPNxGE18T"
+      ]
+    },
+    {
+      "id": "sara-s-farm-adventure",
+      "name": "Sara's Farm Adventure",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.sarasfarmadventure.com",
+        "https://www.sarasfarmadventure.com/faqs",
+        "https://www.sarasfarmadventure.com/pumpkin-fest",
+        "https://www.sarasfarmadventure.com/pricing",
+        "https://www.tiktok.com/t/ZTPKNCvAx",
+        "https://www.sarasfarmadventure.com/santas-southern-lights"
+      ]
+    },
+    {
+      "id": "sky-top-orchard",
+      "name": "Sky Top Orchard",
+      "status": "reviewed match in manifest",
+      "attempted_sources": [
+        "https://www.skytoporchard.com/faqs",
+        "https://www.skytoporchard.com",
+        "https://thecrewof3.com/ourblog/sky-top-orchard-with-kids-apple-picking-near-greenville-sc-2026-guide",
+        "https://www.skytoporchard.com/u-pick",
+        "https://www.tiktok.com/t/ZTPKNCvAx"
+      ]
+    },
+    {
+      "id": "brick-pond-park",
+      "name": "Brick Pond Park",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.northaugustasc.gov/Home/Components/FacilityDirectory/FacilityDirectory/43/1458",
+        "https://www.sctrails.net/trails/trail/brick-pond-park",
+        "https://maps.app.goo.gl/d4CzkWJbP4kQuFkf9",
+        "https://www.northaugustasc.gov/government/city-departments/engineering-public-works/stormwater-management/brick-pond-park"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "b406a822e3",
+      "name": "Board Game Night with Cardboard Castle",
+      "venue": "Savannah River Brewing Co",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.savannahriverbrew.com/events-calendar"
+      ]
+    },
+    {
+      "id": "199c0b1e1f",
+      "name": "Sip-2-Stitch",
+      "venue": "Savannah River Brewing Co",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.savannahriverbrew.com/events-calendar"
+      ]
+    },
+    {
+      "id": "65cb741b30",
+      "name": "Christmas in Hopelands",
+      "venue": "Hopelands Gardens",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/"
+      ]
+    },
+    {
+      "id": "726e8005bc",
+      "name": "Pints & Putts",
+      "venue": "Savannah River Brewing Co",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.savannahriverbrew.com/events-calendar"
+      ]
+    },
+    {
+      "id": "d2819fd89c",
+      "name": "Aiken County Farmers Market",
+      "venue": "Aiken County Farmers Market",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/"
+      ]
+    },
+    {
+      "id": "b6c4f57079",
+      "name": "Christmas in Hopelands",
+      "venue": "Hopelands Gardens",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/"
+      ]
+    },
+    {
+      "id": "ded72ca5eb",
+      "name": "Christmas in Hopelands",
+      "venue": "Hopelands Gardens",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-23/"
+      ]
+    },
+    {
+      "id": "6b0894b84e",
+      "name": "Live Music: Salt + Marrow Parlor Bar",
+      "venue": "Crowne Plaza North Augusta",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-23/"
+      ]
+    },
+    {
+      "id": "344d57ff36",
+      "name": "Christmas Trivia Night with Warren",
+      "venue": "Savannah River Brewing Co",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.savannahriverbrew.com/events-calendar"
+      ]
+    },
+    {
+      "id": "9aadc95fed",
+      "name": "Aiken County Farmers Market",
+      "venue": "Aiken County Farmers Market",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-24/"
+      ]
+    },
+    {
+      "id": "4812136a5d",
+      "name": "Sam Waltemyer @ Merrill Gardens at Columbia",
+      "venue": "Merrill Gardens at Columbia",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209"
+      ]
+    },
+    {
+      "id": "be9ca6bca3",
+      "name": "CLOSED ALL DAY FOR CHRISTMAS!",
+      "venue": "Savannah River Brewing Co",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.savannahriverbrew.com/events-calendar"
+      ]
+    },
+    {
+      "id": "1287409eb9",
+      "name": "Sam Waltemyer @ Forest Lake Manor",
+      "venue": "Forest Lake Manor",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209"
+      ]
+    },
+    {
+      "id": "a11ae0c5ff",
+      "name": "Aiken County Farmers Market",
+      "venue": "Aiken County Farmers Market",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://tbredcountry.org/event/aiken-county-farmers-market-8/2026-12-26/"
+      ]
+    },
+    {
+      "id": "25e7e8bcf9",
+      "name": "The Abbey Elmore Band @ Market On Main",
+      "venue": "Market On Main",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.bandsintown.com/e/109306024-the-abbey-elmore-band-at-market-on-main?came_from=209"
+      ]
+    },
+    {
+      "id": "c7de75f992",
+      "name": "Live Music: Govan’s Sports, Blues, and Soul Food",
+      "venue": "Govan’s Sports, Blues, and Soul Food",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2026-12-26/"
+      ]
+    },
+    {
+      "id": "81feb8b0da",
+      "name": "Run Club",
+      "venue": "Savannah River Brewing Co",
+      "status": "unresolved",
+      "attempted_sources": [
+        "https://www.savannahriverbrew.com/events-calendar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "places": [
+    {
+      "file": "emery-creek-falls.jpg",
+      "name": "Emery Creek Falls",
+      "id": "emery-creek-falls",
+      "author": "jeff.g.moore",
+      "license": "CC BY-NC 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "source_url": "https://www.flickr.com/photos/34011185@N05/18793145736",
+      "image_url": "https://live.staticflickr.com/553/18793145736_68e724a9a1_b.jpg",
+      "title": "20150525_070a GA Chattahoochee National Forest, Middle Emery Creek Falls",
+      "catalog_url": "https://openverse.org/image/5113fef3-0273-4bab-9c21-7c99eab7e489"
+    },
+    {
+      "file": "sky-top-orchard.jpg",
+      "name": "Sky Top Orchard",
+      "id": "sky-top-orchard",
+      "author": "*Kid*Doc*One*",
+      "license": "CC BY-NC-ND 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+      "source_url": "https://www.flickr.com/photos/21487041@N03/6415002521",
+      "image_url": "https://live.staticflickr.com/7013/6415002521_eddfa8f0fd_b.jpg",
+      "title": "Sky Top Orchard Flat Rock NC",
+      "catalog_url": "https://openverse.org/image/c1b48fc0-870a-43d2-9e26-300cdf8e1907"
+    },
+    {
+      "file": "garden-lights-holiday-nights-atlanta-botanical-garden.jpg",
+      "name": "Garden Lights, Holiday Nights (Atlanta Botanical Garden)",
+      "id": "garden-lights-holiday-nights-atlanta-botanical-garden",
+      "author": "TimothyJ",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/15572047@N00/16040315110",
+      "image_url": "https://live.staticflickr.com/8608/16040315110_4dd0c04c28_b.jpg",
+      "title": "The Garden Lights",
+      "catalog_url": "https://openverse.org/image/73feea47-5590-43ae-bae3-1aed1dc669c9"
+    },
+    {
+      "file": "nc-chinese-lantern-festival-koka-booth-amphitheatre.jpg",
+      "name": "NC Chinese Lantern Festival (Koka Booth Amphitheatre)",
+      "id": "nc-chinese-lantern-festival-koka-booth-amphitheatre",
+      "author": "bobistraveling",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/91008793@N00/40310900740",
+      "image_url": "https://live.staticflickr.com/970/40310900740_5e2a91f4d8_b.jpg",
+      "title": "NC Chinese Lantern Festival Cary NC 6180-001",
+      "catalog_url": "https://openverse.org/image/9c7de834-16ed-4fe6-adb1-8074353f4a80"
+    },
+    {
+      "id": "the-pelican-inn",
+      "name": "The Pelican Inn",
+      "author": "The Pelican Inn (photographer not specified)",
+      "source_url": "https://www.pawleyspelican.com",
+      "image_url": "https://images.squarespace-cdn.com/content/v1/641a10c36c9c4d70e6c35894/7862a904-b5ce-41e3-a636-698ae75a2664/IMG_5623.JPG",
+      "preview": "preview-790e5472031b.jpg"
+    }
+  ],
+  "events": []
+}

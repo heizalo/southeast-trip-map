@@ -1,0 +1,456 @@
+[
+ {
+  "name": "Brasstown Bald",
+  "town": "Hiawassee, GA",
+  "address": "Brasstown Bald Recreation Area, GA-180 Spur, Hiawassee, GA 30546",
+  "lat": 34.8745,
+  "lon": -83.8105,
+  "category": "Scenic Overlook",
+  "description": "Georgia's highest point at 4,784 ft, in Chattahoochee National Forest. A summit observation deck and visitor center give views into four states on clear days.",
+  "highlights": [
+   "Summit observation deck",
+   "Steep paved half-mile Summit Trail or shuttle",
+   "Visitor center museum",
+   "Track Rock/Arkaquah trail"
+  ],
+  "hours": "Visitor center ~10/11 am\u20134/5 pm daily, mid-March through December, weather permitting; deck and trails reachable 24/7 (source hours conflict)",
+  "cost": "~$10/person age 16+ (includes shuttle and visitor center); under 16 free",
+  "website": null,
+  "phone": null,
+  "best_time": "Clear weekdays; fall color mid-Oct; early morning for clearest air",
+  "drive_time_from_north_augusta": "3 h 20 min",
+  "tips": "Summit parking lot is a half mile below the top; shuttle runs for a fee. Check for fog/ice closures before going.",
+  "source_urls": [
+   "http://www.cfaia.org/visitor-centers-gift-shops/georgia-visitor-centers-gift-shops/brasstown-bald-recreation-area-visitor-centers-in-georgia",
+   "https://stayblackember.com/blog/brasstown-bald-from-blue-ridge"
+  ]
+ },
+ {
+  "name": "Bell Mountain",
+  "town": "Hiawassee, GA",
+  "address": "220 Shake Rag Rd, Hiawassee, GA 30546",
+  "lat": 34.9596,
+  "lon": -83.7295,
+  "category": "Scenic Overlook",
+  "description": "A drive-up overlook park above Lake Chatuge with a historic site on Bell Mountain. You get lake and Blue Ridge views without hiking.",
+  "highlights": [
+   "Overlook over Lake Chatuge",
+   "Picnic spots",
+   "Short walks on site"
+  ],
+  "hours": "Daily, roughly 8 am to dusk; road is gated at night and closed in bad weather (sources vary 6\u20138 pm)",
+  "cost": "Free",
+  "website": "https://www.facebook.com/BellMtn",
+  "phone": "706-896-2276",
+  "best_time": "Sunset and fall color",
+  "drive_time_from_north_augusta": "3 h 30 min",
+  "tips": "Dogs allowed on leash per one guide. Narrow mountain road. Raw address 'Bell Mountain Rd' corrected to Shake Rag Rd.",
+  "source_urls": [
+   "https://www.yelp.com/biz/bell-mountain-hiawassee",
+   "https://katiegadventures.com/bell-mountain-in-hiawassee-georgia-a-scenic-day-trip-from-atlanta",
+   "https://deandrandmiketravel.com/bell-mountain-park-hiawassee-guide"
+  ]
+ },
+ {
+  "name": "Amicalola Falls State Park",
+  "town": "Dawsonville, GA",
+  "address": "418 Amicalola Falls State Park Rd, Dawsonville, GA 30534",
+  "lat": 34.5603,
+  "lon": -84.2486,
+  "category": "State Park",
+  "description": "Home to a 729-ft cascade, among the tallest in the Southeast, and the approach trail to the Appalachian Trail. The visitor center sits near the trail to the falls.",
+  "highlights": [
+   "Falls overlook and boardwalk",
+   "Staircase to the top of the falls",
+   "Reflection pond",
+   "AT Approach Trail"
+  ],
+  "hours": "Park 7 am\u201310 pm; visitor center 8 am\u20135 pm daily",
+  "cost": "Georgia state park ParkPass: sources say $5\u2013$10/vehicle (verify current; one cites $10, $70 annual)",
+  "website": "https://gastateparks.org/AmicalolaFalls",
+  "phone": "706-265-4703",
+  "best_time": "Spring after rain; fall color; weekday mornings",
+  "drive_time_from_north_augusta": "2 h 50 min",
+  "tips": "Staircase is strenuous (600+ steps); a lower-level view platform is easier. Street number 418 is from memory, not confirmed in sources.",
+  "source_urls": [
+   "https://www.n-georgia.com/amicalola-falls-state-park.html",
+   "https://itsgeorgia.com/destinations/north-georgia/amicalola-falls-state-park-guide"
+  ]
+ },
+ {
+  "name": "Phinizy Swamp Nature Park",
+  "town": "Augusta, GA",
+  "address": "1858 Lock and Dam Rd, Augusta, GA 30906",
+  "lat": 33.3847,
+  "lon": -81.9686,
+  "category": "Hike/Nature",
+  "description": "A 1,100-acre wetland park with boardwalks, trails and constructed wetlands on the Augusta side of the Savannah region. It is good for birds, turtles and alligators.",
+  "highlights": [
+   "Boardwalk through swamp",
+   "Birdwatching",
+   "Walking and biking trails",
+   "Nature center"
+  ],
+  "hours": "Daily; ~7 am\u20137 pm Oct\u2013Mar, 7 am\u20138 pm Apr\u2013Sep (Explore Georgia lists 6:30 am\u20138 pm)",
+  "cost": "Free",
+  "website": "https://phinizycenter.org",
+  "phone": "706-828-2109",
+  "best_time": "Early morning; spring and fall migration",
+  "drive_time_from_north_augusta": "20 min",
+  "tips": "Bring bug spray in summer; watch for alligators. Website URL is likely, not verified.",
+  "source_urls": [
+   "https://www.visitaugusta.com/listing/phinizy-swamp-nature-park/23",
+   "https://exploregeorgia.org/augusta/outdoors-nature/trails-tours/phinizy-swamp-nature-park"
+  ]
+ },
+ {
+  "name": "Blood Mountain",
+  "town": "Blairsville, GA",
+  "address": "Byron Herbert Reece Trailhead, US-19/129 at Neel Gap, Blairsville, GA 30512",
+  "lat": 34.7366,
+  "lon": -83.919,
+  "category": "Hike/Nature",
+  "description": "The highest summit on the Georgia Appalachian Trail at about 4,458 ft, with rock outcrop views. The trail is the most heavily used AT section in Georgia.",
+  "highlights": [
+   "Summit hike (~4.3 mi round trip from Neel Gap)",
+   "Stone shelter at the summit",
+   "Walasi-Yi center at Neel Gap"
+  ],
+  "hours": "Trail open daily; daylight recommended",
+  "cost": "Free (Forest Service notes limited parking)",
+  "website": "https://www.fs.usda.gov/r08/chattahoochee-oconee/recreation/trails/byron-herbert-reece-trail",
+  "phone": null,
+  "best_time": "Fall and winter for clear views; weekday mornings",
+  "drive_time_from_north_augusta": "3 h",
+  "tips": "Parking is limited and fills on weekends. Moderate to strenuous, rocky. Distance is from general knowledge.",
+  "source_urls": [
+   "https://www.fs.usda.gov/r08/chattahoochee-oconee/recreation/trails/byron-herbert-reece-trail"
+  ]
+ },
+ {
+  "name": "Solo Vino / Marchand de Vin",
+  "town": "Aiken, SC",
+  "address": "110 Horry St SE, Aiken, SC 29801",
+  "lat": 33.5574,
+  "lon": -81.7109,
+  "category": "Food & Drink",
+  "description": "A wine shop and wine parlor in downtown Aiken, next to The Backyard. It offers retail bottles and wine consulting.",
+  "highlights": [
+   "Wine shop",
+   "Wine parlor",
+   "Wine consulting"
+  ],
+  "hours": "Varies by day; check Facebook/Instagram",
+  "cost": null,
+  "website": "http://solovinoaiken.com",
+  "phone": "843-367-2449",
+  "best_time": "Evenings or after a meal at The Backyard",
+  "drive_time_from_north_augusta": "35 min",
+  "tips": "Yelp lists (803) 967-2006 for the same address; Facebook lists 843-367-2449. Hours not verified. Coordinates are Nominatim geocode for the street; exact door not separately confirmed.",
+  "source_urls": [
+   "https://www.yelp.com/biz/solo-vino-marchand-aiken",
+   "https://www.facebook.com/p/Solo-Vino-Marchand-de-Vin-100090303526778"
+  ]
+ },
+ {
+  "name": "The Backyard Aiken",
+  "town": "Aiken, SC",
+  "address": "705 Richland Ave E, Aiken, SC 29801 (enter through the gate on Horry St SE)",
+  "lat": 33.5576,
+  "lon": -81.7108,
+  "category": "Food & Drink",
+  "description": "An outdoor food and drink spot at the corner of Richland Ave and Horry St in downtown Aiken. You enter through a gate off Horry Street into the yard.",
+  "highlights": [
+   "Outdoor yard seating",
+   "Food and drinks",
+   "Pairs with Solo Vino next door"
+  ],
+  "hours": "Wed\u2013Sun, opens 11 am (per its site; close times not verified; Yelp shows Wed 11 am\u201310 pm)",
+  "cost": null,
+  "website": "https://thebackyardaiken.com",
+  "phone": "803-335-1260",
+  "best_time": "Warm evenings, weekends",
+  "drive_time_from_north_augusta": "35 min",
+  "tips": "The site's street address is 705 Richland Ave E; the Horry St gate is at 110 Horry St, the same corner as Solo Vino, so the shared address is real. Closed Mon/Tue.",
+  "source_urls": [
+   "https://thebackyardaiken.com/visit",
+   "https://www.yelp.com/biz/the-backyard-aiken"
+  ]
+ },
+ {
+  "name": "Be Banh Mi",
+  "town": "Augusta, GA",
+  "address": "106 Pleasant Home Rd, Ste 2A, Augusta, GA 30907",
+  "lat": 33.5157,
+  "lon": -82.0703,
+  "category": "Food & Drink",
+  "description": "A Vietnamese banh mi takeout restaurant in Augusta. Confirmed as a real restaurant at the raw address; whether it is the one meant by 'banh mi mi' is not certain.",
+  "highlights": [
+   "Banh mi sandwiches",
+   "Vietnamese takeout"
+  ],
+  "hours": "Mon\u2013Sat 9 am\u20137 pm; Sun 9 am\u20136 pm (Apple Maps; other listings vary)",
+  "cost": null,
+  "website": null,
+  "phone": "706-814-0653",
+  "best_time": "Weekday lunch",
+  "drive_time_from_north_augusta": "25 min",
+  "tips": "Hours differ across listings; call ahead. No official site found.",
+  "source_urls": [
+   "https://www.yelp.com/biz/be-banh-mi-augusta-2",
+   "https://maps.apple.com/place?place-id=IFCFB8E074ABBDDAE"
+  ]
+ },
+ {
+  "name": "Sassafras Mountain",
+  "town": "Rocky Bottom, SC",
+  "address": "1391 F Van Clayton Memorial Hwy, Sunset, SC 29685",
+  "lat": 35.065,
+  "lon": -82.778,
+  "category": "Scenic Overlook",
+  "description": "South Carolina's highest point at 3,553 ft, with an ADA-accessible observation tower opened in 2019. The tower gives a wide panorama over SC, NC and GA.",
+  "highlights": [
+   "Summit observation tower",
+   "Views into three states",
+   "Short walk from parking"
+  ],
+  "hours": "Sunrise to just past sunset",
+  "cost": "Free",
+  "website": "https://www.co.pickens.sc.us/departments/parks,_recreation,___tourism/sassafras_mountain_overlook.php",
+  "phone": null,
+  "best_time": "Clear fall or winter days; sunrise",
+  "drive_time_from_north_augusta": "2 h 50 min",
+  "tips": "Road may close in snow or ice. Final approach is a winding mountain road.",
+  "source_urls": [
+   "https://www.co.pickens.sc.us/departments/parks,_recreation,___tourism/sassafras_mountain_overlook.php",
+   "http://discoversouthcarolina.com/articles/enjoy-spectacular-views-from-the-sassafras-mountain-observation-tower"
+  ]
+ },
+ {
+  "name": "Jumping Off Rock Overlook",
+  "town": "Sunset, SC",
+  "address": "448 Horsepasture Rd, Sunset, SC 29685 (Jocassee Gorges, Jim Timmerman NRA)",
+  "lat": 34.99,
+  "lon": -82.94,
+  "category": "Scenic Overlook",
+  "description": "A rocky overlook above Lake Jocassee, reached by the Horsepasture Road in Jocassee Gorges. It offers wide views of the lake and mountains.",
+  "highlights": [
+   "Lake Jocassee view",
+   "Scenic drive on Horsepasture Rd",
+   "Short hike from the road"
+  ],
+  "hours": "Horsepasture Rd is seasonally open: Mar 20\u2013May 10 and Sep 15\u2013Jan 15 per SCDNR map",
+  "cost": "Free",
+  "website": null,
+  "phone": null,
+  "best_time": "Fall color; check road open dates",
+  "drive_time_from_north_augusta": "2 h 40 min",
+  "tips": "Road is gravel and may be gated outside open season. Some Jocassee trails are closed for hurricane damage. Coordinates not independently verified.",
+  "source_urls": [
+   "https://www.dnr.sc.gov/assets/maps/LowResJocasseeMap.pdf",
+   "https://www.lakehartwellcountry.com/scenic-overlooks"
+  ]
+ },
+ {
+  "name": "Dreher Island State Park",
+  "town": "Prosperity, SC",
+  "address": "3677 State Park Rd, Prosperity, SC 29127",
+  "lat": 34.09,
+  "lon": -81.41,
+  "category": "State Park",
+  "description": "A lake-island state park on Lake Murray with trails, fishing and boating. It is a day-use or camping destination.",
+  "highlights": [
+   "Lake Murray shoreline",
+   "Fishing and boat ramps",
+   "Hiking trails",
+   "Camping"
+  ],
+  "hours": "Daily dawn to dusk; office 8 am\u20135 pm",
+  "cost": "$6 adults; $3.75 SC seniors; $3.50 ages 6\u201315; 5 and under free",
+  "website": "https://southcarolinaparks.com/dreher-island",
+  "phone": "803-364-4152",
+  "best_time": "Spring and fall; weekdays",
+  "drive_time_from_north_augusta": "1 h 40 min",
+  "tips": "Swimming is banned in many areas (marina, ramps, docks). Raw coordinates (34.151) looked too far north; replaced with an approximate position, not verified.",
+  "source_urls": [
+   "https://southcarolinaparks.com/dreher-island"
+  ]
+ },
+ {
+  "name": "High Falls State Park",
+  "town": "Jackson, GA",
+  "address": "76 High Falls Park Dr, Jackson, GA 30233",
+  "lat": 33.1775,
+  "lon": -84.0187,
+  "category": "State Park",
+  "description": "A Georgia state park around a series of cascades on the Towaliga River and a lake. It has trails to the falls and the ruins of an old mill town.",
+  "highlights": [
+   "Falls overlook trail",
+   "Lake fishing and paddling",
+   "Mill ruins",
+   "Camping"
+  ],
+  "hours": "Park 7 am\u201310 pm; office 8 am\u20135 pm",
+  "cost": "Georgia ParkPass required; fee not confirmed (~$5)",
+  "website": "https://gastateparks.org/HighFalls",
+  "phone": "478-993-3053",
+  "best_time": "Spring or after rain; fall",
+  "drive_time_from_north_augusta": "2 h 40 min",
+  "tips": "Phone shown truncated on source; 478-993-3053 from memory, verify. Just off I-75 Exit 198.",
+  "source_urls": [
+   "https://gastateparks.org/HighFalls",
+   "https://www.jamarexploresgeorgia.com/blog/high-falls-state-park-guide"
+  ]
+ },
+ {
+  "name": "Okefenokee Swamp",
+  "town": "Folkston, GA",
+  "address": "Suwannee Canal Recreation Area, 2700 Suwannee Canal Rd, Folkston, GA 31537",
+  "lat": 30.738,
+  "lon": -82.142,
+  "category": "Hike/Nature",
+  "description": "A national wildlife refuge covering a huge blackwater swamp. The main entrance has a visitor center, boardwalk, tower and boat tours.",
+  "highlights": [
+   "Boat tours",
+   "Boardwalk and observation tower",
+   "Alligators and birds"
+  ],
+  "hours": "Main entrance hours reduced at times (one notice: Tue\u2013Sun 8\u20134); confirm with refuge",
+  "cost": "Refuge entry fee and tour fees apply; amounts not confirmed",
+  "website": "https://www.fws.gov/refuge/okefenokee",
+  "phone": null,
+  "best_time": "Cool months (Oct\u2013Apr) for wildlife",
+  "drive_time_from_north_augusta": "3 h 50 min",
+  "tips": "Check current hours before the long drive. Street number from memory. Overnight canoe trips need a recreation.gov permit.",
+  "source_urls": [
+   "https://charltoncountyga.us/240/Okefenokee-National-Wildlife-Refuge",
+   "https://www.facebook.com/okefenokeewildliferefuge/posts/planning-a-trip-to-the-okefenokee-this-summer-please-be-aware-that-due-to-budget/1935161259837110"
+  ]
+ },
+ {
+  "name": "Angel Oak Tree",
+  "town": "Johns Island, SC",
+  "address": "3688 Angel Oak Rd, Johns Island, SC 29455",
+  "lat": 32.7176,
+  "lon": -80.0819,
+  "category": "Historic",
+  "description": "A live oak estimated at 300\u2013400 years old, about 65 ft tall, in a City of Charleston park. The branches spread across a wide lawn.",
+  "highlights": [
+   "Giant live oak",
+   "Gift shop with sweetgrass baskets",
+   "Picnic area"
+  ],
+  "hours": "Mon\u2013Sat 9 am\u20135 pm; Sun 1\u20135 pm",
+  "cost": "Free",
+  "website": "https://www.charleston-sc.gov/Facilities/Facility/Details/Angel-Oak-Park-7",
+  "phone": "843-559-3496",
+  "best_time": "Morning for fewer crowds",
+  "drive_time_from_north_augusta": "2 h 15 min",
+  "tips": "Short visit; pair with Folly Beach or Charleston.",
+  "source_urls": [
+   "https://charleston-sc.gov/Facilities/Facility/Details/Angel-Oak-Park-7",
+   "https://maps.roadtrippers.com/us/johns-island-sc/nature/angel-oak-park"
+  ]
+ },
+ {
+  "name": "Beaufort waterfront",
+  "town": "Beaufort, SC",
+  "address": "Henry C. Chambers Waterfront Park, 103 Charles St, Beaufort, SC 29902",
+  "lat": 32.4325,
+  "lon": -80.6725,
+  "category": "Historic",
+  "description": "A city park on the Beaufort River in the historic downtown, flanked by shops and restaurants. It is the departure point for several tours.",
+  "highlights": [
+   "Waterfront swings and walk",
+   "Historic downtown",
+   "Shops and restaurants"
+  ],
+  "hours": "Open daily (park hours not confirmed)",
+  "cost": "Free",
+  "website": "https://www.cityofbeaufort.org",
+  "phone": null,
+  "best_time": "Spring and fall; evenings",
+  "drive_time_from_north_augusta": "2 h 10 min",
+  "tips": "Downtown parking mostly free or metered; walkable. Website is the city's home page.",
+  "source_urls": [
+   "https://www.nps.gov/places/henry-c-chambers-waterfront-park.htm",
+   "https://www.beaufort.com/henry-c-chambers-waterfront-park/"
+  ]
+ },
+ {
+  "name": "Congaree National Park",
+  "town": "Hopkins, SC",
+  "address": "100 National Park Rd, Hopkins, SC 29061 (Harry Hampton Visitor Center)",
+  "lat": 33.7918,
+  "lon": -80.7819,
+  "category": "Hike/Nature",
+  "description": "The largest old-growth bottomland hardwood forest in the US, with an elevated boardwalk through the floodplain. The 2.6-mile boardwalk loop is the main hike.",
+  "highlights": [
+   "2.6 mi Boardwalk Loop",
+   "Champion trees",
+   "Kayaking Cedar Creek"
+  ],
+  "hours": "Park open daily; visitor center hours not confirmed",
+  "cost": "Free; no entrance pass needed",
+  "website": "https://www.nps.gov/cong",
+  "phone": "803-776-4396",
+  "best_time": "Spring/fall; mosquitoes are heavy in summer",
+  "drive_time_from_north_augusta": "1 h 25 min",
+  "tips": "Check water-level conditions; the boardwalk can flood. Raw coords were about 4 mi off; corrected to the visitor center.",
+  "source_urls": [
+   "https://www.nps.gov/cong/planyourvisit/fees.htm",
+   "https://www.nps.gov/cong/index.htm"
+  ]
+ },
+ {
+  "name": "Falls Park on the Reedy",
+  "town": "Greenville, SC",
+  "address": "601 S Main St, Greenville, SC 29601",
+  "lat": 34.8448,
+  "lon": -82.4016,
+  "category": "Hike/Nature",
+  "description": "A downtown Greenville park around the Reedy River Falls and the curved Liberty Bridge. It has gardens and walking paths close to Main Street.",
+  "highlights": [
+   "Reedy River Falls",
+   "Liberty Bridge",
+   "Gardens and Main St dining"
+  ],
+  "hours": "6 am\u2013midnight daily (one source says 6 am\u201310 pm)",
+  "cost": "Free entry; parking garage fees apply",
+  "website": "https://www.greenvillesc.gov/",
+  "phone": "864-467-4355",
+  "best_time": "Spring flowers; evenings",
+  "drive_time_from_north_augusta": "2 h 5 min",
+  "tips": "Phone is from memory, verify. Free street parking is limited on weekends.",
+  "source_urls": [
+   "https://greenvillelocaltoday.com/falls-park-on-the-reedy/",
+   "https://exa.ai/library/place/h6jgkps3q1b"
+  ]
+ },
+ {
+  "name": "Folly Beach",
+  "town": "Folly Beach, SC",
+  "address": "Folly Beach Pier, 101 E Arctic Ave, Folly Beach, SC 29439",
+  "lat": 32.6555,
+  "lon": -79.9393,
+  "category": "Beach/Coast",
+  "description": "A barrier-island beach near Charleston with a 1,000+ ft fishing pier operated by Charleston County Parks. It has restaurants and shops nearby.",
+  "highlights": [
+   "Beach walking",
+   "Folly Beach Pier",
+   "Surf shops and dining",
+   "Edge of America views"
+  ],
+  "hours": "Pier open daily; hours vary by season",
+  "cost": "Pier walk-on free; entrance-lot parking and fishing pass extra",
+  "website": "https://www.ccprc.com/1455/Folly-Beach-Pier",
+  "phone": "843-762-9516",
+  "best_time": "Late spring and early fall; early morning",
+  "drive_time_from_north_augusta": "2 h 25 min",
+  "tips": "Summer weekends fill up; arrive early. Website URL is likely, not verified.",
+  "source_urls": [
+   "https://visitfolly.com/directory/edwin-s-taylor-folly-beach-fishing-pier/",
+   "https://www.charlestoncvb.com/plan-your-trip/tours-attractions~204/aquariums-parks~1145/folly-beach-pier~5751.html"
+  ]
+ }
+]

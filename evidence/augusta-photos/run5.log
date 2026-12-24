@@ -1,0 +1,985 @@
+OpenAI Codex v0.164.0
+--------
+workdir: /Users/sol/tripmap
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2a4ce-ffc9-7d33-98e0-777256ba0ea0
+--------
+user
+Read evidence/augusta-photos/TASK5.md and do it fully. You are Athena.
+codex
+I’ll read the task instructions and inspect the supporting evidence, then carry out the requested work and verify the result.
+exec
+/bin/zsh -lc 'cat evidence/augusta-photos/TASK5.md' in /Users/sol/tripmap
+ succeeded in 0ms:
+TASK: Athena, inspect index.html This week rendering. Ensure the approved Southbound event photo actually displays. If missing rendering, make minimal addition in index.html using existing place image styles, event image and source credit, no placeholders, broken images hide, preserve fixed row alignment/typography. No changes to data or git index; existing staged data and unrelated dirty work MUST stay intact. Rebuild Southeast_Trip_Map.html via add_stop.rebuild_single if needed. Work from /Users/sol/tripmap. Own those two files and evidence/augusta-photos/qa5/ only. Provide repeatable headless Chrome test evidence/augusta-photos/qa5/check.mjs taking URL argument for local or live, checking actual displayed/decoded 5 approved place images and Southbound on This week via phone viewport, screenshot of Southbound. Use disposable profile isolated ports, no real Tesla calls, no push/commit, no secrets or messages. Test locally. unset PYTHONPATH. Return results and paths.
+exec
+/bin/zsh -lc 'ls evidence/augusta-photos' in /Users/sol/tripmap
+ succeeded in 0ms:
+TASK3.md
+TASK4.md
+TASK5.md
+beaufort-waterfront.jpg
+before4
+bell-mountain.jpg
+check4.py
+collect.py
+congaree-national-park.jpg
+contact.jpg
+jumping-off-rock-overlook.jpg
+manifest.json
+phinizy-swamp-nature-park.jpg
+run.log
+run4.log
+run5.log
+southbound-smokehouse-preview.jpg
+verify.py
+
+exec
+/bin/zsh -lc 'git status --short' in /Users/sol/tripmap
+exec
+/bin/zsh -lc "rg -n -i 'this week|southbound|place-image|place.image|rebuild_single' index.html add_stop.py" in /Users/sol/tripmap
+ succeeded in 0ms:
+add_stop.py:46:def rebuild_single():
+add_stop.py:86:    save(src, m, keep); rebuild_single()
+add_stop.py:125:    save(src, m, stops); rebuild_single()
+add_stop.py:157:    save(src, m, stops); rebuild_single()
+index.html:195:/* this week */
+index.html:296:      <button class="tab" id="tabWeek" role="tab" aria-selected="false" type="button">This week</button>
+index.html:330:  <section id="wside" class="wk" aria-label="This week">
+index.html:331:    <h2 class="wh" id="wkRange">This week</h2>
+index.html:641:/* one selection at a time: a stop (selectedId) or a This week event (extSel = its clear callback). sp={num,sq,color,name,sub,cat,note,chips,dir,share,detail,clear?} */
+index.html:953:  if(!shown.length) h='<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><b>'+(tKey==='20mi'?'Nothing found within 20 miles this week':tKey==='45min'?'Nothing found within 45 minutes this week':'Nothing found this week')+'</b>Try another filter, or check back after Monday’s scan.</div>';
+index.html:971:    detail:t.buildDetail({back:'This week',sq:1,num:nums[e.id]||'',name:e.title,sub:where(e),cat:e.category,acts:acts,
+index.html:995:  document.getElementById('wkRange').textContent='This week';
+index.html:1004:  var sum='Scanned '+scanned+' sources on '+ds+': '+n.ev+' with events, '+n.none+' nothing this week, '+n.down+' unreachable'+(n.skip?' (+'+n.skip+' skipped)':'');
+index.html:1007:    var k=kind(s), res=k==='ev'?s.events_found+' event'+(s.events_found===1?'':'s'):k==='none'?'nothing this week':k==='skip'?'skipped: '+(s.reason||'not scanned'):'unreachable';
+index.html:1010:  var order=[['ev','With events'],['none','Nothing this week'],['down','Unreachable'],['skip','Skipped']], h='';
+
+ succeeded in 0ms:
+M  Southeast_Trip_Map.html
+ M events/event_images.py
+ M events/images_cache.json
+ M events/images_contact.jpg
+MM events/this_week.js
+MM events/this_week.json
+ M handoff/Athena.md
+A  photos/beaufort-waterfront.jpg
+A  photos/bell-mountain.jpg
+A  photos/congaree-national-park.jpg
+A  photos/jumping-off-rock-overlook.jpg
+A  photos/phinizy-swamp-nature-park.jpg
+ M shots/apple_desktop.png
+ M shots/apple_phone_cards.png
+ M shots/apple_phone_full.png
+ M shots/apple_phone_peek.png
+ M shots/detail_brick.png
+ M shots/detail_desktop.png
+ M shots/live_places_detail_half.png
+ M shots/mapkit_desktop.png
+ M shots/select_desktop.png
+ M shots/select_details.png
+ M shots/select_peek.png
+ M shots/week_phone.png
+M  stops.js
+?? events/TASK2.md
+?? evidence/augusta-photos/
+?? evidence/codex/event_images2.log
+?? handoff/Max.md
+
+exec
+/bin/zsh -lc "sed -n '35,65p' add_stop.py" in /Users/sol/tripmap
+exec
+/bin/zsh -lc 'cat evidence/augusta-photos/manifest.json' in /Users/sol/tripmap
+exec
+/bin/zsh -lc 'cat evidence/augusta-photos/check4.py' in /Users/sol/tripmap
+exec
+/bin/zsh -lc "sed -n '170,230p;900,985p' index.html" in /Users/sol/tripmap
+ succeeded in 0ms:
+    if not m: die('could not find STOPS array in stops.js')
+    h = re.search(r'const HOME = \{[^}]*\};', src)
+    hm = re.search(r"lat:\s*([\d.\-]+),\s*lon:\s*([\d.\-]+)", h.group(0))
+    return src, m, json.loads(m.group(1)), (float(hm.group(1)), float(hm.group(2)))
+
+
+def save(src, m, stops):
+    out = src[:m.start(1)] + json.dumps(stops, indent=2, ensure_ascii=False) + src[m.end(1):]
+    open(STOPS_JS, 'w', encoding='utf-8').write(out)
+
+
+def rebuild_single():
+    idx = open(INDEX, encoding='utf-8').read()
+    tag = '<script src="stops.js"></script>'
+    if tag not in idx: die('index.html has no stops.js script tag')
+    js = open(STOPS_JS, encoding='utf-8').read().replace('</script', '<\\/script')
+    open(SINGLE, 'w', encoding='utf-8').write(idx.replace(tag, '<script>\n' + js + '\n</script>'))
+
+
+def fetch(url):
+    def curl(): return json.loads(subprocess.check_output(['curl', '-s', '-m', '30', url]))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'tripmap/1.0'}), timeout=30) as r:
+            return json.load(r)
+    except ssl.SSLError:
+        return curl()
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, ssl.SSLError): return curl()
+        raise
+
+
+
+ succeeded in 0ms:
+[
+  {
+    "file": "congaree-national-park.jpg",
+    "name": "Congaree National Park",
+    "id": "congaree-national-park",
+    "author": "Fredlyfish4",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Congaree_boardwalk.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Congaree_boardwalk.JPG/1280px-Congaree_boardwalk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "beaufort-waterfront.jpg",
+    "name": "Beaufort waterfront",
+    "id": "beaufort-waterfront",
+    "author": "Cdamgen",
+    "license": "Public domain",
+    "license_url": null,
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Beaufort.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Downtown_Beaufort.JPG/1280px-Downtown_Beaufort.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "phinizy-swamp-nature-park.jpg",
+    "name": "Phinizy Swamp Nature Park",
+    "id": "phinizy-swamp-nature-park",
+    "author": "Ospr3yy",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Constructed_Wetland_Trail,_Phinizy_Swamp_Nature_Park.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Constructed_Wetland_Trail%2C_Phinizy_Swamp_Nature_Park.jpg/1280px-Constructed_Wetland_Trail%2C_Phinizy_Swamp_Nature_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "bell-mountain.jpg",
+    "name": "Bell Mountain",
+    "id": "bell-mountain",
+    "author": "Thomson200",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bell_Mountain_viewed_from_Brasstown_Bald,_September_2015.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Bell_Mountain_viewed_from_Brasstown_Bald%2C_September_2015.jpg/1280px-Bell_Mountain_viewed_from_Brasstown_Bald%2C_September_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "jumping-off-rock-overlook.jpg",
+    "name": "Jumping Off Rock Overlook",
+    "id": "jumping-off-rock-overlook",
+    "author": "MMLewis0001",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_picture_I_took_at_Jumping_Off_Rock,_SC.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_picture_I_took_at_Jumping_Off_Rock%2C_SC.jpg/1280px-A_picture_I_took_at_Jumping_Off_Rock%2C_SC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "southbound-smokehouse-preview.jpg",
+    "name": "Southbound Smokehouse",
+    "venue": "Southbound Smokehouse",
+    "author": "Southbound Smokehouse (photographer not specified)",
+    "license": "Not specified; official-site hotlink only; local copy for preview",
+    "source_url": "https://southboundsmokehouse.com/",
+    "image_url": "https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original"
+  }
+]
+
+ succeeded in 0ms:
+#!/usr/bin/env python3
+"""Check the approved photo-only edits against the pre-task snapshots."""
+import io, json, re, subprocess
+from pathlib import Path
+from PIL import Image
+
+root = Path(__file__).resolve().parents[2]
+evidence = root / 'evidence/augusta-photos'
+before = evidence / 'before4'
+manifest = json.loads((evidence / 'manifest.json').read_text())
+
+def stops(path):
+    text = path.read_text()
+    return json.loads(re.search(r'const STOPS = (\[.*?\n\]);', text, re.S).group(1))
+
+def events(path):
+    text = path.read_text()
+    if path.suffix == '.js':
+        assert text.startswith('const EVENTS=') and text.rstrip().endswith(';')
+        text = text[len('const EVENTS='):].rstrip()[:-1]
+    return json.loads(text)
+
+old, new = stops(before / 'stops.js'), stops(root / 'stops.js')
+assert len(old) == len(new)
+items = {x['id']: x for x in manifest if 'id' in x}
+assert len(items) == 5
+changed = set()
+for a, b in zip(old, new):
+    assert a['id'] == b['id']
+    if a['id'] in items:
+        item = items[a['id']]
+        assert a['name'] == item['name'] and not a.get('photo') and not a.get('photo_credit')
+        credit = {k: item[k] for k in ('author', 'license', 'source_url')}
+        if item.get('license_url'): credit['license_url'] = item['license_url']
+        credit['modifications'] = item['modifications']
+        assert b['photo'] == 'photos/' + item['file'] and b['photo_credit'] == credit
+        image = root / b['photo']
+        assert image.read_bytes() == (evidence / item['file']).read_bytes()
+        with Image.open(image) as im:
+            im.load()
+            print(f"OK {a['id']}: {im.size}, decoded and matches approved file")
+        b = dict(b, photo=a.get('photo'), photo_credit=a.get('photo_credit'))
+        changed.add(a['id'])
+    assert a == b, a['id']
+assert changed == set(items)
+# Outside the array, stops.js must be byte-identical.
+pattern = r'const STOPS = \[.*?\n\];'
+assert re.sub(pattern, 'STOPS', (before/'stops.js').read_text(), flags=re.S) == re.sub(pattern, 'STOPS', (root/'stops.js').read_text(), flags=re.S)
+item = next(x for x in manifest if x.get('venue'))
+for name in ('this_week.json', 'this_week.js'):
+    old, new = events(before/'events'/name), events(root/'events'/name)
+    assert len(old['events']) == len(new['events'])
+    count = 0
+    for a,b in zip(old['events'], new['events']):
+        if a['id'] == '4f057330d7':
+            assert a['venue'] == item['venue'] and a['venue_city'] == 'North Augusta' and a['venue_state'] == 'SC' and 'Riverside' in a['title']
+            assert not a.get('image') and not a.get('image_credit')
+            assert b['image'] == item['image_url']
+            assert b['image_credit'] == {'source':'venue site', 'source_url':item['source_url'], 'license':item['license'], 'author':item['author']}
+            b['image'], b['image_credit'] = a['image'], a['image_credit']
+            count += 1
+        assert a == b, a['id']
+    assert count == 1
+    old['events'] = new['events']
+    assert old == new
+    print(f'OK {name}: only Riverside event image and credit changed')
+assert events(root/'events/this_week.json') == events(root/'events/this_week.js')
+index = (root/'index.html').read_text()
+js = (root/'stops.js').read_text().replace('</script', '<\\/script')
+assert (root/'Southeast_Trip_Map.html').read_text() == index.replace('<script src="stops.js"></script>', '<script>\n'+js+'\n</script>')
+print('OK single-file map matches rebuild_single output')
+url = item['image_url']
+raw = subprocess.check_output(['curl','-fLsS','--max-time','30',url])
+with Image.open(io.BytesIO(raw)) as im:
+    im.load()
+    print(f'OK Southbound official hotlink loads and decodes: {im.size}')
+page = subprocess.check_output(['curl','-fLsS','--max-time','30',item['source_url']], text=True)
+fragment = page.split(url.replace('https:', ''), 1)[1][:1000]
+assert 'north-augusta-riverside-village' in fragment
+print('OK official slideshow links the image to the North Augusta Riverside branch')
+print('PASS: approved changes only; existing stop and event data preserved')
+
+ succeeded in 0ms:
+.empty{text-align:center;color:var(--muted);padding:32px 16px}
+footer{font-size:13px;color:var(--muted);text-align:center;padding:8px 8px 16px}
+/* pins */
+.pin,.evpin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.55);background:var(--c);color:#fff;font:700 12px/1 var(--sans);text-shadow:0 1px 1px rgba(0,0,0,.3);border-radius:50%;font-variant-numeric:tabular-nums}
+.evpin{border-radius:8px}
+.pin.visited{opacity:.5}
+.pin.sel,.evpin.sel{box-shadow:0 0 0 4px var(--accent),0 0 0 7px rgba(10,132,255,.35),0 3px 10px rgba(0,0,0,.65);font-size:15px}
+.pin.inroute{box-shadow:0 0 0 3px #30d158,0 1px 4px rgba(0,0,0,.5)}
+.home{width:100%;height:100%;border-radius:50%;background:#fff;color:#0071e3;box-shadow:0 1px 5px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.home .ic{width:16px;height:16px;margin:0}
+/* plan bar */
+.addroute{display:none;align-items:center;gap:8px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
+.addroute input{width:22px;height:22px;accent-color:var(--accent)}
+body.plan .addroute{display:flex}
+article.inroute{box-shadow:0 0 0 2px var(--accent)}
+#planbar{display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:3000;background:var(--glass-hi);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:var(--ink);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:20px;max-height:45vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+body.plan #planbar{display:block}
+#planbar .prow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#planbar .cnt{font-weight:600;margin-right:auto}
+#planbar .btn{border:0;cursor:pointer}
+#planbar .btn.clear{background:var(--fill);color:var(--ink)}
+#planbar .btn[disabled]{opacity:.4;pointer-events:none}
+#planbar .note{font-size:13px;margin:8px 0 0;line-height:1.4}
+#planbar .note.warn{color:#ffd60a}
+#planbar ol{margin:6px 0 0;padding-left:22px;font-size:15px}
+/* this week */
+#wside{display:none}
+body.tab-week #wside{display:block} body.tab-week #side{display:none}
+.wk h2.wh{font-size:22px;font-weight:700;margin:4px 4px 2px}
+.wk .upd{font-size:13px;color:var(--muted);margin:0 4px 12px}
+.wk .controls{margin-bottom:4px}
+.dayh{position:sticky;top:0;z-index:2;margin:0 -12px;padding:12px 16px 6px;display:flex;justify-content:space-between;align-items:baseline;background:rgba(40,40,43,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.dayh.today{color:var(--accent-l)}
+.dayh small{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}
+article.ev{margin:8px 0;padding:14px}
+.ev h3{font-size:17px;font-weight:600;line-height:1.3;margin:0;overflow-wrap:break-word}
+.evlink{flex:none;width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--accent-l);display:flex;align-items:center;justify-content:center}
+.evlink svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ev h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .meta{display:grid;grid-template-columns:64px 84px minmax(0,1fr);gap:6px;align-items:center;margin-top:10px;height:26px}
+.ev .meta>*{min-width:0;overflow:hidden;text-overflow:ellipsis;justify-content:flex-start}
+.ev .meta .dash{color:var(--muted);font-size:13px;padding-left:10px}
+.ev .badge.drive{background:var(--fill);color:#e5e5ea;padding:3px 8px}
+.ev .badge.drive .ic{margin-right:4px;width:14px;height:14px;flex:none}
+.ev .chips{display:flex;gap:6px;margin-top:8px;height:26px;overflow:hidden}
+.badge.time{background:var(--fill);color:#e5e5ea;justify-content:center}
+.badge.cd{background:none;padding-left:2px;color:var(--muted);font-weight:500;display:flex;white-space:nowrap}
+.badge.cd i{width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;flex:none}
+.wk .empty{padding:40px 24px}
+.wk .empty svg{width:34px;height:34px;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.wk .empty b{display:block;color:var(--ink);font-size:17px;font-weight:600;margin-bottom:4px}
+.srcs{font-size:13px;margin-top:24px;padding-top:0;opacity:.75}
+.srcs>summary{cursor:pointer;font-weight:500;color:var(--muted);list-style:none;min-height:44px;display:flex;align-items:center;justify-content:center}.srcs>summary::-webkit-details-marker{display:none}
+.srcs ul{list-style:none;margin:6px 0 0;padding:0}.srcs li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;justify-content:space-between;align-items:baseline}
+.srcs li .nm{min-width:0}.srcs li .res{color:var(--muted);text-align:right;flex:none;max-width:55%}.srcs li.hasev .res{color:var(--green);font-weight:600}
+.srcs h4{margin:12px 0 2px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+/* place / event detail view (inside the sheet scroller) */
+#detail{display:none;padding:0 4px}
+#sheet.detail #detail{display:block}
+#sheet.detail :is(.stitle,.search,.tabs,.menus,.selcard,.actions,#exportBox,#side,#wside){display:none!important}
+  document.getElementById('zoomIn').addEventListener('click',function(){ if(map) map.zoomBy(1); });
+  document.getElementById('zoomOut').addEventListener('click',function(){ if(map) map.zoomBy(-1); });
+  engineHooks.push(inset);
+}
+
+/* ---------- go ---------- */
+buildMenus(); sheetInit(); initMap(); render();
+(function(){ var i=document.getElementById('evRange'); if(!i) return; i.value=evRange(); i.addEventListener('change',function(){ var v=parseInt(i.value,10); if(v>0){ localStorage.setItem('tripmap.evRange',String(v)); render(); } }); })(); refreshPlan();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var tm=window.__tm, esc=tm.esc, W=null, wmarkers={}, selId=null, weekOn=false, updTxt='';
+var CC={'live music':'#c0392b','brewery event':'#d68910','market/festival':'#8e44ad','festival':'#8e44ad','theater/concert':'#1e6fa8','comedy':'#16a085','fundraiser':'#2e7d32','other':'#777'};
+var fCat={}, fCity={}, tKey='all', loaded=false, nums={}, cnt=0, byId={};
+var DAY3=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function pd(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+function nice(d){ return d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+function t12(t){ if(!t) return ''; var p=t.split(':'), h=+p[0], m=p[1]; return (h%12||12)+(m==='00'?'':':'+m)+(h<12?' am':' pm'); }
+function su(u){ return /^https?:\/\//i.test(u||'')?u:null; }
+function gm(e){ var d=(e.lat!=null)?e.lat+','+e.lon:encodeURIComponent([e.venue,e.venue_city,'SC/GA'].filter(Boolean).join(' ')); return 'https://www.google.com/maps/dir/?api=1&origin=North+Augusta,+SC&destination='+d+'&travelmode=driving'; }
+function am(e){ var d=(e.lat!=null)?e.lat+','+e.lon:encodeURIComponent([e.venue,e.venue_city].filter(Boolean).join(' ')); return 'https://maps.apple.com/?saddr=North+Augusta,+SC&daddr='+d+'&dirflg=d'; }
+function cityOf(e){ return e.venue_city||null; }
+function miles(e){ if(e.drive_miles!=null) return e.drive_miles; if(e.lat==null) return null; var r=Math.PI/180,a=tm.home.lat*r,b=e.lat*r,dl=(e.lon-tm.home.lon)*r; var x=Math.sin((b-a)/2)*Math.sin((b-a)/2)+Math.cos(a)*Math.cos(b)*Math.sin(dl/2)*Math.sin(dl/2); return 3958.8*2*Math.asin(Math.sqrt(x))*1.25; }
+var TT=[{k:'all',l:'Anywhere',f:function(){return true;}},{k:'20mi',l:'≤ 20 mi',f:function(e){ var m=miles(e); return m!=null&&m<=20; }},{k:'45min',l:'≤ 45 min',f:function(e){ return e.drive_minutes!=null&&e.drive_minutes<=45; }}];
+function vis(e){ var c=cityOf(e); if(fCat[e.category]===false||(c&&fCity[c]===false)) return false; return TT.filter(function(t){return t.k===tKey;})[0].f(e); }
+function when(e){ return e.start_time?t12(e.start_time)+(e.end_time?' – '+t12(e.end_time):''):'Time not listed'; }
+function where(e){ return (e.venue||'Venue not listed')+(e.venue_city?' · '+e.venue_city:''); }
+function evPin(e,on){ return {size:on?[36,36]:[26,26],anchor:on?[18,18]:[13,13],z:on?2000:0,html:'<div class="evpin'+(on?' sel':'')+'" style="--c:'+(CC[e.category]||'#777')+'">'+(nums[e.id]||'')+'</div>'}; }
+function card(e){
+  var c=CC[e.category]||'#777', h='<article class="ev'+(e.id===selId?' sel':'')+'" id="ev-'+esc(e.id)+'" data-id="'+esc(e.id)+'" style="--c:'+c+'">';
+  h+='<div class="head"><span class="num sq">'+(nums[e.id]||'')+'</span><div class="ht"><h3>'+esc(e.title)+'</h3>';
+  h+='<div class="where">'+esc(where(e))+'</div></div>';
+  if(su(e.url)) h+='<a class="evlink" href="'+esc(e.url)+'" target="_blank" rel="noopener" aria-label="Open event page">'+tm.G.link+'</a>';
+  var D='<span class="dash">—</span>', tm_=e.start_time?t12(e.start_time):'', dr=tm.driveBadge(e);
+  h+='</div><div class="meta"><span class="badge time" title="'+esc(when(e))+'">'+(tm_?esc(tm_):D)+'</span><span class="badge cd"><i></i>'+esc((e.category||'other').split('/')[0].replace(/ event$/,''))+'</span>'+(dr||D)+'</div>';
+  var ch=[]; if(e.recurring) ch.push('Recurring'); else if(e.date_inferred) ch.push('Date inferred'); if(e.genre) ch.push(e.genre); if(e.price) ch.push(e.price);
+  if(ch.length) h+='<div class="chips">'+ch.map(function(x){ return '<span class="badge">'+esc(x)+'</span>'; }).join('')+'</div>';
+  return h+'</article>';
+}
+function byTime(a,b){ var x=a.start_time||'99', y=b.start_time||'99'; if(x!==y) return x<y?-1:1; var m=miles(a),n=miles(b); return (m==null?1e9:m)-(n==null?1e9:n); }
+function dayLabel(d,today){ var k=ymd(d); return k===today?'Today':k===ymd(new Date(pd(today).getFullYear(),pd(today).getMonth(),pd(today).getDate()+1))?'Tomorrow':DAY3[d.getDay()]+' '+nice(d); }
+function wrender(){
+  if(!W) return;
+  tm.deselect(); // a re-render invalidates numbers/pins
+  var ws=pd(W.week_start), all=W.events.filter(vis), today=ymd(new Date()), stale=today>W.week_end, h='', shown=[];
+  nums={}; cnt=0; byId={};
+  for(var i=0;i<7;i++){ var d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i), k=ymd(d); if(!stale&&k<today) continue; // past days drop off; an out-of-date scan still shows its whole week
+    var evs=all.filter(function(e){return e.date===k;}).sort(byTime); if(!evs.length) continue;
+    h+='<div class="dayh'+(k===today?' today':'')+'">'+dayLabel(d,today)+'<small>'+evs.length+' event'+(evs.length===1?'':'s')+'</small></div>';
+    h+=evs.map(function(e){ nums[e.id]=++cnt; byId[e.id]=e; shown.push(e); return card(e); }).join(''); }
+  if(!shown.length) h='<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><b>'+(tKey==='20mi'?'Nothing found within 20 miles this week':tKey==='45min'?'Nothing found within 45 minutes this week':'Nothing found this week')+'</b>Try another filter, or check back after Monday’s scan.</div>';
+  document.getElementById('wDays').innerHTML=h;
+  document.getElementById('wkUpd').textContent=nice(pd(W.week_start))+' – '+nice(pd(W.week_end))+' · '+shown.length+' event'+(shown.length===1?'':'s')+updTxt;
+  var wmap=tm.map(); Object.keys(wmarkers).forEach(function(k){ try{ wmarkers[k].destroy(); }catch(x){} }); wmarkers={};
+  if(wmap){
+    shown.forEach(function(e){ if(e.lat==null) return;
+      var m=wmap.marker({ll:[e.lat+(Math.random()-.5)*0.0006,e.lon+(Math.random()-.5)*0.0006],title:e.title,spec:evPin(e,false),onClick:function(){ sel(e.id); }});
+      if(weekOn) m.show(); wmarkers[e.id]=m; }); }
+}
+function longDate(e){ return pd(e.date).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}); }
+function evSpec(e){
+  var c=CC[e.category]||'#777', t=tm, m=miles(e), links=(e.urls&&e.urls.length?e.urls:[{name:e.source_name,url:e.url}]);
+  var acts=[t.act('dir','Directions',t.G.dir,{href:t.dirFor(gm(e),am(e)),pri:1})];
+  if(su(e.url)) acts.push(t.act('web','Tickets / info',t.G.globe,{href:e.url}));
+  acts.push(t.act('share','Share',t.G.share));
+  var flags=[e.recurring?'Recurring event':'',e.date_inferred&&!e.recurring?'Date inferred from the listing — check the link':''].filter(Boolean).join('. ');
+  return {sq:1,num:nums[e.id]||'',color:c,name:e.title,sub:where(e),cat:e.category,chips:'<span class="badge time">'+esc(when(e))+'</span>'+t.driveBadge(e),dir:t.dirFor(gm(e),am(e)),clear:unsel,
+    share:{title:e.title,text:e.title+' — '+where(e)+' · '+longDate(e)+' '+when(e),url:su(e.url)||gm(e)},
+    detail:t.buildDetail({back:'This week',sq:1,num:nums[e.id]||'',name:e.title,sub:where(e),cat:e.category,acts:acts,
+      secs:[['About',t.p(e.description)],['When',t.kv([['Date',longDate(e)],['Time',e.start_time?when(e):null],['Note',flags||null]])],
+        ['Venue',t.kv([['Venue',e.venue],['Performer',e.performer&&e.performer!==e.title?e.performer:null],['Address',e.address],['City',(e.venue_city||'')+(e.venue_state?', '+e.venue_state:'')]])],
+        ['Details',t.kv([['Category',e.category],['Genre',e.genre],['Price',e.price]])],
+        ['Drive from home',t.driveBadge(e)||(m!=null?'<span class="badge drive">≈ '+Math.round(m)+' mi</span>':'')],
+        ['Links',t.links(links)]]})};
+}
+function unsel(){ if(!selId) return; var id=selId, e=byId[id]; selId=null;
+  var o=document.querySelectorAll('.ev.sel'); for(var i=0;i<o.length;i++) o[i].classList.remove('sel');
+  var m=wmarkers[id]; if(m&&e) m.set(evPin(e,false)); }
+function sel(id){
+  var e=byId[id]; if(!e) return; unsel(); selId=id;
+  var el=document.getElementById('ev-'+id); if(el){ el.classList.add('sel'); if(!window.matchMedia('(min-width:700px)').matches) tm.reveal(el); }
+  var m=wmarkers[id], wmap=tm.map(); if(m) { m.set(evPin(e,true)); m.show(); }
+  tm.showSel(evSpec(e));
+
+exec
+/bin/zsh -lc "rg -n -i 'southbound|image|photo' events/this_week.js | head -30" in /Users/sol/tripmap
+ succeeded in 0ms:
+1:const EVENTS={"generated_at": "2026-12-21T07:13:49-05:00", "week_start": "2026-12-21", "week_end": "2026-12-27", "home": {"lat": 33.5018, "lon": -81.9651}, "llm": {"used": false, "note": "model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"}, "events": [{"title": "Board Game Night with Cardboard Castle", "performer": null, "date": "2026-12-21", "start_time": "17:00", "end_time": "21:00", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "We’ve teamed up with Cardboard Castle to bring in games from their local store. Join us for a fun & social way to ease into the week Enjoy 15% off draft beer for steinclub members, f&b workers, first responders, teachers, medical workers, a", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "b406a822e3", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "Sip-2-Stitch", "performer": null, "date": "2026-12-21", "start_time": "17:00", "end_time": "20:00", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "Bring in a project you’ve been working on, grab a beer, & enjoy an evening with friends! View Event →", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "199c0b1e1f", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "Christmas in Hopelands", "performer": null, "date": "2026-12-21", "start_time": "18:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/", "venue": "Hopelands Gardens", "venue_city": "Aiken", "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/"}], "id": "65cb741b30", "image": "photos/events/hopelands-gardens-aiken.jpg", "image_credit": {"source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg", "license": "Public domain", "author": "Savannah River Site", "source": "commons"}}, {"title": "Pints & Putts", "performer": null, "date": "2026-12-21", "start_time": "18:00", "end_time": "21:00", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "All skill levels are welcome for Disc Golf Putting League! Join us in the brew house for random draw doubles(or triples) teams to participate in a round robin play style. There is a $5 buy in with a 100% payout to the winner every night.", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "726e8005bc", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "Sandlapper Singers Presents: Hearth and Home", "performer": null, "date": "2026-12-21", "start_time": "19:00", "end_time": "20:30", "category": "live music", "genre": null, "price": null, "url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489", "venue": "Eastminster Presbyterian Church", "venue_city": "Columbia", "description": "Please join Sandlapper Singers for an uplifting evening of music celebrating the many emotions, joys, and reflections of the holiday season.", "recurring": false, "date_inferred": false, "lat": 34.0081137, "lon": -80.9939824, "source_name": "Eventbrite — Augusta GA music p2", "methods": ["jsonld"], "drive_minutes": 89, "drive_miles": 70.2, "urls": [{"name": "Eventbrite — Augusta GA music p2", "url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489"}], "id": "b4100d36d2", "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198335222%2F2093921430083%2F1%2Foriginal.20261119-173713?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.131&fp-y=0.515&s=4d3c59eeadb6d1ffe7b917768855777e", "image_credit": {"source": "event page", "source_url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489", "license": "Not specified", "author": "Not specified"}}, {"title": "Aiken County Farmers Market", "performer": null, "date": "2026-12-22", "start_time": "07:30", "end_time": null, "category": "market/festival", "genre": "General", "price": null, "url": "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/", "venue": "Aiken County Farmers Market", "venue_city": "Aiken", "description": "@ Listed on the Aiken Historic Register, the Aiken County Farmers Market sells fresh produce including corn, tomatoes, beans, fruit, baked goods, and local meats and cheeses. Goods are displayed on tables built by the farmers and families o", "recurring": false, "date_inferred": false, "lat": 33.5562953, "lon": -81.7085851, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "drive_minutes": 28, "drive_miles": 17.4, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/"}], "id": "d2819fd89c", "image": null, "image_credit": null}, {"title": "On the Imperial Screen: The Polar Express", "performer": "Organization", "date": "2026-12-22", "start_time": "14:00", "end_time": null, "category": "theater/concert", "genre": null, "price": null, "url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/", "venue": "Imperial Theatre", "venue_city": "Augusta", "description": "<p>The Polar Express is on it\\'s way to the North Pole... but first it makes a stop at the Imperial Theatre to bring the Christmas spirit to the CSRA. Free hot chocolate served during the nostalgic \"Hot Chocolate\" scene, a Christmas gift fo", "recurring": false, "date_inferred": false, "lat": 33.4754858, "lon": -81.9644811, "source_name": "Imperial Theatre", "methods": ["jsonld"], "venue_state": "GA", "drive_minutes": 5, "drive_miles": 2.4, "urls": [{"name": "Imperial Theatre", "url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/"}], "id": "c44d2b073e", "image": "https://imperialtheatre.com/wp-content/uploads/2026/11/Screenshot-2026-11-06-160217.png", "image_credit": {"source": "event page", "source_url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/", "license": "Not specified", "author": "Not specified"}}, {"title": "Christmas in Hopelands", "performer": null, "date": "2026-12-22", "start_time": "18:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/", "venue": "Hopelands Gardens", "venue_city": "Aiken", "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/"}], "id": "b6c4f57079", "image": "photos/events/hopelands-gardens-aiken.jpg", "image_credit": {"source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg", "license": "Public domain", "author": "Savannah River Site", "source": "commons"}}, {"title": "Taco Tuesday Neo Soul Session: Ugly Sweater Christmas Edition", "performer": null, "date": "2026-12-22", "start_time": "20:00", "end_time": "23:00", "category": "live music", "genre": null, "price": null, "url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262", "venue": "American Legion Post 215", "venue_city": "Columbia", "description": "Celebrate Christmas with Live R&B, Funk, tacos, games & an Ugly Sweater Contest! Dec. 22, 8–11PM. $10 Entry!", "recurring": false, "date_inferred": false, "lat": 34.036594, "lon": -81.0236582, "source_name": "Eventbrite — Augusta GA music p2", "methods": ["jsonld"], "drive_minutes": 87, "drive_miles": 69.9, "urls": [{"name": "Eventbrite — Augusta GA music p2", "url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262"}], "id": "3bb97ef5f7", "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198586334%2F206547765874%2F1%2Foriginal.20261124-043743?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=140be96a03812bb88a1513fe96b66de0", "image_credit": {"source": "event page", "source_url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262", "license": "Not specified", "author": "Not specified"}}, {"title": "Festival of Trees", "performer": null, "date": "2026-12-23", "start_time": "10:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/", "venue": "The Center for African American History, Art and Culture", "venue_city": "Aiken", "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/"}], "id": "6952879ae2", "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg", "image_credit": {"source": "event page", "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/", "license": "Not specified", "author": "Not specified"}}, {"title": "WINE DOWN WEDNESDAY", "performer": null, "date": "2026-12-23", "start_time": "12:00", "end_time": null, "category": "brewery event", "genre": null, "price": null, "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345", "venue": "The Patio Bar and Grille", "venue_city": "Augusta", "description": "The workday is over, now it’s time to pour up and unwind! Join us every Wednesday at The Patio Bar & Grille for an evening of smooth vibes", "recurring": false, "date_inferred": false, "lat": 33.4465581, "lon": -82.0131552, "source_name": "Eventbrite — Augusta GA music", "methods": ["jsonld"], "drive_minutes": 10, "drive_miles": 5.4, "urls": [{"name": "Eventbrite — Augusta GA music", "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345"}], "id": "332d7cd9ea", "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1186361077%2F3004587359143%2F1%2Foriginal.20260607-214640?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ffcc76b66ef812c97e59e1eea5049099", "image_credit": {"source": "event page", "source_url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345", "license": "Not specified", "author": "Not specified"}}, {"title": "Christmas in Hopelands", "performer": null, "date": "2026-12-23", "start_time": "18:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-23/", "venue": "Hopelands Gardens", "venue_city": "Aiken", "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-23/"}], "id": "ded72ca5eb", "image": "photos/events/hopelands-gardens-aiken.jpg", "image_credit": {"source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg", "license": "Public domain", "author": "Savannah River Site", "source": "commons"}}, {"title": "Live Music: Salt + Marrow Parlor Bar", "performer": null, "date": "2026-12-23", "start_time": "18:00", "end_time": null, "category": "live music", "genre": "Arts & Culture, Live Music", "price": null, "url": "https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-23/", "venue": "Crowne Plaza North Augusta", "venue_city": "North Augusta", "description": "@ Wednesday nights sound a little better at the Salt + Marrow Parlor Bar , located in the first-floor lobby of the Crowne Plaza North Augusta . Join them on Wednesday evenings from 6–9 PM for live jazz, your favorite pour and an evening mad", "recurring": false, "date_inferred": false, "lat": 33.4943487, "lon": -81.9705909, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 2, "drive_miles": 0.6, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-23/"}], "id": "6b0894b84e", "image": null, "image_credit": null}, {"title": "Christmas Trivia Night with Warren", "performer": null, "date": "2026-12-23", "start_time": "18:30", "end_time": "20:30", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "This week’s Trivia is Christmas Trivia Test your knowledge & have a blast every Wednesday at 6:30. Round up your crew, grab a cold beer, & delicious bites from the kitchen! Compete for prizes & bragging rights. Early bird question starts at", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "344d57ff36", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "SAW The Musical The Unauthorized Parody of Saw (South Carolina)", "performer": null, "date": "2026-12-23", "start_time": "19:30", "end_time": "21:30", "category": "theater/concert", "genre": null, "price": null, "url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525", "venue": "Trustus Theatre", "venue_city": "Columbia", "description": "SAW The Musical The Unauthorized Parody of Saw premieres in Columbia, SC for 4 weeks ONLY Dec 17 2026 - Jan 10 2027 - Direct from NY", "recurring": false, "date_inferred": false, "lat": 33.9990976, "lon": -81.04439099999999, "source_name": "Eventbrite — Augusta GA music p2", "methods": ["jsonld"], "drive_minutes": 81, "drive_miles": 66.9, "urls": [{"name": "Eventbrite — Augusta GA music p2", "url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525"}], "id": "77e976b41f", "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F686432419%2F1910693832643%2F1%2Foriginal.20240131-034511?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C45%2C1440%2C720&s=d1af766b2749a0b7afb1dca539cd1ded", "image_credit": {"source": "event page", "source_url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525", "license": "Not specified", "author": "Not specified"}}, {"title": "Live Music at Southbound Smokehouse Riverside", "performer": null, "date": "2026-12-23", "start_time": "21:00", "end_time": null, "category": "live music", "genre": "Arts & Culture, Live Music", "price": null, "url": "https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/", "venue": "Southbound Smokehouse", "venue_city": "North Augusta", "description": "@ Join Southbound Smokehouse, an easy atmosphere riverside restaurant by SRP Park in North Augusta, for a special evening of live music on select nights. Southbound Smokehouse 803.349.9306 View Organizer Website Southboundsmokehouse@gmail.c", "recurring": false, "date_inferred": false, "lat": 33.4859017, "lon": -81.9746431, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "venue_state": "SC", "drive_minutes": 4, "drive_miles": 1.3, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/"}], "id": "4f057330d7", "image": "https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original", "image_credit": {"source": "venue site", "source_url": "https://southboundsmokehouse.com/", "license": "Not specified; official-site hotlink only; local copy for preview", "author": "Southbound Smokehouse (photographer not specified)"}}, {"title": "Aiken County Farmers Market", "performer": null, "date": "2026-12-24", "start_time": "07:30", "end_time": null, "category": "market/festival", "genre": "General", "price": null, "url": "https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-24/", "venue": "Aiken County Farmers Market", "venue_city": "Aiken", "description": "@ Listed on the Aiken Historic Register, the Aiken County Farmers Market sells fresh produce including corn, tomatoes, beans, fruit, baked goods, and local meats and cheeses. Goods are displayed on tables built by the farmers and families o", "recurring": false, "date_inferred": false, "lat": 33.5562953, "lon": -81.7085851, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "drive_minutes": 28, "drive_miles": 17.4, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-24/"}], "id": "9aadc95fed", "image": null, "image_credit": null}, {"title": "Festival of Trees", "performer": null, "date": "2026-12-24", "start_time": "10:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/", "venue": "The Center for African American History, Art and Culture", "venue_city": "Aiken", "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/"}], "id": "333e650034", "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg", "image_credit": {"source": "event page", "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/", "license": "Not specified", "author": "Not specified"}}, {"title": "Sam Waltemyer @ Merrill Gardens at Columbia", "performer": "Sam Waltemyer", "date": "2026-12-24", "start_time": "16:00", "end_time": null, "category": "live music", "genre": null, "price": null, "url": "https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209", "venue": "Merrill Gardens at Columbia", "venue_city": "Columbia", "description": "Private Event", "recurring": false, "date_inferred": false, "lat": 34.0193742, "lon": -81.0294653, "source_name": "Bandsintown · Columbia", "methods": ["jsonld"], "drive_minutes": 85, "drive_miles": 69.6, "urls": [{"name": "Bandsintown · Columbia", "url": "https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209"}], "id": "4812136a5d", "image": null, "image_credit": null}, {"title": "Festival of Trees", "performer": null, "date": "2026-12-25", "start_time": "10:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/", "venue": "The Center for African American History, Art and Culture", "venue_city": "Aiken", "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/"}], "id": "f9630ff1f7", "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg", "image_credit": {"source": "event page", "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/", "license": "Not specified", "author": "Not specified"}}, {"title": "CLOSED ALL DAY FOR CHRISTMAS!", "performer": null, "date": "2026-12-25", "start_time": "12:00", "end_time": "22:00", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "MERRY CHRISTMAS! SEE YOU GUYS TOMORROW! View Event →", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "be9ca6bca3", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "Sam Waltemyer @ Forest Lake Manor", "performer": "Sam Waltemyer", "date": "2026-12-25", "start_time": "14:00", "end_time": null, "category": "live music", "genre": null, "price": null, "url": "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209", "venue": "Forest Lake Manor", "venue_city": "Columbia", "description": "Private Event", "recurring": false, "date_inferred": false, "lat": 34.0217241, "lon": -80.9764442, "source_name": "Bandsintown · Columbia", "methods": ["jsonld"], "drive_minutes": 91, "drive_miles": 71.1, "urls": [{"name": "Bandsintown · Columbia", "url": "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209"}], "id": "1287409eb9", "image": null, "image_credit": null}, {"title": "Aiken County Farmers Market", "performer": null, "date": "2026-12-26", "start_time": "07:30", "end_time": null, "category": "market/festival", "genre": "General", "price": null, "url": "https://tbredcountry.org/event/aiken-county-farmers-market-8/2026-12-26/", "venue": "Aiken County Farmers Market", "venue_city": "Aiken", "description": "@ Listed on the Aiken Historic Register, the Aiken County Farmers Market sells fresh produce including corn, tomatoes, beans, fruit, baked goods, and local meats and cheeses. Goods are displayed on tables built by the farmers and families o", "recurring": false, "date_inferred": false, "lat": 33.5562953, "lon": -81.7085851, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "drive_minutes": 28, "drive_miles": 17.4, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/aiken-county-farmers-market-8/2026-12-26/"}], "id": "a11ae0c5ff", "image": null, "image_credit": null}, {"title": "Festival of Trees", "performer": null, "date": "2026-12-26", "start_time": "10:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/", "venue": "The Center for African American History, Art and Culture", "venue_city": "Aiken", "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/"}], "id": "e42a9dcc48", "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg", "image_credit": {"source": "event page", "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/", "license": "Not specified", "author": "Not specified"}}, {"title": "The Abbey Elmore Band @ Market On Main", "performer": "The Abbey Elmore Band", "date": "2026-12-26", "start_time": "19:30", "end_time": null, "category": "live music", "genre": null, "price": null, "url": "https://www.bandsintown.com/e/109306024-the-abbey-elmore-band-at-market-on-main?came_from=209", "venue": "Market On Main", "venue_city": "Columbia", "description": "The Abbey Elmore Band", "recurring": false, "date_inferred": false, "lat": 34.0031395, "lon": -81.0340806, "source_name": "Bandsintown · Columbia", "methods": ["jsonld"], "drive_minutes": 83, "drive_miles": 67.6, "urls": [{"name": "Bandsintown · Columbia", "url": "https://www.bandsintown.com/e/109306024-the-abbey-elmore-band-at-market-on-main?came_from=209"}], "id": "25e7e8bcf9", "image": null, "image_credit": null}, {"title": "Live Music: Govan’s Sports, Blues, and Soul Food", "performer": null, "date": "2026-12-26", "start_time": "20:00", "end_time": null, "category": "live music", "genre": "Arts & Culture, Live Music", "price": null, "url": "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2026-12-26/", "venue": "Govan’s Sports, Blues, and Soul Food", "venue_city": "Fairfax", "description": "@ Come out to Govan’s Sports, Blues and Soul Food in Fairfax for live music every weekend. Govan’s Sports, Blues, and Soul Food 803-632-6006 View Organizer Website Add to calendar Google Calendar iCalendar Outlook 365 Outlook Live", "recurring": false, "date_inferred": false, "lat": 32.9585379, "lon": -81.2372124, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 91, "drive_miles": 61.4, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2026-12-26/"}], "id": "c7de75f992", "image": null, "image_credit": null}, {"title": "THE LAST STROKE OF THE YEAR An All-Black Affair", "performer": null, "date": "2026-12-26", "start_time": "20:00", "end_time": null, "category": "live music", "genre": null, "price": null, "url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266", "venue": "Ikonz Sportsbar & Grill", "venue_city": "Augusta", "description": "Wear all black for The Last Stroke of the Year. Enjoy paint, sip, live music, comedy, and erotic poetry for an unforgettable night.", "recurring": false, "date_inferred": false, "lat": 33.466777, "lon": -82.06823360000001, "source_name": "Eventbrite — Augusta GA music", "methods": ["jsonld"], "drive_minutes": 15, "drive_miles": 7.8, "urls": [{"name": "Eventbrite — Augusta GA music", "url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266"}], "id": "282a68143a", "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196589928%2F133834028921%2F1%2Foriginal.20261026-123109?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=2ec498498888869fbd5d8d645e35d405", "image_credit": {"source": "event page", "source_url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266", "license": "Not specified", "author": "Not specified"}}, {"title": "Run Club", "performer": null, "date": "2026-12-27", "start_time": "10:30", "end_time": "11:30", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "Join us and Augusta Run Club at the brewery for a morning run or walk! Choose between a 5k route or a 2 mile route. All paces welcome! View Event →", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "81feb8b0da", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "Christmas in Hopelands", "performer": null, "date": "2026-12-27", "start_time": "18:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/christmas-in-hopelands-4/", "venue": "Hopelands Gardens", "venue_city": "Aiken", "description": "@ December 27 – Lights Only | No Shuttle Parking at 135 Dupree Place and 100 Berrie Road. The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23 and 27, 2026 . ", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/christmas-in-hopelands-4/"}], "id": "afb23039df", "image": "https://tbredcountry.org/wp-content/uploads/2026/01/35th-Annual-Christmas-in-Hopelands-2026.jpg", "image_credit": {"source": "event page", "source_url": "https://tbredcountry.org/event/christmas-in-hopelands-4/", "license": "Not specified", "author": "Not specified"}}], "sources": [{"id": "miller", "name": "Miller Theater", "type": "venue", "url": "https://americanarenas.com/venue/miller-theater-ga/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": "Venue site millertheateraugusta.com has no JSON-LD; ticketing mirrors do."}, {"id": "imperial", "name": "Imperial Theatre", "type": "venue", "url": "https://imperialtheatre.com/events/", "status": "ok", "http_code": 200, "events_found": 1, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "aec", "name": "Bell Auditorium / Augusta Entertainment Complex", "type": "venue", "url": "https://augustaentertainmentcomplex.com/events/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": null}, {"id": "srb", "name": "Savannah River Brewing Co", "type": "venue", "url": "https://www.savannahriverbrew.com/events-calendar", "status": "ok", "http_code": 200, "events_found": 6, "dropped_offtopic": 2, "dropped_unplaced": 0, "dropped_far": 0, "method": "text_srb", "via": "curl", "reason": null, "note": null}, {"id": "joes", "name": "Joe's Underground Cafe", "type": "venue", "url": "https://events.augustaarts.com/venues/joes-underground-2/", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "no own calendar; its shows appear via Bandsintown Augusta", "note": "Venue has no site of its own found; Songkick 406; Facebook not scraped."}, {"id": "stillwater", "name": "Stillwater Taproom", "type": "venue", "url": "https://events.augustaarts.com/venues/stillwater-taproom/", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "no own calendar; Songkick venue page tried separately", "note": "Venue has no site of its own found; Songkick 406; Facebook not scraped."}, {"id": "southbound", "name": "Southbound Smokehouse (North Augusta)", "type": "venue", "url": "https://southboundsmokehouse.com/", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "no events page; its shows come via Thoroughbred Country", "note": null}, {"id": "augustacommon", "name": "Augusta Common / City of Augusta events", "type": "aggregator", "url": "https://www.augustaga.gov/3194/Events", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "City of Augusta calendar lists only senior programs, no music", "note": null}, {"id": "cccpac", "name": "Columbia County Performing Arts Center (Evans)", "type": "venue", "url": "https://thecenterofcc.com/events-tickets/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": " | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"}, {"id": "whiskeyalley", "name": "Whiskey Alley (Aiken)", "type": "venue", "url": "https://whiskeyalley.com/events", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "/events has no dated shows", "note": null}, {"id": "aikenarts", "name": "Aiken Center for the Arts", "type": "venue", "url": "https://canvas.aikencenterforthearts.org/calendar", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "calendar is class schedules (JS), not public events", "note": null}, {"id": "koger", "name": "Koger Center for the Arts", "type": "venue", "url": "https://www.kogercenterforthearts.com/shows-events", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "Columbia (~70 mi); page has no structured data and nothing listed this week", "note": "Revisit with an ICS/JSON feed if Koger publishes one."}, {"id": "township", "name": "Township Auditorium", "type": "venue", "url": "https://thetownship.org/events", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": null}, {"id": "senate", "name": "The Senate (Columbia)", "type": "venue", "url": "https://thesenatecolumbia.com/shows/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": null}, {"id": "tinroof", "name": "Tin Roof Columbia", "type": "venue", "url": "https://tinroofcolumbia.com/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": " | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"}, {"id": "newbrookland", "name": "New Brookland Tavern", "type": "venue", "url": "https://www.newbrooklandtavern.com/events", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": "Venue relocated to Five Points (old Cotton Gin); The State (Mar 2026) says it may move again — verify."}, {"id": "visitaugusta", "name": "Visit Augusta events", "type": "aggregator", "url": "https://www.visitaugusta.com/events/concerts-and-live-music/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "browser", "reason": null, "note": null}, {"id": "augustaarts", "name": "Greater Augusta Arts Calendar", "type": "aggregator", "url": "https://events.augustaarts.com/venues/joes-underground-2/", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "Augusta Arts calendar is JS-only and its API has no event dates", "note": null}, {"id": "visitaiken", "name": "Visit Aiken SC events", "type": "aggregator", "url": "https://www.visitaikensc.com/events/", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "same events as Thoroughbred Country (covered)", "note": null}, {"id": "eb_augusta", "name": "Eventbrite — Augusta GA music", "type": "aggregator", "url": "https://www.eventbrite.com/d/ga--augusta/music/", "status": "ok", "http_code": 200, "events_found": 2, "dropped_offtopic": 1, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "eb_augusta2", "name": "Eventbrite — Augusta GA music p2", "type": "aggregator", "url": "https://www.eventbrite.com/d/ga--augusta/music/?page=2", "status": "ok", "http_code": 200, "events_found": 3, "dropped_offtopic": 2, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "eb_northaugusta", "name": "Eventbrite — North Augusta SC events", "type": "aggregator", "url": "https://www.eventbrite.com/d/sc--north-augusta/events/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 1, "dropped_unplaced": 1, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "eb_aiken", "name": "Eventbrite — Aiken SC music", "type": "aggregator", "url": "https://www.eventbrite.com/d/sc--aiken/music/", "status": "ok", "http_code": 200, "events_found": 2, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "eb_columbia", "name": "Eventbrite — Columbia SC music", "type": "aggregator", "url": "https://www.eventbrite.com/d/sc--columbia/music/", "status": "ok", "http_code": 200, "events_found": 3, "dropped_offtopic": 1, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "eb_columbia2", "name": "Eventbrite — Columbia SC music p2", "type": "aggregator", "url": "https://www.eventbrite.com/d/sc--columbia/music/?page=2", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 1, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "steelhands", "name": "Steel Hands Brewing (Cayce)", "type": "venue", "url": "https://steelhandsbrewing.com/cayce/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "browser", "reason": null, "note": "Checked only; not scanned (no bot-wall bypass). | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"}, {"id": "bandsintown", "name": "Bandsintown Augusta", "type": "aggregator", "url": "https://www.bandsintown.com/c/augusta-ga", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "browser", "reason": null, "note": "Checked only; not scanned (no bot-wall bypass)."}, {"id": "songkick", "name": "Songkick Augusta metro", "type": "aggregator", "url": "https://www.songkick.com/metro-areas/17843-us-augusta", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "browser", "reason": null, "note": "Checked only; not scanned (no bot-wall bypass)."}, {"id": "jambase", "name": "JamBase Augusta", "type": "aggregator", "url": "https://www.jambase.com/concerts/us/georgia/concerts-in-augusta-area", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "browser", "reason": null, "note": "Checked only; not scanned (no bot-wall bypass)."}, {"id": "bandsintown_aiken", "name": "Bandsintown · Aiken", "type": "aggregator", "url": "https://www.bandsintown.com/c/aiken-sc", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 2, "dropped_far": 0, "method": "jsonld", "via": "browser", "reason": null, "note": null}, {"id": "bandsintown_columbia", "name": "Bandsintown · Columbia", "type": "aggregator", "url": "https://www.bandsintown.com/c/columbia-sc", "status": "ok", "http_code": 200, "events_found": 3, "dropped_offtopic": 0, "dropped_unplaced": 2, "dropped_far": 0, "method": "jsonld", "via": "browser", "reason": null, "note": null}, {"id": "tbred", "name": "Thoroughbred Country (Aiken area calendar)", "type": "aggregator", "url": "https://tbredcountry.org/events", "status": "ok", "http_code": 200, "events_found": 14, "dropped_offtopic": 10, "dropped_unplaced": 0, "dropped_far": 0, "method": "tec_api", "via": "curl", "reason": null, "note": null}, {"id": "northaugusta_city", "name": "City of North Augusta calendar", "type": "aggregator", "url": "https://www.northaugustasc.gov/government/advanced-components/custom-news-calendar", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 11, "dropped_far": 0, "method": "jsonld", "via": "browser", "reason": null, "note": null}, {"id": "srp", "name": "SRP Park (North Augusta)", "type": "venue", "url": "https://thesrppark.com/events-at-srp-park", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": "Baseball games / races are dropped; concerts, festivals, markets kept"}, {"id": "sacredheart", "name": "Sacred Heart Cultural Center", "type": "venue", "url": "https://sacredheartaugusta.org/events-grid/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": "Candlelight concerts, markets | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"}, {"id": "sk_soulbar", "name": "Soul Bar (Songkick)", "type": "venue", "url": "https://www.songkick.com/venues/103375-soul-bar", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "Songkick venue page does not finish loading headless; Augusta lists cover it", "note": "address approximate (Nominatim has no POI) — pin placed on the Broad St block"}, {"id": "sk_stillwater", "name": "Stillwater Taproom (Songkick)", "type": "venue", "url": "https://www.songkick.com/venues/123735-stillwater-taproom", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "Songkick venue page does not finish loading headless; Augusta lists cover it", "note": null}, {"id": "sk_southbound", "name": "Southbound Smokehouse (Songkick)", "type": "venue", "url": "https://www.songkick.com/venues/4406120-southbound-smokehouse-2", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "Songkick venue page does not finish loading headless; Augusta lists cover it", "note": null}], "dropped_sources": [{"name": "The Country Club Dance Hall & Saloon (Augusta)", "reason": "Yelp lists it CLOSED (2026); site DNS fails"}, {"name": "Sky City (Augusta)", "reason": "Yelp lists CLOSED; skycityaugusta.com 404"}, {"name": "Main Street Public House (Columbia)", "reason": "Yelp lists CLOSED; no events page"}, {"name": "Riverwatch Brewery (Augusta)", "reason": "Augusta location closed (Post & Courier); site returns 526"}, {"name": "Aiken Brewing Company", "reason": "Closed 2023 (Aiken Standard); site 523"}, {"name": "Aiken Live / Discover Aiken series", "reason": "Covered via Visit Aiken events"}, {"name": "Famously Hot / Columbia tourism calendar", "reason": "famouslyhot.com/events 404; no working URL found"}, {"name": "Augusta Chronicle events", "reason": "paywalled (HTTP 402)"}, {"name": "Metro Spirit calendar", "reason": "site does not respond"}, {"name": "Jagwire (Augusta University) events", "reason": "/events 404; no public calendar feed found"}, {"name": "The Alley Downtown Taproom (Aiken)", "reason": "site does not respond; its shows are on Visit Aiken / Thoroughbred Country"}, {"name": "Le Chat Noir (Augusta)", "reason": "site does not respond"}, {"name": "Hopelands Gardens concerts (Aiken)", "reason": "seasonal (spring/summer); site does not respond"}, {"name": "Wild Wing Café Augusta", "reason": "location page 404"}, {"name": "Aiken Community Theatre", "reason": "no dated list on site; shows appear via Thoroughbred Country"}]};
+
+exec
+/bin/zsh -lc "which chromium || which google-chrome || which 'Google Chrome'" in /Users/sol/tripmap
+ exited 1 in 0ms:
+chromium not found
+google-chrome not found
+Google Chrome not found
+
+exec
+/bin/zsh -lc 'ls -la | head -40' in /Users/sol/tripmap
+ succeeded in 0ms:
+total 1128
+drwxr-xr-x@  26 sol  staff     832 Dec 22 22:39 .
+drwxr-x---+ 178 sol  staff    5696 Dec 22 22:21 ..
+drwxr-xr-x@  12 sol  staff     384 Dec 23 16:28 .git
+-rw-r--r--@   1 sol  staff      58 Nov 29 16:44 .gitignore
+-rw-r--r--@   1 sol  staff   10780 Dec 22 18:51 README.md
+-rw-r--r--@   1 sol  staff  197144 Dec 23 16:22 Southeast_Trip_Map.html
+-rwxr-xr-x@   1 sol  staff    8293 Dec 22 19:01 add_stop.py
+drwxr-xr-x@   4 sol  staff     128 Dec 22 22:10 design-ref
+drwxr-xr-x@  17 sol  staff     544 Dec 22 22:27 events
+drwxr-xr-x@   4 sol  staff     128 Dec 23 16:18 evidence
+-rw-r--r--@   1 sol  staff    6675 Nov 29 12:25 fetch_photos.py
+drwxr-xr-x@   4 sol  staff     128 Dec 22 22:40 handoff
+-rw-r--r--@   1 sol  staff   87500 Dec 22 22:22 index.html
+-rw-r--r--@   1 sol  staff   27640 Dec 22 21:56 mapkit_live_test.mjs
+-rw-r--r--@   1 sol  staff   10780 Nov 29 11:28 original.html
+drwxr-xr-x@  39 sol  staff    1248 Dec 23 16:22 photos
+-rwxr-xr-x@   1 sol  staff    2664 Dec 22 18:52 publish.sh
+drwxr-xr-x@  33 sol  staff    1056 Dec 22 22:21 shots
+drwxr-xr-x@   4 sol  staff     128 Nov 29 11:41 shots_single
+-rw-r--r--@   1 sol  staff  109657 Dec 23 16:22 stops.js
+-rw-r--r--@   1 sol  staff   16793 Nov 29 11:30 stops_a.json
+-rw-r--r--@   1 sol  staff   19368 Nov 29 11:30 stops_b.json
+-rw-r--r--@   1 sol  staff    7513 Nov 29 11:28 stops_raw.json
+-rw-r--r--@   1 sol  staff    2611 Nov 29 11:32 update_drive_times.py
+-rw-r--r--@   1 sol  staff   35524 Dec 22 22:13 verify.mjs
+-rwxr-xr-x@   1 sol  staff     635 Nov 29 16:43 verify_local.sh
+
+exec
+/bin/zsh -lc 'head -80 verify.mjs' in /Users/sol/tripmap
+exec
+/bin/zsh -lc "rg -n 'photo|img|credit|buildDetail' index.html" in /Users/sol/tripmap
+exec
+/bin/zsh -lc "sed -n '46,60p' add_stop.py" in /Users/sol/tripmap
+ succeeded in 0ms:
+import fs from 'fs';
+const tabs = await (await fetch(`http://127.0.0.1:${process.env.CDP||9333}/json`)).json();
+const t = tabs.find(x=>x.type==='page');
+const ws = new WebSocket(t.webSocketDebuggerUrl);
+await new Promise(r=>ws.onopen=r);
+let id=0; const pend={}; const logs=[];
+ws.onmessage=e=>{const m=JSON.parse(e.data);
+  if(m.id&&pend[m.id]){pend[m.id](m);delete pend[m.id];}
+  if(m.method==='Runtime.exceptionThrown') logs.push('EXC '+JSON.stringify(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text));
+  if(m.method==='Runtime.consoleAPICalled'&&['error','warning'].includes(m.params.type)) logs.push('CONSOLE.'+m.params.type+' '+m.params.args.map(a=>a.value||a.description).join(' '));
+  if(m.method==='Log.entryAdded'&&m.params.entry.level==='error') logs.push('LOG '+m.params.entry.text+' '+(m.params.entry.url||''));
+};
+const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}));});
+const ev=async ex=>{const r=await send('Runtime.evaluate',{expression:ex,returnByValue:true,awaitPromise:true});return r.result.result.value ?? r.result.exceptionDetails;};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+await send('Runtime.enable');await send('Log.enable');await send('Page.enable');
+async function shot(path,w,h,mobile){
+  await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:mobile?2:1,mobile});
+  await sleep(1500);
+  const r=await send('Page.captureScreenshot',{format:'png'});
+  fs.writeFileSync(path,Buffer.from(r.result.data,'base64'));
+}
+const DI=`(()=>{const sh=document.getElementById('sheet'),d=document.getElementById('detail'),v=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';const nn=[...document.querySelectorAll('.num')].filter(v);return {inD:sh.classList.contains('detail'),st:__sheet.state(),nums:nn.length,numTxt:nn.map(n=>n.textContent).join(','),name:(d.querySelector('.dt-name')||{}).textContent,nameSz:d.querySelector('.dt-name')&&getComputedStyle(d.querySelector('.dt-name')).fontSize,nameW:d.querySelector('.dt-name')&&getComputedStyle(d.querySelector('.dt-name')).fontWeight,note:(d.querySelector('.qnote')||{}).textContent||'',arts:[...document.querySelectorAll('article')].filter(v).length,search:v(document.querySelector('.search')),tabs:v(document.querySelector('.tabs')),menus:v(document.getElementById('menus')),sel:v(document.getElementById('selcard')),back:v(d.querySelector('.dt-back')),x:v(d.querySelector('.dt-x')),acts:[...d.querySelectorAll('.act span')].map(x=>x.textContent),secs:[...d.querySelectorAll('.dsec h3')].map(x=>x.textContent),bad:/\bnull\b|undefined|NaN/.test(d.textContent)}})()`;
+const url=process.argv[2];
+await send('Emulation.setDeviceMetricsOverride',{width:1366,height:850,deviceScaleFactor:1,mobile:false});
+await send('Page.navigate',{url}); await sleep(5000);
+console.log('url',url,'articles',await ev('document.querySelectorAll("article").length'));
+console.log('leaflet',await ev('typeof L'),'markers',await ev('document.querySelectorAll(".pin").length'),'tiles',await ev('document.querySelectorAll(".leaflet-tile-loaded").length'));
+// filter click: State Park category chip off then on
+console.log('chip click ->', await ev(`(()=>{const b=[...document.querySelectorAll('#timeMenu .mrow')].find(x=>x.textContent==='Under 1 h').querySelector('input');b.click();return document.querySelectorAll('article').length})()`));
+console.log('search ->', await ev(`(()=>{const q=document.getElementById('q');q.value='falls';q.dispatchEvent(new Event('input'));const n=document.querySelectorAll('article').length;return n})()`));
+await ev(`(()=>{document.getElementById('q').value='';document.getElementById('q').dispatchEvent(new Event('input'));[...document.querySelectorAll('#timeMenu .mrow')][0].querySelector('input').click();})()`);
+console.log('reset articles',await ev('document.querySelectorAll("article").length'));
+// open a card
+console.log('card open ->', await ev(`(()=>{const a=document.querySelectorAll('article')[3];a.click();return [a.className, a.classList.contains('sel')?'selected':'not-selected', document.querySelector('.leaflet-popup')?'popup':'nopopup']})()`));
+await ev(`__tm.deselect()`); await sleep(300);
+// visited
+console.log('visited ->', await ev(`(()=>{const c=document.querySelectorAll('article')[3].querySelector('.vchk');c.click();return [document.querySelectorAll('article')[3].classList.contains('visited'), localStorage.getItem('tripmap.visited.v1')]})()`));
+await ev(`document.querySelectorAll('article')[3].querySelector('.vchk').click()`);
+const kml=await ev('buildKML()'); console.log('KML Placemarks',(kml.match(/<Placemark>/g)||[]).length,'Folders',(kml.match(/<Folder>/g)||[]).length);
+const gpx=await ev('buildGPX()'); console.log('GPX wpt',(gpx.match(/<wpt /g)||[]).length);
+console.log('dl click ->', await ev(`(()=>{document.getElementById('dlKml').click();return 'ok'})()`));
+console.log('sample link', await ev(`document.querySelector('article .btn').href`), await ev(`document.querySelector('article .btn.apple').href`));
+console.log('card photos', await ev('document.querySelectorAll("article .ph img").length'), 'placeholders', await ev('document.querySelectorAll("article .phold").length'));
+// export area
+await ev(`document.getElementById('exportBtn').click()`); console.log('export panel ->', await ev(`(()=>{const d=document.getElementById('exportBox');return [d.tagName, d.hidden, /Google Earth/.test(d.textContent)]})()`));
+// plan a day
+await ev(`document.getElementById('planBtn').click()`);
+console.log('plan bar visible ->', await ev(`getComputedStyle(document.getElementById('planbar')).display`), 'rchk', await ev(`document.querySelectorAll('article .rchk').length`));
+await ev(`document.querySelectorAll('article .rchk')[5].click(); document.querySelectorAll('article .rchk')[1].click(); document.querySelectorAll('article .rchk')[3].click();`);
+console.log('plan count ->', await ev(`document.getElementById('planCount').textContent`), 'stored', await ev(`localStorage.getItem('tripmap.route.v1')`));
+const ru = await ev('routeUrls()'); console.log('route google', ru.google); console.log('route apple', ru.apple);
+console.log(ru.google.includes('waypoints=') && ru.google.includes('destination=') ? 'PLAN OK waypoints=' : 'FAIL no waypoints=');
+await ev(`document.getElementById('aRoute').click()`);
+console.log('apple list items', await ev(`document.querySelectorAll('#planApple li').length`));
+await ev(`document.getElementById('planClear').click()`);
+console.log('after clear', await ev(`document.getElementById('planCount').textContent`));
+await ev(`document.getElementById('planBtn').click()`);
+// ---- Apple redesign checks (Leaflet engine locally)
+{
+  const chk=(n,ok,i='')=>console.log((ok?'ok  ':'FAIL ')+n,i);
+  const nb=await ev(`[...document.querySelectorAll('#list article')].map(a=>a.querySelector('.num').textContent).join(',')`);
+  const N=await ev('document.querySelectorAll("#list article").length');
+  chk('card badges 1..N in order', nb===Array.from({length:N},(_,i)=>i+1).join(','));
+  const pins=JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('.pin')].map(p=>+p.textContent).sort((a,b)=>a-b))`));
+  chk('pin digits == card badges', pins.length===N && pins.every((v,i)=>v===i+1), pins.length+' pins');
+  await ev(`(()=>{const x=document.getElementById('sort');x.value='name';x.dispatchEvent(new Event('change'))})()`);
+  const pair=JSON.parse(await ev(`JSON.stringify((()=>{const a=document.querySelectorAll('#list article')[4];return {id:a.dataset.id,n:a.querySelector('.num').textContent}})())`));
+  chk('renumber after re-sort: card 5 == pin 5', pair.n==='5' && await ev(`[...document.querySelectorAll('.pin')].filter(p=>p.textContent==='5').length===1`));
+  await ev(`(()=>{const x=document.getElementById('sort');x.value='time';x.dispatchEvent(new Event('change'))})()`);
+  chk('brick pond note on card face', await ev(`(()=>{const a=document.getElementById('card-brick-pond-park');const n=a&&a.querySelector('.qnote');return !!n&&/little kiss made this place/.test(n.textContent)&&n.getBoundingClientRect().height>0&&!/little kiss made this place/.test((a.querySelector('.tips')||{textContent:''}).textContent)})()`));
+  chk('name font identical on all cards', await ev(`new Set([...document.querySelectorAll('#list article h2')].map(h=>{const c=getComputedStyle(h);return c.fontSize+c.fontWeight})).size===1`));
+  chk('sheet present with grab handle + 3 snaps', await ev(`!!document.getElementById('grab')&&!!window.__sheet`));
+  chk('search+tabs+menus inside sheet', await ev(`['q','tabPlaces','menus','list'].every(i=>document.getElementById('sheet').contains(document.getElementById(i)))`));
+  await ev(`document.querySelector('#catMenu summary').click()`); await sleep(200);
+  await ev(`[...document.querySelectorAll('#catMenu .mrow')].find(r=>r.textContent.trim()==='Food & Drink').querySelector('input').click()`);
+  chk('category menu filters', await ev(`document.querySelectorAll('#list article').length`)<N && /Category · 6/.test(await ev(`document.querySelector('#catMenu summary').textContent`)), await ev(`document.querySelector('#catMenu summary').textContent`));
+  await ev(`document.querySelector('#catMenu .mrow.all input').click()`);
+  chk('All resets', await ev(`document.querySelectorAll('#list article').length`)===N);
+  await ev(`document.getElementById('legendBtn').click()`);
+
+ succeeded in 0ms:
+148:.ph img,.ph .phold{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2c2c2e}
+247:.dt-ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#2c2c2e}
+527:function creditHtml(s,cls){ var c=s.photo_credit; if(!s.photo||!c||c.license==='own photo') return '';
+530:function photoBlock(s){
+531:  if(s.photo) return '<div class="ph"><img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" loading="lazy" decoding="async">'+creditHtml(s,'cr')+'</div>';
+536:  h+=photoBlock(s);
+619:/* detail view markup for any selectable item: d={back,num,sq,name,sub,cat,note,acts[],photo,secs:[[label,html]]}; empty sections are dropped */
+620:function buildDetail(d){
+625:    d.secs.filter(function(x){ return x[1]; }).map(function(x,i){ return '<section class="dsec"><h3>'+esc(x[0])+'</h3><div class="dbox">'+x[1]+'</div></section>'+(i===0?(d.photo||''):''); }).join('')+'<div class="dend"></div>';
+635:    detail:buildDetail({back:'All places',num:n,name:s.name,sub:(s.town?s.town+' · ':'')+s.category,cat:s.category,note:s.note,acts:acts,
+636:      photo:s.photo?'<figure class="dt-ph"><img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" loading="lazy" decoding="async">'+creditHtml(s,'dcr')+'</figure>':'',
+781:window.__tm={G:G,p:p,ul:ul,kv:kv,links:links,act:act,buildDetail:buildDetail,showSel:showSel,deselect:deselect,dirFor:dirFor,driveBadge:driveBadge,IC:IC,menu:menu,map:function(){return map;},onEngine:function(f){ engineHooks.push(f); },render:render,reveal:reveal,home:HOME,color:function(c){return c;},esc:esc,fmtMin:fmtMin,chip:chip};
+971:    detail:t.buildDetail({back:'This week',sq:1,num:nums[e.id]||'',name:e.title,sub:where(e),cat:e.category,acts:acts,
+
+ succeeded in 0ms:
+def rebuild_single():
+    idx = open(INDEX, encoding='utf-8').read()
+    tag = '<script src="stops.js"></script>'
+    if tag not in idx: die('index.html has no stops.js script tag')
+    js = open(STOPS_JS, encoding='utf-8').read().replace('</script', '<\\/script')
+    open(SINGLE, 'w', encoding='utf-8').write(idx.replace(tag, '<script>\n' + js + '\n</script>'))
+
+
+def fetch(url):
+    def curl(): return json.loads(subprocess.check_output(['curl', '-s', '-m', '30', url]))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'tripmap/1.0'}), timeout=30) as r:
+            return json.load(r)
+    except ssl.SSLError:
+        return curl()
+
+exec
+/bin/zsh -lc 'ls node_modules 2>/dev/null' in /Users/sol/tripmap
+exec
+/bin/zsh -lc "ls '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'" in /Users/sol/tripmap
+ exited 1 in 0ms:
+ succeeded in 0ms:
+/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+exec
+/bin/zsh -lc "python3 -c 'import json; d=json.load(open(\"events/this_week.json\")); print([(e[\"id\"],e[\"title\"],e.get(\"image\"),e.get(\"image_credit\")) for e in d[\"events\"] if \"southbound\" in (e.get(\"venue\") or \"\").lower()])'" in /Users/sol/tripmap
+ succeeded in 0ms:
+[('4f057330d7', 'Live Music at Southbound Smokehouse Riverside', 'https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original', {'source': 'venue site', 'source_url': 'https://southboundsmokehouse.com/', 'license': 'Not specified; official-site hotlink only; local copy for preview', 'author': 'Southbound Smokehouse (photographer not specified)'})]
+
+codex
+The Southbound event already has the approved image and credit in the existing data, but the event card does not render either. I’ll add the image using the place-card styling and check the phone view against the actual decoded images.
+exec
+/bin/zsh -lc "sed -n '140,155p;520,545p;610,628p;985,1000p' index.html" in /Users/sol/tripmap
+ succeeded in 0ms:
+.ht{min-width:0;flex:1}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c,#777);color:#fff;font-size:14px;font-weight:700;line-height:28px;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.3);font-variant-numeric:tabular-nums}
+.num.sq{border-radius:8px}
+.name{font-size:17px;font-weight:600;line-height:1.3;margin:0;overflow-wrap:break-word}
+.town,.where{font-size:15px;line-height:1.35;color:var(--muted);margin-top:2px}
+.qnote{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;background:rgba(255,55,95,.16);border-radius:12px;font-size:15px;font-style:italic;color:#ffc2d0;line-height:1.4}
+.qnote svg{width:16px;height:16px;fill:#ff375f;flex:none;margin-top:3px}
+.ph{position:relative;margin:-16px -16px 12px;border-radius:16px 16px 0 0;overflow:hidden}
+.ph img,.ph .phold{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2c2c2e}
+.ph .cr{font-size:12px;line-height:1.3;color:var(--muted);padding:4px 16px 0;margin:0}
+.ph .cr a{color:inherit}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.badge{font-size:13px;font-weight:600;line-height:1.3;border-radius:999px;padding:3px 10px;background:var(--fill);color:#e5e5ea;white-space:nowrap;display:inline-flex;align-items:center}
+.badge .ic{margin-right:5px}
+.badge.drive{background:var(--tint);color:var(--accent-l)}
+.badge.cat{color:#fff;background:var(--c)}
+  return out;
+}
+
+/* ---------- rendering ---------- */
+function evRange(){ var v=parseInt(localStorage.getItem('tripmap.evRange')||'200',10); return (v>0?v:200); }
+/* charges needed en route for home->stop->home, starting full: ceil(roundTrip/range)-1, min 0 */
+function evCharges(s){ return Math.max(0, Math.ceil((2*s.drive_miles)/evRange())-1); }
+function creditHtml(s,cls){ var c=s.photo_credit; if(!s.photo||!c||c.license==='own photo') return '';
+  var t='© '+esc(c.author||'Unknown')+' · '+esc(c.license||''), u=safeUrl(c.source_url);
+  return '<div class="'+cls+'">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':t)+'</div>'; }
+function photoBlock(s){
+  if(s.photo) return '<div class="ph"><img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" loading="lazy" decoding="async">'+creditHtml(s,'cr')+'</div>';
+  return ''; }
+function card(s){
+  var c=color(s.category), unver=(s.hours==null||s.cost==null);
+  var h='<article id="card-'+esc(s.id)+'" data-id="'+esc(s.id)+'" class="'+(isVisited(s)?'visited ':'')+(inRoute(s.id)?'inroute ':'')+(s.id===selectedId?'sel':'')+'" style="--c:'+c+'">';
+  h+=photoBlock(s);
+  h+='<div class="head"><span class="num">'+(nums[s.id]||'')+'</span><div class="ht"><h2 class="name">'+esc(s.name)+'</h2><div class="town">'+esc(s.town||'')+'</div></div></div>'+noteHtml(s,'qnote');
+  h+='<div class="badges"><span class="badge drive" title="'+(s.drive_source==='osrm'?'Driving time via OSRM':'Rough estimate (OSRM unavailable)')+'">'+IC.car+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':'')+'</span>';
+  if(s.drive_miles!=null){ var ev=evCharges(s); h+='<span class="badge ev" title="Round trip '+Math.round(2*s.drive_miles)+' mi at '+evRange()+' mi per charge, leaving home full">'+IC.bolt+(ev===0?'no charge':ev+' charge'+(ev>1?'s':''))+' · RT '+Math.round(2*s.drive_miles)+' mi</span>'; }
+  h+='<span class="badge cat">'+esc(s.category)+'</span><span class="badge">'+esc(s.state)+'</span>';
+  if(s.drive_source && s.drive_source!=='osrm') h+='<span class="badge est">Estimate</span>';
+  if(unver) h+='<span class="badge warn" title="'+(s.hours==null?'hours ':'')+(s.hours==null&&s.cost==null?'and ':'')+(s.cost==null?'cost ':'')+'not found">'+IC.warn+'Unverified</span>';
+  h+='</div>';
+  if(s.description) h+='<p class="desc">'+esc(s.description)+'</p>';
+  h+='<div class="btns"><a class="btn" href="'+esc(gmaps(s))+'" target="_blank" rel="noopener">Google Maps</a>'+
+function p(t){ return t?'<p class="dp">'+esc(t)+'</p>':''; }
+function ul(a){ return a&&a.length?'<ul class="dul">'+a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>':''; }
+function kv(rows){ rows=rows.filter(function(r){ return r[1]!=null&&r[1]!==''; }); return rows.length?'<dl class="dkv">'+rows.map(function(r){ return '<dt>'+esc(r[0])+'</dt><dd>'+(r[2]?r[1]:esc(r[1]))+'</dd>'; }).join('')+'</dl>':''; }
+function links(a){ a=a.map(function(x){ return {u:safeUrl(x.url),n:x.name}; }).filter(function(x){ return x.u; }); return a.length?'<div class="dlinks">'+a.map(function(x){ return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+G.link+'<span>'+esc(x.n||hostOf(x.u))+'</span></a>'; }).join('')+'</div>':''; }
+function act(kind,label,glyph,o){ o=o||{};
+  var b=o.href?'<a class="circ'+(o.pri?' pri':'')+'" href="'+esc(o.href)+'" target="_blank" rel="noopener" aria-label="'+esc(label)+'">'+glyph+'</a>'
+    :'<button class="circ" type="button" data-act="'+kind+'"'+(o.on==null?'':' aria-pressed="'+!!o.on+'"')+' aria-label="'+esc(label)+'">'+glyph+'</button>';
+  return '<div class="act">'+b+'<span>'+esc(label)+'</span></div>'; }
+function driveBadge(s){ return s.drive_minutes==null?'':'<span class="badge drive">'+IC.car+fmtMin(s.drive_minutes)+(s.drive_miles!=null?' · '+s.drive_miles+' mi':'')+'</span>'; }
+/* detail view markup for any selectable item: d={back,num,sq,name,sub,cat,note,acts[],photo,secs:[[label,html]]}; empty sections are dropped */
+function buildDetail(d){
+  return '<button class="dt-back" type="button">'+G.back+'<span>'+esc(d.back)+'</span></button>'+
+    '<div class="dt-head"><span class="num'+(d.sq?' sq':'')+'">'+esc(d.num)+'</span><div class="ht"><h2 class="dt-name">'+esc(d.name)+'</h2><div class="town"><span class="sc-dot" title="'+esc(d.cat)+'"></span>'+esc(d.sub)+'</div></div><button class="sc-x dt-x" type="button" aria-label="Close">'+G.x+'</button></div>'+
+    (d.note?'<div class="qnote big">'+IC.heart+'<span>'+esc(d.note)+'</span></div>':'')+
+    '<div class="dt-acts">'+d.acts.join('')+'</div>'+
+    d.secs.filter(function(x){ return x[1]; }).map(function(x,i){ return '<section class="dsec"><h3>'+esc(x[0])+'</h3><div class="dbox">'+x[1]+'</div></section>'+(i===0?(d.photo||''):''); }).join('')+'<div class="dend"></div>';
+}
+function stopSpec(s){
+  var w=safeUrl(s.website), on=inRoute(s.id), ev=s.drive_miles!=null?evCharges(s):0, c=color(s.category);
+  tm.showSel(evSpec(e));
+  if(m&&wmap) wmap.flyTo(m.ll(),14);
+}
+document.getElementById('wside').addEventListener('click',function(e){ if(e.target.closest('a')) return; var a=e.target.closest('.ev'); if(a) sel(a.getAttribute('data-id')); });
+function build(){
+  var cats=[],cities=[]; W.events.forEach(function(e){ if(cats.indexOf(e.category)<0) cats.push(e.category); var c=cityOf(e); if(c&&cities.indexOf(c)<0) cities.push(c); }); cities.sort();
+  var wm=document.getElementById('wMenus');
+  tm.menu(wm,{label:'Category',multi:true,items:cats.map(function(c){return {k:c,l:c,dot:CC[c]||'#777'};}),get:function(k){return fCat[k]!==false;},set:function(k,v){fCat[k]=v; wrender();},all:function(){cats.forEach(function(c){fCat[c]=true;}); wrender();}}).el.id='wCatMenu';
+  tm.menu(wm,{label:'City',multi:true,items:cities.map(function(c){return {k:c,l:c};}),get:function(k){return fCity[k]!==false;},set:function(k,v){fCity[k]=v; wrender();},all:function(){cities.forEach(function(c){fCity[c]=true;}); wrender();}}).el.id='wCityMenu';
+  tm.menu(wm,{label:'Near me',multi:false,items:TT.map(function(t){return {k:t.k,l:t.l};}),get:function(k){return tKey===k;},pick:function(k){tKey=k; wrender();},isDefault:function(){return tKey==='all';}}).el.id='wNearMenu';
+  document.getElementById('wkRange').textContent='This week';
+  var g=new Date(W.generated_at); updTxt=' · updated '+(isNaN(g)?W.generated_at:g.toLocaleDateString('en-US',{month:'short',day:'numeric'}));
+  scanReport();
+}
+function scanReport(){
+  var S=W.sources, g=new Date(W.generated_at), ds=isNaN(g)?'':g.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+p='index.html'
+s=open(p).read().replace('article.ev{margin:8px 0;padding:14px}','article.ev{margin:8px 0;padding:14px}\\n.ev .ph{margin:-14px -14px 12px}')
+s=s.replace('loading=\"lazy\" decoding=\"async\">\\'+creditHtml(s,\\'cr\\')','loading=\"lazy\" decoding=\"async\" onerror=\"this.parentNode.hidden=true\">\\'+creditHtml(s,\\'cr\\')',1)
+s=s.replace('window.__tm={G:G,p:p,ul:ul,kv:kv,links:links,act:act,buildDetail:buildDetail,','window.__tm={G:G,p:p,ul:ul,kv:kv,links:links,act:act,buildDetail:buildDetail,photoBlock:photoBlock,')
+s=s.replace(\"  h+='<div class=\\\"head\\\"><span class=\\\"num sq\\\">'+(nums[e.id]||'')\", \"  if(su(e.image)) h+=tm.photoBlock({photo:e.image,photo_credit:e.image_credit,name:e.title});\\n  h+='<div class=\\\"head\\\"><span class=\\\"num sq\\\">'+(nums[e.id]||'')\")
+open(p,'w').write(s)
+PY
+unset PYTHONPATH
+python3 -c 'import add_stop; add_stop.rebuild_single()'" in /Users/sol/tripmap
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "mkdir -p evidence/augusta-photos/qa5
+cat > evidence/augusta-photos/qa5/check.mjs <<'EOF'
+import {spawn} from 'node:child_process';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const url=process.argv[2];
+if("'!url || !/''^https?:'"\\/\\//.test(url)) throw Error('Usage: node check.mjs http(s)://.../index.html');
+const out=path.dirname(fileURLToPath(import.meta.url));
+const profile=await mkdtemp(path.join(os.tmpdir(),'tripmap-qa5-'));
+const chrome=spawn(process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',[
+  '--headless=new','--no-first-run','--no-default-browser-check','--disable-background-networking',
+  '--remote-debugging-port=0',"'`--user-data-dir=${profile}`,'"'about:blank'
+],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ws;
+try {
+  let port;
+  for(let i=0;i<100;i++){try {port=(await readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split('\\n')[0]; break;} catch {await sleep(100);}}
+  if("'!port) throw Error('"'Chrome did not start');
+  const tabs=await (await fetch("'`http://127.0.0.1:${port}/json`)).json();
+  ws=new WebSocket(tabs.find(t=>t.type==='"'page').webSocketDebuggerUrl);
+  await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
+  let id=0; const pending=new Map();
+  ws.onmessage=e=>{const m=JSON.parse(e.data); if(m.id && pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id);}};
+  const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,m=>m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result));ws.send(JSON.stringify({id:n,method,params}));});
+  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails) throw Error(r.exceptionDetails.text);return r.result.value;};
+  await send('Page.enable'); await send('Network.enable');
+  await send('Network.setBlockedURLs',{urls:['*tesla.com/*','*tesla.services/*']});
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await send('Page.navigate',{url});
+  for(let i=0;i<100 && "'!await ev('"'"'!!document.querySelector("#list article")'"');i++) await sleep(100);
+  const ids=['congaree-national-park','beaufort-waterfront','phinizy-swamp-nature-park','bell-mountain','jumping-off-rock-overlook'];
+  async function inspect(selector, expected){
+    const result=await ev("'`(async()=>{const card=document.querySelector(${JSON.stringify(selector)});if(!card)return {error:'"'card missing'};card.scrollIntoView({block:'center'});const img=card.querySelector('.ph img');if("'!img)return {error:'"'image missing'};img.loading='eager';try{await img.decode()}catch(e){return {error:'decode failed',src:img.currentSrc}};const r=img.getBoundingClientRect(),s=getComputedStyle(img);return {src:img.currentSrc,decoded:img.naturalWidth>0&&img.naturalHeight>0,displayed:r.width>0&&r.height>0&&s.display"'!=='"'none'&&s.visibility"'!=='"'hidden'&&"'!img.closest('"'[hidden]'),credit:card.querySelector('.cr')?.innerText||'',width:img.naturalWidth,height:img.naturalHeight}})()"'`);
+    if(!result.decoded || !result.displayed || !result.src.includes(expected) || !result.credit) throw Error(`${selector}: ${JSON.stringify(result)}`);
+    console.log('"'PASS',selector,JSON.stringify(result));
+  }
+  for(const id of ids) await inspect("'`#card-${id}`,`photos/${id}.jpg`);
+  await ev(`document.getElementById('"'tabWeek').click()"'`);
+  for(let i=0;i<100 && !await ev('"'"'!!document.querySelector("#wDays article.ev")'"');i++) await sleep(100);
+  await inspect('#ev-4f057330d7','cdn.spotapps.co/');
+  await sleep(400);
+  const screenshot=await send('Page.captureScreenshot',{format:'png'});
+  const shot=path.join(out,'southbound-phone.png');
+  await writeFile(shot,Buffer.from(screenshot.data,'base64'));
+  console.log('Screenshot:',shot);
+} finally {
+  if(ws) ws.close();
+  chrome.kill();
+  await new Promise(resolve=>{if(chrome.exitCode"'!==null || chrome.signalCode!==null) resolve(); else {chrome.once('"'exit',resolve); setTimeout(resolve,3000).unref();}});
+  await rm(profile,{recursive:true,force:true});
+}
+EOF
+unset PYTHONPATH
+python3 -m http.server 0 --bind 127.0.0.1" in /Users/sol/tripmap
+exec
+/bin/zsh -lc 'unset PYTHONPATH
+node evidence/augusta-photos/qa5/check.mjs http://127.0.0.1:60278/index.html' in /Users/sol/tripmap
+ exited 1 in 10170ms:
+file:///Users/sol/tripmap/evidence/augusta-photos/qa5/check.mjs:20
+  if(!port) throw Error('Chrome did not start');
+                  ^
+
+Error: Chrome did not start
+    at file:///Users/sol/tripmap/evidence/augusta-photos/qa5/check.mjs:20:19
+
+Node.js v26.8.2
+
+exec
+/bin/zsh -lc "'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --no-sandbox --remote-debugging-port=0 --user-data-dir=/tmp/tripmap-chrome-qa5 about:blank" in /Users/sol/tripmap
+ exited 134 in 0ms:
+exec
+/bin/zsh -lc 'ls /tmp/tripmap-chrome-qa5' in /Users/sol/tripmap
+ exited 1 in 0ms:
+ls: /tmp/tripmap-chrome-qa5: No such file or directory
+
+exec
+/bin/zsh -lc "ls -l '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'" in /Users/sol/tripmap
+ succeeded in 0ms:
+-rwxrwxr-x@ 286 sol  admin  349152 Dec 21 14:34 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+exec
+/bin/zsh -lc "env | rg -i 'chrome|browser|playwright'" in /Users/sol/tripmap
+exec
+/bin/zsh -lc "ls /Applications | rg -i 'chrome|chromium'" in /Users/sol/tripmap
+ succeeded in 0ms:
+BROWSERBASE_ADVANCED_STEALTH=false
+BROWSERBASE_PROXIES=true
+BROWSER_INACTIVITY_TIMEOUT=120
+BROWSER_SESSION_TIMEOUT=300
+HERMES_BROWSER_CONTROL_PRINCIPAL=
+HERMES_BROWSER_CONTROL_TRANSPORT_FAMILY=
+PATH=/Users/sol/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/sol/.local/bin:/Users/sol/.local/bin:/Users/sol/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/sol/.codex/tmp/arg0-macos/codex-arg017Bzy8:/Users/sol/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/sol/.local/bin:/Users/sol/.hermes/hermes-agent/.hermes/bin:/Users/sol/.hermes/installs/86f3359d9632fd73/environments/d869df9603d24a8b9a6c7af3e268dd42/venv/bin:/Users/sol/.hermes/hermes-agent/node_modules/.bin:/Users/sol/.hermes/node/bin:/Users/sol/.hermes/node:/Users/sol/.hermes/hermes-agent/venv/bin:/Users/sol/.cargo/bin:/Users/sol/.hermes/tools/python-3.14.7+20260901-darwin-arm64/bin:/Users/sol/.hermes/tools/agent-browser-0.26.0-darwin-arm64/bin:/Users/sol/.hermes/tools/cua-driver-0.21.0-darwin-arm64/CuaDriver.app/Contents/MacOS:/Users/sol/.hermes/tools/ffmpeg-9.0.1-darwin-arm64:/Users/sol/.hermes/tools/npm-12.0.2-darwin-arm64/bin:/Users/sol/.hermes/tools/node-26.7.0-darwin-arm64/bin:/Users/sol/.hermes/tools/ripgrep-15.2.0-darwin-arm64
+
+ succeeded in 0ms:
+Google Chrome.app
+
+exec
+/bin/zsh -lc "rg -n 'Chrome|chrome|CDP' verify_local.sh evidence/augusta-photos/run5.log" in /Users/sol/tripmap
+ succeeded in 0ms:
+verify_local.sh:2:# Run verify.mjs only (no commit/push). Same headless-Chrome setup as publish.sh.
+verify_local.sh:4:PORT=8765; CDP=9333; TMP="${TMPDIR:-/tmp}"
+verify_local.sh:5:CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+verify_local.sh:7:"$CHROME" --headless=new --remote-debugging-port=$CDP --user-data-dir="$TMP/chrome-verify" about:blank >/dev/null 2>&1 & C=$!
+verify_local.sh:9:for _ in $(seq 1 30); do curl -s "http://127.0.0.1:$CDP/json" >/dev/null 2>&1 && break; sleep 1; done
+evidence/augusta-photos/run5.log:19:TASK: Athena, inspect index.html This week rendering. Ensure the approved Southbound event photo actually displays. If missing rendering, make minimal addition in index.html using existing place image styles, event image and source credit, no placeholders, broken images hide, preserve fixed row alignment/typography. No changes to data or git index; existing staged data and unrelated dirty work MUST stay intact. Rebuild Southeast_Trip_Map.html via add_stop.rebuild_single if needed. Work from /Users/sol/tripmap. Own those two files and evidence/augusta-photos/qa5/ only. Provide repeatable headless Chrome test evidence/augusta-photos/qa5/check.mjs taking URL argument for local or live, checking actual displayed/decoded 5 approved place images and Southbound on This week via phone viewport, screenshot of Southbound. Use disposable profile isolated ports, no real Tesla calls, no push/commit, no secrets or messages. Test locally. unset PYTHONPATH. Return results and paths.
+evidence/augusta-photos/run5.log:441:/bin/zsh -lc "which chromium || which google-chrome || which 'Google Chrome'" in /Users/sol/tripmap
+evidence/augusta-photos/run5.log:444:google-chrome not found
+evidence/augusta-photos/run5.log:445:Google Chrome not found
+evidence/augusta-photos/run5.log:486:const tabs = await (await fetch(`http://127.0.0.1:${process.env.CDP||9333}/json`)).json();
+evidence/augusta-photos/run5.log:601:/bin/zsh -lc "ls '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'" in /Users/sol/tripmap
+evidence/augusta-photos/run5.log:604:/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+evidence/augusta-photos/run5.log:719:const chrome=spawn(process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',[
+evidence/augusta-photos/run5.log:728:  if("'!port) throw Error('"'Chrome did not start');
+evidence/augusta-photos/run5.log:758:  chrome.kill();
+evidence/augusta-photos/run5.log:759:  await new Promise(resolve=>{if(chrome.exitCode"'!==null || chrome.signalCode!==null) resolve(); else {chrome.once('"'exit',resolve); setTimeout(resolve,3000).unref();}});
+evidence/augusta-photos/run5.log:770:  if(!port) throw Error('Chrome did not start');
+evidence/augusta-photos/run5.log:773:Error: Chrome did not start
+evidence/augusta-photos/run5.log:779:/bin/zsh -lc "'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --no-sandbox --remote-debugging-port=0 --user-data-dir=/tmp/tripmap-chrome-qa5 about:blank" in /Users/sol/tripmap
+
+codex
+The rendering change is in place and the standalone map has been rebuilt. The first local test is blocked because Chrome exits before opening its debugging port; I’m checking whether another available browser runtime can complete the requested verification.
+exec
+/bin/zsh -lc "file '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'" in /Users/sol/tripmap
+exec
+/bin/zsh -lc 'ls -l "$HOME/Library/Caches/ms-playwright" 2>/dev/null' in /Users/sol/tripmap
+ succeeded in 0ms:
+/Applications/Google Chrome.app/Contents/MacOS/Google Chrome: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]
+/Applications/Google Chrome.app/Contents/MacOS/Google Chrome (for architecture x86_64):	Mach-O 64-bit executable x86_64
+/Applications/Google Chrome.app/Contents/MacOS/Google Chrome (for architecture arm64):	Mach-O 64-bit executable arm64
+
+ succeeded in 0ms:
+total 0
+drwxr-xr-x@ 5 sol  staff  160 Sep 10 17:56 chromium-1234
+drwxr-xr-x@ 5 sol  staff  160 Oct  9 09:39 chromium-1248
+drwxr-xr-x@ 5 sol  staff  160 Sep 10 17:56 chromium_headless_shell-1234
+drwxr-xr-x@ 5 sol  staff  160 Oct  9 09:39 chromium_headless_shell-1248
+drwxr-xr-x@ 6 sol  staff  192 Sep 10 17:56 ffmpeg-1011
+drwxr-xr-x@ 6 sol  staff  192 Oct  9 09:39 ffmpeg-1013
+
+exec
+/bin/zsh -lc 'git diff -- index.html | head -100' in /Users/sol/tripmap
+ succeeded in 0ms:
+diff --git a/index.html b/index.html
+index 3c7ed17..85bfcdc 100644
+--- a/index.html
++++ b/index.html
+@@ -202,6 +202,7 @@ body.tab-week #wside{display:block} body.tab-week #side{display:none}
+ .dayh.today{color:var(--accent-l)}
+ .dayh small{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}
+ article.ev{margin:8px 0;padding:14px}
++.ev .ph{margin:-14px -14px 12px}
+ .ev h3{font-size:17px;font-weight:600;line-height:1.3;margin:0;overflow-wrap:break-word}
+ .evlink{flex:none;width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--accent-l);display:flex;align-items:center;justify-content:center}
+ .evlink svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@@ -528,7 +529,7 @@ function creditHtml(s,cls){ var c=s.photo_credit; if(!s.photo||!c||c.license==='
+   var t='© '+esc(c.author||'Unknown')+' · '+esc(c.license||''), u=safeUrl(c.source_url);
+   return '<div class="'+cls+'">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':t)+'</div>'; }
+ function photoBlock(s){
+-  if(s.photo) return '<div class="ph"><img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" loading="lazy" decoding="async">'+creditHtml(s,'cr')+'</div>';
++  if(s.photo) return '<div class="ph"><img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" loading="lazy" decoding="async" onerror="this.parentNode.hidden=true">'+creditHtml(s,'cr')+'</div>';
+   return ''; }
+ function card(s){
+   var c=color(s.category), unver=(s.hours==null||s.cost==null);
+@@ -778,7 +779,7 @@ document.getElementById('aRoute').addEventListener('click',function(){
+ });
+ window.routeUrls=function(){ var l=routeStops(); return l.length?{google:googleRouteUrl(l),apple:appleRouteUrl(l),ids:l.map(function(s){return s.id;})}:null; };
+ window.setRoute=setRoute;
+-window.__tm={G:G,p:p,ul:ul,kv:kv,links:links,act:act,buildDetail:buildDetail,showSel:showSel,deselect:deselect,dirFor:dirFor,driveBadge:driveBadge,IC:IC,menu:menu,map:function(){return map;},onEngine:function(f){ engineHooks.push(f); },render:render,reveal:reveal,home:HOME,color:function(c){return c;},esc:esc,fmtMin:fmtMin,chip:chip};
++window.__tm={G:G,p:p,ul:ul,kv:kv,links:links,act:act,buildDetail:buildDetail,photoBlock:photoBlock,showSel:showSel,deselect:deselect,dirFor:dirFor,driveBadge:driveBadge,IC:IC,menu:menu,map:function(){return map;},onEngine:function(f){ engineHooks.push(f); },render:render,reveal:reveal,home:HOME,color:function(c){return c;},esc:esc,fmtMin:fmtMin,chip:chip};
+ 
+ /* ---------- export ---------- */
+ function xesc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+@@ -930,6 +931,7 @@ function where(e){ return (e.venue||'Venue not listed')+(e.venue_city?' · '+e.v
+ function evPin(e,on){ return {size:on?[36,36]:[26,26],anchor:on?[18,18]:[13,13],z:on?2000:0,html:'<div class="evpin'+(on?' sel':'')+'" style="--c:'+(CC[e.category]||'#777')+'">'+(nums[e.id]||'')+'</div>'}; }
+ function card(e){
+   var c=CC[e.category]||'#777', h='<article class="ev'+(e.id===selId?' sel':'')+'" id="ev-'+esc(e.id)+'" data-id="'+esc(e.id)+'" style="--c:'+c+'">';
++  if(su(e.image)) h+=tm.photoBlock({photo:e.image,photo_credit:e.image_credit,name:e.title});
+   h+='<div class="head"><span class="num sq">'+(nums[e.id]||'')+'</span><div class="ht"><h3>'+esc(e.title)+'</h3>';
+   h+='<div class="where">'+esc(where(e))+'</div></div>';
+   if(su(e.url)) h+='<a class="evlink" href="'+esc(e.url)+'" target="_blank" rel="noopener" aria-label="Open event page">'+tm.G.link+'</a>';
+
+exec
+/bin/zsh -lc 'node --check evidence/augusta-photos/qa5/check.mjs' in /Users/sol/tripmap
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "find /Applications /Users/sol/.cache /Users/sol/Library/Caches -iname '*chromium*' -o -name 'chrome-headless-shell' 2>/dev/null | head -25" in /Users/sol/tripmap
+exec
+/bin/zsh -lc 'rg --files "$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1248" | rg '"'headless_shell"'$'"'" in /Users/sol/tripmap
+ succeeded in 0ms:
+/Users/sol/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/LICENSE.headless_shell
+
+exec
+/bin/zsh -lc 'ls -la "$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64"' in /Users/sol/tripmap
+ succeeded in 0ms:
+total 416184
+drwxr-xr-x@ 16 sol  staff        512 Oct  9 09:39 .
+drwxr-xr-x@  5 sol  staff        160 Oct  9 09:39 ..
+-rw-r--r--@  1 sol  staff        248 Oct  9 09:39 ABOUT
+-rw-r--r--@  1 sol  staff    2151339 Oct  9 09:39 LICENSE.headless_shell
+-rwxr-xr-x@  1 sol  staff  176747664 Oct  9 09:39 chrome-headless-shell
+-rw-r--r--@  1 sol  staff       3109 Oct  9 09:39 headless_command_resources.pak
+-rw-r--r--@  1 sol  staff     730319 Oct  9 09:39 headless_lib_data.pak
+-rw-r--r--@  1 sol  staff    5020574 Oct  9 09:39 headless_lib_strings.pak
+-rw-r--r--@  1 sol  staff   10822000 Oct  9 09:39 icudtl.dat
+-rwxr-xr-x@  1 sol  staff        736 Oct  9 09:39 libEGL.dylib
+-rwxr-xr-x@  1 sol  staff        736 Oct  9 09:39 libGLESv2.dylib
+-rwxr-xr-x@  1 sol  staff   16326576 Oct  9 09:39 libvk_swiftshader.dylib
+-rwxr-xr-x@  1 sol  staff     499488 Oct  9 09:39 libvulkan.dylib
+drwxr-xr-x@  3 sol  staff         96 Oct  9 09:39 resources
+-rw-r--r--@  1 sol  staff     752968 Oct  9 09:39 v8_context_snapshot.arm64.bin
+-rw-r--r--@  1 sol  staff        110 Oct  9 09:39 vk_swiftshader_icd.json
+
+exec
+/bin/zsh -lc 'unset PYTHONPATH
+CHROME="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell" node evidence/augusta-photos/qa5/check.mjs http://127.0.0.1:60278/index.html' in /Users/sol/tripmap
+ exited 1 in 10119ms:
+file:///Users/sol/tripmap/evidence/augusta-photos/qa5/check.mjs:20
+  if(!port) throw Error('Chrome did not start');
+                  ^
+
+Error: Chrome did not start
+    at file:///Users/sol/tripmap/evidence/augusta-photos/qa5/check.mjs:20:19
+
+Node.js v26.8.2
+
+ succeeded in 29693ms:
+/Applications/CapCut.app/Contents/Frameworks/Chromium Embedded Framework.framework
+/Applications/CapCut.app/Contents/Frameworks/Chromium Embedded Framework.framework/Versions/A/Chromium Embedded Framework
+/Applications/CapCut.app/Contents/Frameworks/Chromium Embedded Framework.framework/Chromium Embedded Framework
+/Applications/Spotify.app/Contents/Frameworks/Chromium Embedded Framework.framework
+/Applications/Spotify.app/Contents/Frameworks/Chromium Embedded Framework.framework/Versions/A/Resources/Chromium Embedded Framework.sig
+/Applications/Spotify.app/Contents/Frameworks/Chromium Embedded Framework.framework/Versions/A/Chromium Embedded Framework
+/Applications/Spotify.app/Contents/Frameworks/Chromium Embedded Framework.framework/Chromium Embedded Framework
+/Applications/Slack.app/Contents/Resources/LICENSES.chromium.html
+/Users/sol/.cache/uv/archive-v0/wmiet62M_d9kXeUu/playwright/driver/package/lib/server/chromium
+/Users/sol/Library/Caches/ms-playwright/chromium_headless_shell-1248
+/Users/sol/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell
+/Users/sol/Library/Caches/ms-playwright/chromium-1234
+/Users/sol/Library/Caches/ms-playwright/chromium-1248
+/Users/sol/Library/Caches/ms-playwright/chromium_headless_shell-1234
+/Users/sol/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell
+
+ succeeded in 65391ms:
+Serving HTTP on 127.0.0.1 port 60278 (http://127.0.0.1:60278/) ...
+
+Keyboard interrupt received, exiting.
+
+exec
+/bin/zsh -lc 'git diff --check -- index.html Southeast_Trip_Map.html' in /Users/sol/tripmap
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "unset PYTHONPATH
+python3 - <<'PY'
+import add_stop
+idx=open('index.html').read(); stops=open('stops.js').read().replace('</script','<\\\\/script')
+assert open('Southeast_Trip_Map.html').read()==idx.replace('<script src=\"stops.js\"></script>','<script>\\n'+stops+'\\n</script>')
+print('Standalone rebuild matches index and current stops')
+PY
+node --check evidence/augusta-photos/qa5/check.mjs" in /Users/sol/tripmap
+ succeeded in 0ms:
+Standalone rebuild matches index and current stops
+
+codex
+I added event photo and source-credit rendering in [index.html](/Users/sol/tripmap/index.html), using the existing place-photo styles. Broken images hide, and the event metadata row and typography remain unchanged. I rebuilt [Southeast_Trip_Map.html](/Users/sol/tripmap/Southeast_Trip_Map.html) from the current files.
+
+The requested headless test is at [check.mjs](/Users/sol/tripmap/evidence/augusta-photos/qa5/check.mjs). It accepts a local or live URL, uses a disposable Chrome profile and isolated debugging port, blocks Tesla requests, checks the six images, and captures a Southbound screenshot.
+
+**Browser verification remains incomplete:** both installed Chrome and the available Chromium headless shell exited before opening a debugging port. Consequently, I could not confirm the images display or produce the screenshot. The test script passed its syntax check, the rebuilt standalone file matches its inputs, and `git diff --check` passed. No data or Git index changes were made.
+tokens used
+46,317
+I added event photo and source-credit rendering in [index.html](/Users/sol/tripmap/index.html), using the existing place-photo styles. Broken images hide, and the event metadata row and typography remain unchanged. I rebuilt [Southeast_Trip_Map.html](/Users/sol/tripmap/Southeast_Trip_Map.html) from the current files.
+
+The requested headless test is at [check.mjs](/Users/sol/tripmap/evidence/augusta-photos/qa5/check.mjs). It accepts a local or live URL, uses a disposable Chrome profile and isolated debugging port, blocks Tesla requests, checks the six images, and captures a Southbound screenshot.
+
+**Browser verification remains incomplete:** both installed Chrome and the available Chromium headless shell exited before opening a debugging port. Consequently, I could not confirm the images display or produce the screenshot. The test script passed its syntax check, the rebuilt standalone file matches its inputs, and `git diff --check` passed. No data or Git index changes were made.

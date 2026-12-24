@@ -1,0 +1,298 @@
+[
+ {
+  "name": "Three Star Vineyard and Orchard",
+  "town": "Johnston, SC",
+  "address": "172 Holmes Pond Rd",
+  "lat": 33.78531,
+  "lon": -81.79806,
+  "note": "Vineyard and tasting room"
+ },
+ {
+  "name": "JumpinGoat Coffee Roasters & Tasting Room",
+  "town": "Cleveland, GA",
+  "address": "2404 Helen Hwy",
+  "lat": 34.63227,
+  "lon": -83.74637,
+  "note": "Coffee roasted on site, with views of Mount Yonah"
+ },
+ {
+  "name": "JumpinGoat Coffee Roasters",
+  "town": "Helen, GA",
+  "address": "7086 South Main St",
+  "lat": 34.69766,
+  "lon": -83.72004,
+  "note": "Riverside coffee shop in Nacoochee Village"
+ },
+ {
+  "name": "Central Carolina Comic Con",
+  "town": "Columbia, SC",
+  "address": "1200 Rosewood Dr",
+  "lat": 33.97754,
+  "lon": -81.01863,
+  "note": "January 16\u201317, 2027 \u00b7 South Carolina State Fairgrounds"
+ },
+ {
+  "name": "Atlanta Christkindl Market",
+  "town": "Lawrenceville, GA",
+  "address": "210 Luckie St",
+  "lat": 33.95444,
+  "lon": -83.98681,
+  "note": "Selected dates November 20\u2013December 24, 2026 \u00b7 Lawrenceville Lawn"
+ },
+ {
+  "name": "Providence Canyon State Park",
+  "town": "Lumpkin, GA",
+  "address": "8930 Canyon Rd",
+  "lat": 32.06445,
+  "lon": -84.92191,
+  "note": "Canyon overlooks and hiking trails"
+ },
+ {
+  "name": "Tallulah Gorge State Park",
+  "town": "Tallulah Falls, GA",
+  "address": "338 Jane Hurt Yarn Dr",
+  "lat": 34.73975,
+  "lon": -83.39523,
+  "note": "Start at the interpretive center for the rim trails"
+ },
+ {
+  "name": "Lula Lake Land Trust",
+  "town": "Lookout Mountain, GA",
+  "address": "5000 Lula Lake Rd",
+  "lat": 34.92187,
+  "lon": -85.3806,
+  "note": "Core Preserve \u00b7 reserve an Open Gate Day at lulalake.org/visit.html"
+ },
+ {
+  "name": "Cloudland Canyon State Park",
+  "town": "Rising Fawn, GA",
+  "address": "122 Cloudland Canyon Park Rd",
+  "lat": 34.84026,
+  "lon": -85.48288,
+  "note": "Canyon overlooks and waterfall hikes"
+ },
+ {
+  "name": "Mount Le Conte via Alum Cave",
+  "town": "Gatlinburg, TN",
+  "address": "Alum Cave Trailhead, Newfound Gap Rd",
+  "lat": 35.629,
+  "lon": -83.451,
+  "note": "Pin marks the trailhead for a strenuous 10-mile round-trip hike"
+ },
+ {
+  "name": "The Pink House",
+  "town": "Charleston, SC",
+  "address": "17 Chalmers St",
+  "lat": 32.7783,
+  "lon": -79.9292,
+  "note": "Historic exterior viewed from the street"
+ },
+ {
+  "name": "Dock Street Theatre",
+  "town": "Charleston, SC",
+  "address": "135 Church St",
+  "lat": 32.7796,
+  "lon": -79.9301,
+  "note": "Historic performing arts venue"
+ },
+ {
+  "name": "Old City Jail",
+  "town": "Charleston, SC",
+  "address": "21 Magazine St",
+  "lat": 32.7797,
+  "lon": -79.9376,
+  "note": "Historic Charleston jail"
+ },
+ {
+  "name": "The Pelican Inn",
+  "town": "Pawleys Island, SC",
+  "address": "506 Myrtle Ave",
+  "lat": 33.418,
+  "lon": -79.124,
+  "note": "Historic oceanfront inn"
+ },
+ {
+  "name": "Crybaby Bridge",
+  "town": "Anderson, SC",
+  "address": "High Shoals Rd at Rocky River",
+  "lat": 34.44718,
+  "lon": -82.60219,
+  "note": "Historic bridge closed to traffic \u00b7 public parking and pedestrian access unverified"
+ },
+ {
+  "name": "Caesars Head State Park & Overlook",
+  "town": "Cleveland, SC",
+  "address": "8155 Geer Hwy",
+  "lat": 35.105,
+  "lon": -82.624,
+  "note": "Visitor center and summit overlook"
+ },
+ {
+  "name": "Emery Creek Falls",
+  "town": "Chatsworth, GA",
+  "address": "Emery Creek Trailhead, Old CCC Camp Rd",
+  "lat": 34.811,
+  "lon": -84.654,
+  "note": "Waterfall hike with creek crossings"
+ },
+ {
+  "name": "Fort Mountain State Park",
+  "town": "Chatsworth, GA",
+  "address": "181 Fort Mountain Park Rd",
+  "lat": 34.7613,
+  "lon": -84.7027,
+  "note": "Mountain trails and historic fire tower"
+ },
+ {
+  "name": "Anna Ruby Falls",
+  "town": "Helen, GA",
+  "address": "Anna Ruby Falls Visitor Center, Anna Ruby Falls Rd",
+  "lat": 34.75,
+  "lon": -83.714,
+  "note": "Reach the falls trail through Unicoi State Park"
+ },
+ {
+  "name": "Brasstown Bald",
+  "town": "Hiawassee, GA",
+  "address": "Brasstown Bald Recreation Area Parking, GA-180 Spur",
+  "lat": 34.87,
+  "lon": -83.811,
+  "note": "Visitor parking below the summit"
+ },
+ {
+  "name": "Bell Mountain",
+  "town": "Hiawassee, GA",
+  "address": "Bell Mountain Park and Historical Site, Bell Mountain Rd",
+  "lat": 34.959629,
+  "lon": -83.72946,
+  "note": "Drive-up mountain overlook"
+ },
+ {
+  "name": "Amicalola Falls State Park",
+  "town": "Dawsonville, GA",
+  "address": "Amicalola Falls State Park Visitor Center",
+  "lat": 34.557,
+  "lon": -84.25,
+  "note": "Waterfall trails from the visitor center"
+ },
+ {
+  "name": "Phinizy Swamp Nature Park",
+  "town": "Augusta, GA",
+  "address": "1858 Lock and Dam Rd",
+  "lat": 33.385,
+  "lon": -81.957,
+  "note": "Wetland trails and birdwatching"
+ },
+ {
+  "name": "Blood Mountain",
+  "town": "Blairsville, GA",
+  "address": "Byron Herbert Reece Trailhead, US-19/129",
+  "lat": 34.742,
+  "lon": -83.922,
+  "note": "Trailhead for hiking to the summit"
+ },
+ {
+  "name": "Solo Vino / Marchand de Vin",
+  "town": "Aiken, SC",
+  "address": "110 Horry St SE",
+  "lat": 33.56,
+  "lon": -81.715,
+  "note": "Wine shop next to The Backyard"
+ },
+ {
+  "name": "The Backyard Aiken",
+  "town": "Aiken, SC",
+  "address": "The Backyard Aiken, Horry St SE",
+  "lat": 33.56,
+  "lon": -81.715,
+  "note": "Food and outdoor seating \u00b7 enter through the gate on Horry Street"
+ },
+ {
+  "name": "Be Banh Mi",
+  "town": "Augusta, GA",
+  "address": "106 Pleasant Home Rd",
+  "lat": 33.515,
+  "lon": -82.06,
+  "note": "Likely match for \u201cbanh mi mi\u201d"
+ },
+ {
+  "name": "Sassafras Mountain",
+  "town": "Rocky Bottom, SC",
+  "address": "Sassafras Mountain Observation Tower, F Van Clayton Memorial Hwy",
+  "lat": 35.065,
+  "lon": -82.778,
+  "note": "Summit observation tower"
+ },
+ {
+  "name": "Jumping Off Rock Overlook",
+  "town": "Sunset, SC",
+  "address": "Jumping Off Rock Overlook, Horsepasture Rd",
+  "lat": 34.99,
+  "lon": -82.94,
+  "note": "Lake Jocassee overlook reached by gravel road"
+ },
+ {
+  "name": "Dreher Island State Park",
+  "town": "Prosperity, SC",
+  "address": "3677 State Park Rd",
+  "lat": 34.151,
+  "lon": -81.41,
+  "note": "Lake Murray shoreline"
+ },
+ {
+  "name": "High Falls State Park",
+  "town": "Jackson, GA",
+  "address": "76 High Falls Park Dr",
+  "lat": 33.178,
+  "lon": -84.019,
+  "note": "Waterfall and lake"
+ },
+ {
+  "name": "Okefenokee Swamp",
+  "town": "Folkston, GA",
+  "address": "Richard S. Bolt Visitor Center, Suwannee Canal Rd",
+  "lat": 30.738,
+  "lon": -82.142,
+  "note": "Main refuge entrance at Suwannee Canal Recreation Area"
+ },
+ {
+  "name": "Angel Oak Tree",
+  "town": "Johns Island, SC",
+  "address": "3688 Angel Oak Rd",
+  "lat": 32.717,
+  "lon": -80.08,
+  "note": "Angel Oak Park"
+ },
+ {
+  "name": "Beaufort waterfront",
+  "town": "Beaufort, SC",
+  "address": "Henry C. Chambers Waterfront Park",
+  "lat": 32.43,
+  "lon": -80.673,
+  "note": "Downtown starting point for a visit to Beaufort"
+ },
+ {
+  "name": "Congaree National Park",
+  "town": "Hopkins, SC",
+  "address": "100 National Park Rd",
+  "lat": 33.83,
+  "lon": -80.824,
+  "note": "Harry Hampton Visitor Center and Boardwalk Loop"
+ },
+ {
+  "name": "Falls Park on the Reedy",
+  "town": "Greenville, SC",
+  "address": "601 S Main St",
+  "lat": 34.845,
+  "lon": -82.401,
+  "note": "Downtown waterfall and Liberty Bridge"
+ },
+ {
+  "name": "Folly Beach",
+  "town": "Folly Beach, SC",
+  "address": "Folly Beach Pier, 101 E Arctic Ave",
+  "lat": 32.655,
+  "lon": -79.94,
+  "note": "Pier and central beach access"
+ }
+]

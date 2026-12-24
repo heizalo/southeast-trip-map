@@ -1,0 +1,1755 @@
+{
+ "generated_at": "2026-12-21T07:13:49-05:00",
+ "week_start": "2026-12-21",
+ "week_end": "2026-12-27",
+ "home": {
+  "lat": 33.5018,
+  "lon": -81.9651
+ },
+ "llm": {
+  "used": false,
+  "note": "model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"
+ },
+ "events": [
+  {
+   "title": "Board Game Night with Cardboard Castle",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "17:00",
+   "end_time": "21:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "We’ve teamed up with Cardboard Castle to bring in games from their local store. Join us for a fun & social way to ease into the week Enjoy 15% off draft beer for steinclub members, f&b workers, first responders, teachers, medical workers, a",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "b406a822e3",
+   "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://www.savannahriverbrew.com/"
+   }
+  },
+  {
+   "title": "Sip-2-Stitch",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "17:00",
+   "end_time": "20:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "Bring in a project you’ve been working on, grab a beer, & enjoy an evening with friends! View Event →",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "199c0b1e1f",
+   "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://www.savannahriverbrew.com/"
+   }
+  },
+  {
+   "title": "Christmas in Hopelands",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "18:00",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "Holiday Events",
+   "price": "Free",
+   "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/",
+   "venue": "Hopelands Gardens",
+   "venue_city": "Aiken",
+   "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5723191,
+   "lon": -81.6182086,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 39,
+   "drive_miles": 23.9,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/"
+    }
+   ],
+   "id": "65cb741b30",
+   "image": "photos/events/hopelands-gardens-aiken.jpg",
+   "image_credit": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg",
+    "license": "Public domain",
+    "author": "Savannah River Site",
+    "source": "commons"
+   }
+  },
+  {
+   "title": "Pints & Putts",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "18:00",
+   "end_time": "21:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "All skill levels are welcome for Disc Golf Putting League! Join us in the brew house for random draw doubles(or triples) teams to participate in a round robin play style. There is a $5 buy in with a 100% payout to the winner every night.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "726e8005bc",
+   "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://www.savannahriverbrew.com/"
+   }
+  },
+  {
+   "title": "Sandlapper Singers Presents: Hearth and Home",
+   "performer": null,
+   "date": "2026-12-21",
+   "start_time": "19:00",
+   "end_time": "20:30",
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489",
+   "venue": "Eastminster Presbyterian Church",
+   "venue_city": "Columbia",
+   "description": "Please join Sandlapper Singers for an uplifting evening of music celebrating the many emotions, joys, and reflections of the holiday season.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0081137,
+   "lon": -80.9939824,
+   "source_name": "Eventbrite — Augusta GA music p2",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 89,
+   "drive_miles": 70.2,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music p2",
+     "url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489"
+    }
+   ],
+   "id": "b4100d36d2",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198335222%2F2093921430083%2F1%2Foriginal.20261119-173713?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.131&fp-y=0.515&s=4d3c59eeadb6d1ffe7b917768855777e",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "Aiken County Farmers Market",
+   "performer": null,
+   "date": "2026-12-22",
+   "start_time": "07:30",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "General",
+   "price": null,
+   "url": "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/",
+   "venue": "Aiken County Farmers Market",
+   "venue_city": "Aiken",
+   "description": "@ Listed on the Aiken Historic Register, the Aiken County Farmers Market sells fresh produce including corn, tomatoes, beans, fruit, baked goods, and local meats and cheeses. Goods are displayed on tables built by the farmers and families o",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5562953,
+   "lon": -81.7085851,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "drive_minutes": 28,
+   "drive_miles": 17.4,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/"
+    }
+   ],
+   "id": "d2819fd89c",
+   "image": null,
+   "image_credit": null
+  },
+  {
+   "title": "On the Imperial Screen: The Polar Express",
+   "performer": "Organization",
+   "date": "2026-12-22",
+   "start_time": "14:00",
+   "end_time": null,
+   "category": "theater/concert",
+   "genre": null,
+   "price": null,
+   "url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/",
+   "venue": "Imperial Theatre",
+   "venue_city": "Augusta",
+   "description": "<p>The Polar Express is on it\\'s way to the North Pole... but first it makes a stop at the Imperial Theatre to bring the Christmas spirit to the CSRA. Free hot chocolate served during the nostalgic \"Hot Chocolate\" scene, a Christmas gift fo",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4754858,
+   "lon": -81.9644811,
+   "source_name": "Imperial Theatre",
+   "methods": [
+    "jsonld"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 5,
+   "drive_miles": 2.4,
+   "urls": [
+    {
+     "name": "Imperial Theatre",
+     "url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/"
+    }
+   ],
+   "id": "c44d2b073e",
+   "image": "https://imperialtheatre.com/wp-content/uploads/2026/11/Screenshot-2026-11-06-160217.png",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "Christmas in Hopelands",
+   "performer": null,
+   "date": "2026-12-22",
+   "start_time": "18:00",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "Holiday Events",
+   "price": "Free",
+   "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/",
+   "venue": "Hopelands Gardens",
+   "venue_city": "Aiken",
+   "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5723191,
+   "lon": -81.6182086,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 39,
+   "drive_miles": 23.9,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/"
+    }
+   ],
+   "id": "b6c4f57079",
+   "image": "photos/events/hopelands-gardens-aiken.jpg",
+   "image_credit": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg",
+    "license": "Public domain",
+    "author": "Savannah River Site",
+    "source": "commons"
+   }
+  },
+  {
+   "title": "Taco Tuesday Neo Soul Session: Ugly Sweater Christmas Edition",
+   "performer": null,
+   "date": "2026-12-22",
+   "start_time": "20:00",
+   "end_time": "23:00",
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262",
+   "venue": "American Legion Post 215",
+   "venue_city": "Columbia",
+   "description": "Celebrate Christmas with Live R&B, Funk, tacos, games & an Ugly Sweater Contest! Dec. 22, 8–11PM. $10 Entry!",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.036594,
+   "lon": -81.0236582,
+   "source_name": "Eventbrite — Augusta GA music p2",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 87,
+   "drive_miles": 69.9,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music p2",
+     "url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262"
+    }
+   ],
+   "id": "3bb97ef5f7",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198586334%2F206547765874%2F1%2Foriginal.20261124-043743?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=140be96a03812bb88a1513fe96b66de0",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "Festival of Trees",
+   "performer": null,
+   "date": "2026-12-23",
+   "start_time": "10:00",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "Holiday Events",
+   "price": "Free",
+   "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/",
+   "venue": "The Center for African American History, Art and Culture",
+   "venue_city": "Aiken",
+   "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5723191,
+   "lon": -81.6182086,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 39,
+   "drive_miles": 23.9,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/"
+    }
+   ],
+   "id": "6952879ae2",
+   "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "WINE DOWN WEDNESDAY",
+   "performer": null,
+   "date": "2026-12-23",
+   "start_time": "12:00",
+   "end_time": null,
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345",
+   "venue": "The Patio Bar and Grille",
+   "venue_city": "Augusta",
+   "description": "The workday is over, now it’s time to pour up and unwind! Join us every Wednesday at The Patio Bar & Grille for an evening of smooth vibes",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4465581,
+   "lon": -82.0131552,
+   "source_name": "Eventbrite — Augusta GA music",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 10,
+   "drive_miles": 5.4,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music",
+     "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345"
+    }
+   ],
+   "id": "332d7cd9ea",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1186361077%2F3004587359143%2F1%2Foriginal.20260607-214640?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ffcc76b66ef812c97e59e1eea5049099",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "Christmas in Hopelands",
+   "performer": null,
+   "date": "2026-12-23",
+   "start_time": "18:00",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "Holiday Events",
+   "price": "Free",
+   "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-23/",
+   "venue": "Hopelands Gardens",
+   "venue_city": "Aiken",
+   "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5723191,
+   "lon": -81.6182086,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 39,
+   "drive_miles": 23.9,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-23/"
+    }
+   ],
+   "id": "ded72ca5eb",
+   "image": "photos/events/hopelands-gardens-aiken.jpg",
+   "image_credit": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg",
+    "license": "Public domain",
+    "author": "Savannah River Site",
+    "source": "commons"
+   }
+  },
+  {
+   "title": "Live Music: Salt + Marrow Parlor Bar",
+   "performer": null,
+   "date": "2026-12-23",
+   "start_time": "18:00",
+   "end_time": null,
+   "category": "live music",
+   "genre": "Arts & Culture, Live Music",
+   "price": null,
+   "url": "https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-23/",
+   "venue": "Crowne Plaza North Augusta",
+   "venue_city": "North Augusta",
+   "description": "@ Wednesday nights sound a little better at the Salt + Marrow Parlor Bar , located in the first-floor lobby of the Crowne Plaza North Augusta . Join them on Wednesday evenings from 6–9 PM for live jazz, your favorite pour and an evening mad",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4943487,
+   "lon": -81.9705909,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 2,
+   "drive_miles": 0.6,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-23/"
+    }
+   ],
+   "id": "6b0894b84e",
+   "image": null,
+   "image_credit": null
+  },
+  {
+   "title": "Christmas Trivia Night with Warren",
+   "performer": null,
+   "date": "2026-12-23",
+   "start_time": "18:30",
+   "end_time": "20:30",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "This week’s Trivia is Christmas Trivia Test your knowledge & have a blast every Wednesday at 6:30. Round up your crew, grab a cold beer, & delicious bites from the kitchen! Compete for prizes & bragging rights. Early bird question starts at",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "344d57ff36",
+   "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://www.savannahriverbrew.com/"
+   }
+  },
+  {
+   "title": "SAW The Musical The Unauthorized Parody of Saw (South Carolina)",
+   "performer": null,
+   "date": "2026-12-23",
+   "start_time": "19:30",
+   "end_time": "21:30",
+   "category": "theater/concert",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525",
+   "venue": "Trustus Theatre",
+   "venue_city": "Columbia",
+   "description": "SAW The Musical The Unauthorized Parody of Saw premieres in Columbia, SC for 4 weeks ONLY Dec 17 2026 - Jan 10 2027 - Direct from NY",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.9990976,
+   "lon": -81.04439099999999,
+   "source_name": "Eventbrite — Augusta GA music p2",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 81,
+   "drive_miles": 66.9,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music p2",
+     "url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525"
+    }
+   ],
+   "id": "77e976b41f",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F686432419%2F1910693832643%2F1%2Foriginal.20240131-034511?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C45%2C1440%2C720&s=d1af766b2749a0b7afb1dca539cd1ded",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "Live Music at Southbound Smokehouse Riverside",
+   "performer": null,
+   "date": "2026-12-23",
+   "start_time": "21:00",
+   "end_time": null,
+   "category": "live music",
+   "genre": "Arts & Culture, Live Music",
+   "price": null,
+   "url": "https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/",
+   "venue": "Southbound Smokehouse",
+   "venue_city": "North Augusta",
+   "description": "@ Join Southbound Smokehouse, an easy atmosphere riverside restaurant by SRP Park in North Augusta, for a special evening of live music on select nights. Southbound Smokehouse 803.349.9306 View Organizer Website Southboundsmokehouse@gmail.c",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4859017,
+   "lon": -81.9746431,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "venue_state": "SC",
+   "drive_minutes": 4,
+   "drive_miles": 1.3,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/"
+    }
+   ],
+   "id": "4f057330d7",
+   "image": "https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://southboundsmokehouse.com/",
+    "license": "Not specified; official-site hotlink only; local copy for preview",
+    "author": "Southbound Smokehouse (photographer not specified)"
+   }
+  },
+  {
+   "title": "Aiken County Farmers Market",
+   "performer": null,
+   "date": "2026-12-24",
+   "start_time": "07:30",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "General",
+   "price": null,
+   "url": "https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-24/",
+   "venue": "Aiken County Farmers Market",
+   "venue_city": "Aiken",
+   "description": "@ Listed on the Aiken Historic Register, the Aiken County Farmers Market sells fresh produce including corn, tomatoes, beans, fruit, baked goods, and local meats and cheeses. Goods are displayed on tables built by the farmers and families o",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5562953,
+   "lon": -81.7085851,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "drive_minutes": 28,
+   "drive_miles": 17.4,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-24/"
+    }
+   ],
+   "id": "9aadc95fed",
+   "image": null,
+   "image_credit": null
+  },
+  {
+   "title": "Festival of Trees",
+   "performer": null,
+   "date": "2026-12-24",
+   "start_time": "10:00",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "Holiday Events",
+   "price": "Free",
+   "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/",
+   "venue": "The Center for African American History, Art and Culture",
+   "venue_city": "Aiken",
+   "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5723191,
+   "lon": -81.6182086,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 39,
+   "drive_miles": 23.9,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/"
+    }
+   ],
+   "id": "333e650034",
+   "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "Sam Waltemyer @ Merrill Gardens at Columbia",
+   "performer": "Sam Waltemyer",
+   "date": "2026-12-24",
+   "start_time": "16:00",
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209",
+   "venue": "Merrill Gardens at Columbia",
+   "venue_city": "Columbia",
+   "description": "Private Event",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0193742,
+   "lon": -81.0294653,
+   "source_name": "Bandsintown · Columbia",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 85,
+   "drive_miles": 69.6,
+   "urls": [
+    {
+     "name": "Bandsintown · Columbia",
+     "url": "https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209"
+    }
+   ],
+   "id": "4812136a5d",
+   "image": null,
+   "image_credit": null
+  },
+  {
+   "title": "Festival of Trees",
+   "performer": null,
+   "date": "2026-12-25",
+   "start_time": "10:00",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "Holiday Events",
+   "price": "Free",
+   "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/",
+   "venue": "The Center for African American History, Art and Culture",
+   "venue_city": "Aiken",
+   "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5723191,
+   "lon": -81.6182086,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 39,
+   "drive_miles": 23.9,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/"
+    }
+   ],
+   "id": "f9630ff1f7",
+   "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "CLOSED ALL DAY FOR CHRISTMAS!",
+   "performer": null,
+   "date": "2026-12-25",
+   "start_time": "12:00",
+   "end_time": "22:00",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "MERRY CHRISTMAS! SEE YOU GUYS TOMORROW! View Event →",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "be9ca6bca3",
+   "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://www.savannahriverbrew.com/"
+   }
+  },
+  {
+   "title": "Sam Waltemyer @ Forest Lake Manor",
+   "performer": "Sam Waltemyer",
+   "date": "2026-12-25",
+   "start_time": "14:00",
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209",
+   "venue": "Forest Lake Manor",
+   "venue_city": "Columbia",
+   "description": "Private Event",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0217241,
+   "lon": -80.9764442,
+   "source_name": "Bandsintown · Columbia",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 91,
+   "drive_miles": 71.1,
+   "urls": [
+    {
+     "name": "Bandsintown · Columbia",
+     "url": "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209"
+    }
+   ],
+   "id": "1287409eb9",
+   "image": null,
+   "image_credit": null
+  },
+  {
+   "title": "Aiken County Farmers Market",
+   "performer": null,
+   "date": "2026-12-26",
+   "start_time": "07:30",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "General",
+   "price": null,
+   "url": "https://tbredcountry.org/event/aiken-county-farmers-market-8/2026-12-26/",
+   "venue": "Aiken County Farmers Market",
+   "venue_city": "Aiken",
+   "description": "@ Listed on the Aiken Historic Register, the Aiken County Farmers Market sells fresh produce including corn, tomatoes, beans, fruit, baked goods, and local meats and cheeses. Goods are displayed on tables built by the farmers and families o",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5562953,
+   "lon": -81.7085851,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "drive_minutes": 28,
+   "drive_miles": 17.4,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/aiken-county-farmers-market-8/2026-12-26/"
+    }
+   ],
+   "id": "a11ae0c5ff",
+   "image": null,
+   "image_credit": null
+  },
+  {
+   "title": "Festival of Trees",
+   "performer": null,
+   "date": "2026-12-26",
+   "start_time": "10:00",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "Holiday Events",
+   "price": "Free",
+   "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/",
+   "venue": "The Center for African American History, Art and Culture",
+   "venue_city": "Aiken",
+   "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5723191,
+   "lon": -81.6182086,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 39,
+   "drive_miles": 23.9,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/"
+    }
+   ],
+   "id": "e42a9dcc48",
+   "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "The Abbey Elmore Band @ Market On Main",
+   "performer": "The Abbey Elmore Band",
+   "date": "2026-12-26",
+   "start_time": "19:30",
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.bandsintown.com/e/109306024-the-abbey-elmore-band-at-market-on-main?came_from=209",
+   "venue": "Market On Main",
+   "venue_city": "Columbia",
+   "description": "The Abbey Elmore Band",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 34.0031395,
+   "lon": -81.0340806,
+   "source_name": "Bandsintown · Columbia",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 83,
+   "drive_miles": 67.6,
+   "urls": [
+    {
+     "name": "Bandsintown · Columbia",
+     "url": "https://www.bandsintown.com/e/109306024-the-abbey-elmore-band-at-market-on-main?came_from=209"
+    }
+   ],
+   "id": "25e7e8bcf9",
+   "image": null,
+   "image_credit": null
+  },
+  {
+   "title": "Live Music: Govan’s Sports, Blues, and Soul Food",
+   "performer": null,
+   "date": "2026-12-26",
+   "start_time": "20:00",
+   "end_time": null,
+   "category": "live music",
+   "genre": "Arts & Culture, Live Music",
+   "price": null,
+   "url": "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2026-12-26/",
+   "venue": "Govan’s Sports, Blues, and Soul Food",
+   "venue_city": "Fairfax",
+   "description": "@ Come out to Govan’s Sports, Blues and Soul Food in Fairfax for live music every weekend. Govan’s Sports, Blues, and Soul Food 803-632-6006 View Organizer Website Add to calendar Google Calendar iCalendar Outlook 365 Outlook Live",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 32.9585379,
+   "lon": -81.2372124,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 91,
+   "drive_miles": 61.4,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2026-12-26/"
+    }
+   ],
+   "id": "c7de75f992",
+   "image": null,
+   "image_credit": null
+  },
+  {
+   "title": "THE LAST STROKE OF THE YEAR An All-Black Affair",
+   "performer": null,
+   "date": "2026-12-26",
+   "start_time": "20:00",
+   "end_time": null,
+   "category": "live music",
+   "genre": null,
+   "price": null,
+   "url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266",
+   "venue": "Ikonz Sportsbar & Grill",
+   "venue_city": "Augusta",
+   "description": "Wear all black for The Last Stroke of the Year. Enjoy paint, sip, live music, comedy, and erotic poetry for an unforgettable night.",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.466777,
+   "lon": -82.06823360000001,
+   "source_name": "Eventbrite — Augusta GA music",
+   "methods": [
+    "jsonld"
+   ],
+   "drive_minutes": 15,
+   "drive_miles": 7.8,
+   "urls": [
+    {
+     "name": "Eventbrite — Augusta GA music",
+     "url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266"
+    }
+   ],
+   "id": "282a68143a",
+   "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196589928%2F133834028921%2F1%2Foriginal.20261026-123109?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=2ec498498888869fbd5d8d645e35d405",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  },
+  {
+   "title": "Run Club",
+   "performer": null,
+   "date": "2026-12-27",
+   "start_time": "10:30",
+   "end_time": "11:30",
+   "category": "brewery event",
+   "genre": null,
+   "price": null,
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "venue": "Savannah River Brewing Co",
+   "venue_city": "Augusta",
+   "description": "Join us and Augusta Run Club at the brewery for a morning run or walk! Choose between a 5k route or a 2 mile route. All paces welcome! View Event →",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.4645793,
+   "lon": -81.9636924,
+   "source_name": "Savannah River Brewing Co",
+   "methods": [
+    "text_srb"
+   ],
+   "venue_state": "GA",
+   "drive_minutes": 6,
+   "drive_miles": 3.3,
+   "urls": [
+    {
+     "name": "Savannah River Brewing Co",
+     "url": "https://www.savannahriverbrew.com/events-calendar"
+    }
+   ],
+   "id": "81feb8b0da",
+   "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png",
+   "image_credit": {
+    "source": "venue site",
+    "source_url": "https://www.savannahriverbrew.com/"
+   }
+  },
+  {
+   "title": "Christmas in Hopelands",
+   "performer": null,
+   "date": "2026-12-27",
+   "start_time": "18:00",
+   "end_time": null,
+   "category": "market/festival",
+   "genre": "Holiday Events",
+   "price": "Free",
+   "url": "https://tbredcountry.org/event/christmas-in-hopelands-4/",
+   "venue": "Hopelands Gardens",
+   "venue_city": "Aiken",
+   "description": "@ December 27 – Lights Only | No Shuttle Parking at 135 Dupree Place and 100 Berrie Road. The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23 and 27, 2026 . ",
+   "recurring": false,
+   "date_inferred": false,
+   "lat": 33.5723191,
+   "lon": -81.6182086,
+   "source_name": "Thoroughbred Country (Aiken area calendar)",
+   "methods": [
+    "tec_api"
+   ],
+   "approx_location": true,
+   "drive_minutes": 39,
+   "drive_miles": 23.9,
+   "urls": [
+    {
+     "name": "Thoroughbred Country (Aiken area calendar)",
+     "url": "https://tbredcountry.org/event/christmas-in-hopelands-4/"
+    }
+   ],
+   "id": "afb23039df",
+   "image": "https://tbredcountry.org/wp-content/uploads/2026/01/35th-Annual-Christmas-in-Hopelands-2026.jpg",
+   "image_credit": {
+    "source": "event page",
+    "source_url": "https://tbredcountry.org/event/christmas-in-hopelands-4/",
+    "license": "Not specified",
+    "author": "Not specified"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "miller",
+   "name": "Miller Theater",
+   "type": "venue",
+   "url": "https://americanarenas.com/venue/miller-theater-ga/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": null,
+   "note": "Venue site millertheateraugusta.com has no JSON-LD; ticketing mirrors do."
+  },
+  {
+   "id": "imperial",
+   "name": "Imperial Theatre",
+   "type": "venue",
+   "url": "https://imperialtheatre.com/events/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 1,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": "jsonld",
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "aec",
+   "name": "Bell Auditorium / Augusta Entertainment Complex",
+   "type": "venue",
+   "url": "https://augustaentertainmentcomplex.com/events/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "srb",
+   "name": "Savannah River Brewing Co",
+   "type": "venue",
+   "url": "https://www.savannahriverbrew.com/events-calendar",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 6,
+   "dropped_offtopic": 2,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": "text_srb",
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "joes",
+   "name": "Joe's Underground Cafe",
+   "type": "venue",
+   "url": "https://events.augustaarts.com/venues/joes-underground-2/",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "no own calendar; its shows appear via Bandsintown Augusta",
+   "note": "Venue has no site of its own found; Songkick 406; Facebook not scraped."
+  },
+  {
+   "id": "stillwater",
+   "name": "Stillwater Taproom",
+   "type": "venue",
+   "url": "https://events.augustaarts.com/venues/stillwater-taproom/",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "no own calendar; Songkick venue page tried separately",
+   "note": "Venue has no site of its own found; Songkick 406; Facebook not scraped."
+  },
+  {
+   "id": "southbound",
+   "name": "Southbound Smokehouse (North Augusta)",
+   "type": "venue",
+   "url": "https://southboundsmokehouse.com/",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "no events page; its shows come via Thoroughbred Country",
+   "note": null
+  },
+  {
+   "id": "augustacommon",
+   "name": "Augusta Common / City of Augusta events",
+   "type": "aggregator",
+   "url": "https://www.augustaga.gov/3194/Events",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "City of Augusta calendar lists only senior programs, no music",
+   "note": null
+  },
+  {
+   "id": "cccpac",
+   "name": "Columbia County Performing Arts Center (Evans)",
+   "type": "venue",
+   "url": "https://thecenterofcc.com/events-tickets/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": null,
+   "note": " | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"
+  },
+  {
+   "id": "whiskeyalley",
+   "name": "Whiskey Alley (Aiken)",
+   "type": "venue",
+   "url": "https://whiskeyalley.com/events",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "/events has no dated shows",
+   "note": null
+  },
+  {
+   "id": "aikenarts",
+   "name": "Aiken Center for the Arts",
+   "type": "venue",
+   "url": "https://canvas.aikencenterforthearts.org/calendar",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "calendar is class schedules (JS), not public events",
+   "note": null
+  },
+  {
+   "id": "koger",
+   "name": "Koger Center for the Arts",
+   "type": "venue",
+   "url": "https://www.kogercenterforthearts.com/shows-events",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "Columbia (~70 mi); page has no structured data and nothing listed this week",
+   "note": "Revisit with an ICS/JSON feed if Koger publishes one."
+  },
+  {
+   "id": "township",
+   "name": "Township Auditorium",
+   "type": "venue",
+   "url": "https://thetownship.org/events",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "senate",
+   "name": "The Senate (Columbia)",
+   "type": "venue",
+   "url": "https://thesenatecolumbia.com/shows/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "tinroof",
+   "name": "Tin Roof Columbia",
+   "type": "venue",
+   "url": "https://tinroofcolumbia.com/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": null,
+   "note": " | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"
+  },
+  {
+   "id": "newbrookland",
+   "name": "New Brookland Tavern",
+   "type": "venue",
+   "url": "https://www.newbrooklandtavern.com/events",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": null,
+   "note": "Venue relocated to Five Points (old Cotton Gin); The State (Mar 2026) says it may move again — verify."
+  },
+  {
+   "id": "visitaugusta",
+   "name": "Visit Augusta events",
+   "type": "aggregator",
+   "url": "https://www.visitaugusta.com/events/concerts-and-live-music/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "browser",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "augustaarts",
+   "name": "Greater Augusta Arts Calendar",
+   "type": "aggregator",
+   "url": "https://events.augustaarts.com/venues/joes-underground-2/",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "Augusta Arts calendar is JS-only and its API has no event dates",
+   "note": null
+  },
+  {
+   "id": "visitaiken",
+   "name": "Visit Aiken SC events",
+   "type": "aggregator",
+   "url": "https://www.visitaikensc.com/events/",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "same events as Thoroughbred Country (covered)",
+   "note": null
+  },
+  {
+   "id": "eb_augusta",
+   "name": "Eventbrite — Augusta GA music",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/ga--augusta/music/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 2,
+   "dropped_offtopic": 1,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": "jsonld",
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "eb_augusta2",
+   "name": "Eventbrite — Augusta GA music p2",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/ga--augusta/music/?page=2",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 3,
+   "dropped_offtopic": 2,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": "jsonld",
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "eb_northaugusta",
+   "name": "Eventbrite — North Augusta SC events",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/sc--north-augusta/events/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 1,
+   "dropped_unplaced": 1,
+   "dropped_far": 0,
+   "method": "jsonld",
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "eb_aiken",
+   "name": "Eventbrite — Aiken SC music",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/sc--aiken/music/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 2,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": "jsonld",
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "eb_columbia",
+   "name": "Eventbrite — Columbia SC music",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/sc--columbia/music/",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 3,
+   "dropped_offtopic": 1,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": "jsonld",
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "eb_columbia2",
+   "name": "Eventbrite — Columbia SC music p2",
+   "type": "aggregator",
+   "url": "https://www.eventbrite.com/d/sc--columbia/music/?page=2",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 1,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": "jsonld",
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "steelhands",
+   "name": "Steel Hands Brewing (Cayce)",
+   "type": "venue",
+   "url": "https://steelhandsbrewing.com/cayce/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "browser",
+   "reason": null,
+   "note": "Checked only; not scanned (no bot-wall bypass). | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"
+  },
+  {
+   "id": "bandsintown",
+   "name": "Bandsintown Augusta",
+   "type": "aggregator",
+   "url": "https://www.bandsintown.com/c/augusta-ga",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "browser",
+   "reason": null,
+   "note": "Checked only; not scanned (no bot-wall bypass)."
+  },
+  {
+   "id": "songkick",
+   "name": "Songkick Augusta metro",
+   "type": "aggregator",
+   "url": "https://www.songkick.com/metro-areas/17843-us-augusta",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "browser",
+   "reason": null,
+   "note": "Checked only; not scanned (no bot-wall bypass)."
+  },
+  {
+   "id": "jambase",
+   "name": "JamBase Augusta",
+   "type": "aggregator",
+   "url": "https://www.jambase.com/concerts/us/georgia/concerts-in-augusta-area",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "browser",
+   "reason": null,
+   "note": "Checked only; not scanned (no bot-wall bypass)."
+  },
+  {
+   "id": "bandsintown_aiken",
+   "name": "Bandsintown · Aiken",
+   "type": "aggregator",
+   "url": "https://www.bandsintown.com/c/aiken-sc",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 2,
+   "dropped_far": 0,
+   "method": "jsonld",
+   "via": "browser",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "bandsintown_columbia",
+   "name": "Bandsintown · Columbia",
+   "type": "aggregator",
+   "url": "https://www.bandsintown.com/c/columbia-sc",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 3,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 2,
+   "dropped_far": 0,
+   "method": "jsonld",
+   "via": "browser",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "tbred",
+   "name": "Thoroughbred Country (Aiken area calendar)",
+   "type": "aggregator",
+   "url": "https://tbredcountry.org/events",
+   "status": "ok",
+   "http_code": 200,
+   "events_found": 14,
+   "dropped_offtopic": 10,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": "tec_api",
+   "via": "curl",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "northaugusta_city",
+   "name": "City of North Augusta calendar",
+   "type": "aggregator",
+   "url": "https://www.northaugustasc.gov/government/advanced-components/custom-news-calendar",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 11,
+   "dropped_far": 0,
+   "method": "jsonld",
+   "via": "browser",
+   "reason": null,
+   "note": null
+  },
+  {
+   "id": "srp",
+   "name": "SRP Park (North Augusta)",
+   "type": "venue",
+   "url": "https://thesrppark.com/events-at-srp-park",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": null,
+   "note": "Baseball games / races are dropped; concerts, festivals, markets kept"
+  },
+  {
+   "id": "sacredheart",
+   "name": "Sacred Heart Cultural Center",
+   "type": "venue",
+   "url": "https://sacredheartaugusta.org/events-grid/",
+   "status": "empty",
+   "http_code": 200,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": null,
+   "note": "Candlelight concerts, markets | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"
+  },
+  {
+   "id": "sk_soulbar",
+   "name": "Soul Bar (Songkick)",
+   "type": "venue",
+   "url": "https://www.songkick.com/venues/103375-soul-bar",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "Songkick venue page does not finish loading headless; Augusta lists cover it",
+   "note": "address approximate (Nominatim has no POI) — pin placed on the Broad St block"
+  },
+  {
+   "id": "sk_stillwater",
+   "name": "Stillwater Taproom (Songkick)",
+   "type": "venue",
+   "url": "https://www.songkick.com/venues/123735-stillwater-taproom",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "Songkick venue page does not finish loading headless; Augusta lists cover it",
+   "note": null
+  },
+  {
+   "id": "sk_southbound",
+   "name": "Southbound Smokehouse (Songkick)",
+   "type": "venue",
+   "url": "https://www.songkick.com/venues/4406120-southbound-smokehouse-2",
+   "status": "skipped",
+   "http_code": null,
+   "events_found": 0,
+   "dropped_offtopic": 0,
+   "dropped_unplaced": 0,
+   "dropped_far": 0,
+   "method": null,
+   "via": "curl",
+   "reason": "Songkick venue page does not finish loading headless; Augusta lists cover it",
+   "note": null
+  }
+ ],
+ "dropped_sources": [
+  {
+   "name": "The Country Club Dance Hall & Saloon (Augusta)",
+   "reason": "Yelp lists it CLOSED (2026); site DNS fails"
+  },
+  {
+   "name": "Sky City (Augusta)",
+   "reason": "Yelp lists CLOSED; skycityaugusta.com 404"
+  },
+  {
+   "name": "Main Street Public House (Columbia)",
+   "reason": "Yelp lists CLOSED; no events page"
+  },
+  {
+   "name": "Riverwatch Brewery (Augusta)",
+   "reason": "Augusta location closed (Post & Courier); site returns 526"
+  },
+  {
+   "name": "Aiken Brewing Company",
+   "reason": "Closed 2023 (Aiken Standard); site 523"
+  },
+  {
+   "name": "Aiken Live / Discover Aiken series",
+   "reason": "Covered via Visit Aiken events"
+  },
+  {
+   "name": "Famously Hot / Columbia tourism calendar",
+   "reason": "famouslyhot.com/events 404; no working URL found"
+  },
+  {
+   "name": "Augusta Chronicle events",
+   "reason": "paywalled (HTTP 402)"
+  },
+  {
+   "name": "Metro Spirit calendar",
+   "reason": "site does not respond"
+  },
+  {
+   "name": "Jagwire (Augusta University) events",
+   "reason": "/events 404; no public calendar feed found"
+  },
+  {
+   "name": "The Alley Downtown Taproom (Aiken)",
+   "reason": "site does not respond; its shows are on Visit Aiken / Thoroughbred Country"
+  },
+  {
+   "name": "Le Chat Noir (Augusta)",
+   "reason": "site does not respond"
+  },
+  {
+   "name": "Hopelands Gardens concerts (Aiken)",
+   "reason": "seasonal (spring/summer); site does not respond"
+  },
+  {
+   "name": "Wild Wing Café Augusta",
+   "reason": "location page 404"
+  },
+  {
+   "name": "Aiken Community Theatre",
+   "reason": "no dated list on site; shows appear via Thoroughbred Country"
+  }
+ ]
+}

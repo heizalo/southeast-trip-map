@@ -1,0 +1,523 @@
+OpenAI Codex v0.164.0
+--------
+workdir: /Users/sol/tripmap
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2a4c8-4f3c-7a90-b89f-9ba980c17251
+--------
+user
+Read evidence/augusta-photos/TASK4.md and do it fully. You are Athena.
+codex
+I’ll read the task instructions and inspect the available evidence, then carry out the requested work in the workspace.
+exec
+/bin/zsh -lc 'cat evidence/augusta-photos/TASK4.md' in /Users/sol/tripmap
+ succeeded in 0ms:
+TASK: Athena apply the 6 approved images in evidence/augusta-photos/manifest.json only to still-empty cards in Road Trips from Augusta. Own only stops.js, new photos matching approved IDs, Southeast_Trip_Map.html via add_stop.rebuild_single(), events/this_week.json and .js (preserve uncommitted work), evidence/augusta-photos/check4.py. No git writes or publishing. unset PYTHONPATH. Check location and IDs, preserve existing photos exactly, use existing schema for photo credits incl license/source/author, Southbound credited official hotlink only matching venue branch. Save baseline snapshots of touched data under evidence/augusta-photos/before4 first. Write/run check4.py verifying no other changes, new images decode and Southbound loads. Report paths and results. No messages or real Tesla sends.
+exec
+/bin/zsh -lc 'cat evidence/augusta-photos/manifest.json' in /Users/sol/tripmap
+ succeeded in 0ms:
+[
+  {
+    "file": "congaree-national-park.jpg",
+    "name": "Congaree National Park",
+    "id": "congaree-national-park",
+    "author": "Fredlyfish4",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Congaree_boardwalk.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Congaree_boardwalk.JPG/1280px-Congaree_boardwalk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "beaufort-waterfront.jpg",
+    "name": "Beaufort waterfront",
+    "id": "beaufort-waterfront",
+    "author": "Cdamgen",
+    "license": "Public domain",
+    "license_url": null,
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Beaufort.JPG",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Downtown_Beaufort.JPG/1280px-Downtown_Beaufort.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "phinizy-swamp-nature-park.jpg",
+    "name": "Phinizy Swamp Nature Park",
+    "id": "phinizy-swamp-nature-park",
+    "author": "Ospr3yy",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Constructed_Wetland_Trail,_Phinizy_Swamp_Nature_Park.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Constructed_Wetland_Trail%2C_Phinizy_Swamp_Nature_Park.jpg/1280px-Constructed_Wetland_Trail%2C_Phinizy_Swamp_Nature_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "bell-mountain.jpg",
+    "name": "Bell Mountain",
+    "id": "bell-mountain",
+    "author": "Thomson200",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bell_Mountain_viewed_from_Brasstown_Bald,_September_2015.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Bell_Mountain_viewed_from_Brasstown_Bald%2C_September_2015.jpg/1280px-Bell_Mountain_viewed_from_Brasstown_Bald%2C_September_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "jumping-off-rock-overlook.jpg",
+    "name": "Jumping Off Rock Overlook",
+    "id": "jumping-off-rock-overlook",
+    "author": "MMLewis0001",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_picture_I_took_at_Jumping_Off_Rock,_SC.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_picture_I_took_at_Jumping_Off_Rock%2C_SC.jpg/1280px-A_picture_I_took_at_Jumping_Off_Rock%2C_SC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "modifications": "Resized by Wikimedia; re-encoded as JPEG"
+  },
+  {
+    "file": "southbound-smokehouse-preview.jpg",
+    "name": "Southbound Smokehouse",
+    "venue": "Southbound Smokehouse",
+    "author": "Southbound Smokehouse (photographer not specified)",
+    "license": "Not specified; official-site hotlink only; local copy for preview",
+    "source_url": "https://southboundsmokehouse.com/",
+    "image_url": "https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original"
+  }
+]
+
+exec
+/bin/zsh -lc 'ls -la evidence/augusta-photos' in /Users/sol/tripmap
+ succeeded in 0ms:
+total 4960
+drwxr-xr-x@ 16 sol  staff     512 Dec 23 16:22 .
+drwxr-xr-x@  4 sol  staff     128 Dec 23 16:18 ..
+-rw-r--r--@  1 sol  staff    1225 Dec 23 16:18 TASK3.md
+-rw-r--r--@  1 sol  staff     805 Dec 23 16:21 TASK4.md
+-rw-r--r--@  1 sol  staff  185858 Dec 23 16:20 beaufort-waterfront.jpg
+-rw-r--r--@  1 sol  staff  323066 Dec 23 16:20 bell-mountain.jpg
+-rw-r--r--@  1 sol  staff    2409 Dec 23 16:20 collect.py
+-rw-r--r--@  1 sol  staff  655733 Dec 23 16:20 congaree-national-park.jpg
+-rw-r--r--@  1 sol  staff  168759 Dec 23 16:21 contact.jpg
+-rw-r--r--@  1 sol  staff  354983 Dec 23 16:20 jumping-off-rock-overlook.jpg
+-rw-r--r--@  1 sol  staff    3789 Dec 23 16:20 manifest.json
+-rw-r--r--@  1 sol  staff  316868 Dec 23 16:20 phinizy-swamp-nature-park.jpg
+-rw-r--r--@  1 sol  staff   47779 Dec 23 16:20 run.log
+-rw-r--r--@  1 sol  staff    1403 Dec 23 16:22 run4.log
+-rw-r--r--@  1 sol  staff  356521 Dec 23 16:20 southbound-smokehouse-preview.jpg
+-rw-r--r--@  1 sol  staff    1980 Dec 23 16:20 verify.py
+
+exec
+/bin/zsh -lc 'git status --short' in /Users/sol/tripmap
+ succeeded in 0ms:
+ M events/event_images.py
+ M events/images_cache.json
+ M events/images_contact.jpg
+ M events/this_week.js
+ M events/this_week.json
+ M handoff/Athena.md
+ M shots/apple_desktop.png
+ M shots/apple_phone_cards.png
+ M shots/apple_phone_full.png
+ M shots/apple_phone_peek.png
+ M shots/detail_brick.png
+ M shots/detail_desktop.png
+ M shots/live_places_detail_half.png
+ M shots/mapkit_desktop.png
+ M shots/select_desktop.png
+ M shots/select_details.png
+ M shots/select_peek.png
+ M shots/week_phone.png
+?? events/TASK2.md
+?? evidence/augusta-photos/
+?? evidence/codex/event_images2.log
+?? handoff/Max.md
+
+exec
+/bin/zsh -lc "rg -n 'rebuild_single|Road Trips from Augusta|Southbound' . --glob '"'!Southeast_Trip_Map.html'"' --glob '"'!*.json'"'" in /Users/sol/tripmap
+ succeeded in 0ms:
+./events/TASK2.md:4:misses are venues like Savannah River Brewing Co, Aiken County Farmers Market, Southbound Smokehouse, Govan's,
+./events/this_week.js:1:const EVENTS={"generated_at": "2026-12-21T07:13:49-05:00", "week_start": "2026-12-21", "week_end": "2026-12-27", "home": {"lat": 33.5018, "lon": -81.9651}, "llm": {"used": false, "note": "model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"}, "events": [{"title": "Board Game Night with Cardboard Castle", "performer": null, "date": "2026-12-21", "start_time": "17:00", "end_time": "21:00", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "We’ve teamed up with Cardboard Castle to bring in games from their local store. Join us for a fun & social way to ease into the week Enjoy 15% off draft beer for steinclub members, f&b workers, first responders, teachers, medical workers, a", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "b406a822e3", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "Sip-2-Stitch", "performer": null, "date": "2026-12-21", "start_time": "17:00", "end_time": "20:00", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "Bring in a project you’ve been working on, grab a beer, & enjoy an evening with friends! View Event →", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "199c0b1e1f", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "Christmas in Hopelands", "performer": null, "date": "2026-12-21", "start_time": "18:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/", "venue": "Hopelands Gardens", "venue_city": "Aiken", "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-21/"}], "id": "65cb741b30", "image": "photos/events/hopelands-gardens-aiken.jpg", "image_credit": {"source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg", "license": "Public domain", "author": "Savannah River Site", "source": "commons"}}, {"title": "Pints & Putts", "performer": null, "date": "2026-12-21", "start_time": "18:00", "end_time": "21:00", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "All skill levels are welcome for Disc Golf Putting League! Join us in the brew house for random draw doubles(or triples) teams to participate in a round robin play style. There is a $5 buy in with a 100% payout to the winner every night.", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "726e8005bc", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "Sandlapper Singers Presents: Hearth and Home", "performer": null, "date": "2026-12-21", "start_time": "19:00", "end_time": "20:30", "category": "live music", "genre": null, "price": null, "url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489", "venue": "Eastminster Presbyterian Church", "venue_city": "Columbia", "description": "Please join Sandlapper Singers for an uplifting evening of music celebrating the many emotions, joys, and reflections of the holiday season.", "recurring": false, "date_inferred": false, "lat": 34.0081137, "lon": -80.9939824, "source_name": "Eventbrite — Augusta GA music p2", "methods": ["jsonld"], "drive_minutes": 89, "drive_miles": 70.2, "urls": [{"name": "Eventbrite — Augusta GA music p2", "url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489"}], "id": "b4100d36d2", "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198335222%2F2093921430083%2F1%2Foriginal.20261119-173713?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.131&fp-y=0.515&s=4d3c59eeadb6d1ffe7b917768855777e", "image_credit": {"source": "event page", "source_url": "https://www.eventbrite.com/e/sandlapper-singers-presents-hearth-and-home-tickets-2005093451489", "license": "Not specified", "author": "Not specified"}}, {"title": "Aiken County Farmers Market", "performer": null, "date": "2026-12-22", "start_time": "07:30", "end_time": null, "category": "market/festival", "genre": "General", "price": null, "url": "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/", "venue": "Aiken County Farmers Market", "venue_city": "Aiken", "description": "@ Listed on the Aiken Historic Register, the Aiken County Farmers Market sells fresh produce including corn, tomatoes, beans, fruit, baked goods, and local meats and cheeses. Goods are displayed on tables built by the farmers and families o", "recurring": false, "date_inferred": false, "lat": 33.5562953, "lon": -81.7085851, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "drive_minutes": 28, "drive_miles": 17.4, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-22/"}], "id": "d2819fd89c", "image": null, "image_credit": null}, {"title": "On the Imperial Screen: The Polar Express", "performer": "Organization", "date": "2026-12-22", "start_time": "14:00", "end_time": null, "category": "theater/concert", "genre": null, "price": null, "url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/", "venue": "Imperial Theatre", "venue_city": "Augusta", "description": "<p>The Polar Express is on it\\'s way to the North Pole... but first it makes a stop at the Imperial Theatre to bring the Christmas spirit to the CSRA. Free hot chocolate served during the nostalgic \"Hot Chocolate\" scene, a Christmas gift fo", "recurring": false, "date_inferred": false, "lat": 33.4754858, "lon": -81.9644811, "source_name": "Imperial Theatre", "methods": ["jsonld"], "venue_state": "GA", "drive_minutes": 5, "drive_miles": 2.4, "urls": [{"name": "Imperial Theatre", "url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/"}], "id": "c44d2b073e", "image": "https://imperialtheatre.com/wp-content/uploads/2026/11/Screenshot-2026-11-06-160217.png", "image_credit": {"source": "event page", "source_url": "https://imperialtheatre.com/event/on-the-imperial-screen-the-polar-express/", "license": "Not specified", "author": "Not specified"}}, {"title": "Christmas in Hopelands", "performer": null, "date": "2026-12-22", "start_time": "18:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/", "venue": "Hopelands Gardens", "venue_city": "Aiken", "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-22/"}], "id": "b6c4f57079", "image": "photos/events/hopelands-gardens-aiken.jpg", "image_credit": {"source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg", "license": "Public domain", "author": "Savannah River Site", "source": "commons"}}, {"title": "Taco Tuesday Neo Soul Session: Ugly Sweater Christmas Edition", "performer": null, "date": "2026-12-22", "start_time": "20:00", "end_time": "23:00", "category": "live music", "genre": null, "price": null, "url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262", "venue": "American Legion Post 215", "venue_city": "Columbia", "description": "Celebrate Christmas with Live R&B, Funk, tacos, games & an Ugly Sweater Contest! Dec. 22, 8–11PM. $10 Entry!", "recurring": false, "date_inferred": false, "lat": 34.036594, "lon": -81.0236582, "source_name": "Eventbrite — Augusta GA music p2", "methods": ["jsonld"], "drive_minutes": 87, "drive_miles": 69.9, "urls": [{"name": "Eventbrite — Augusta GA music p2", "url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262"}], "id": "3bb97ef5f7", "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198586334%2F206547765874%2F1%2Foriginal.20261124-043743?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=140be96a03812bb88a1513fe96b66de0", "image_credit": {"source": "event page", "source_url": "https://www.eventbrite.com/e/taco-tuesday-neo-soul-session-ugly-sweater-christmas-edition-tickets-2005337773262", "license": "Not specified", "author": "Not specified"}}, {"title": "Festival of Trees", "performer": null, "date": "2026-12-23", "start_time": "10:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/", "venue": "The Center for African American History, Art and Culture", "venue_city": "Aiken", "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/"}], "id": "6952879ae2", "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg", "image_credit": {"source": "event page", "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-23/", "license": "Not specified", "author": "Not specified"}}, {"title": "WINE DOWN WEDNESDAY", "performer": null, "date": "2026-12-23", "start_time": "12:00", "end_time": null, "category": "brewery event", "genre": null, "price": null, "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345", "venue": "The Patio Bar and Grille", "venue_city": "Augusta", "description": "The workday is over, now it’s time to pour up and unwind! Join us every Wednesday at The Patio Bar & Grille for an evening of smooth vibes", "recurring": false, "date_inferred": false, "lat": 33.4465581, "lon": -82.0131552, "source_name": "Eventbrite — Augusta GA music", "methods": ["jsonld"], "drive_minutes": 10, "drive_miles": 5.4, "urls": [{"name": "Eventbrite — Augusta GA music", "url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345"}], "id": "332d7cd9ea", "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1186361077%2F3004587359143%2F1%2Foriginal.20260607-214640?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ffcc76b66ef812c97e59e1eea5049099", "image_credit": {"source": "event page", "source_url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325222345", "license": "Not specified", "author": "Not specified"}}, {"title": "Christmas in Hopelands", "performer": null, "date": "2026-12-23", "start_time": "18:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-23/", "venue": "Hopelands Gardens", "venue_city": "Aiken", "description": "@ The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23, 2026 . Spend time with friends and family as they stroll through Hopelands Gardens, taking in the sigh", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/christmas-in-hopelands-3/2026-12-23/"}], "id": "ded72ca5eb", "image": "photos/events/hopelands-gardens-aiken.jpg", "image_credit": {"source_url": "https://commons.wikimedia.org/wiki/File:Hopelands_Gardens_Ducks_(50326846406).jpg", "license": "Public domain", "author": "Savannah River Site", "source": "commons"}}, {"title": "Live Music: Salt + Marrow Parlor Bar", "performer": null, "date": "2026-12-23", "start_time": "18:00", "end_time": null, "category": "live music", "genre": "Arts & Culture, Live Music", "price": null, "url": "https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-23/", "venue": "Crowne Plaza North Augusta", "venue_city": "North Augusta", "description": "@ Wednesday nights sound a little better at the Salt + Marrow Parlor Bar , located in the first-floor lobby of the Crowne Plaza North Augusta . Join them on Wednesday evenings from 6–9 PM for live jazz, your favorite pour and an evening mad", "recurring": false, "date_inferred": false, "lat": 33.4943487, "lon": -81.9705909, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 2, "drive_miles": 0.6, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-23/"}], "id": "6b0894b84e", "image": null, "image_credit": null}, {"title": "Christmas Trivia Night with Warren", "performer": null, "date": "2026-12-23", "start_time": "18:30", "end_time": "20:30", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "This week’s Trivia is Christmas Trivia Test your knowledge & have a blast every Wednesday at 6:30. Round up your crew, grab a cold beer, & delicious bites from the kitchen! Compete for prizes & bragging rights. Early bird question starts at", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "344d57ff36", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "SAW The Musical The Unauthorized Parody of Saw (South Carolina)", "performer": null, "date": "2026-12-23", "start_time": "19:30", "end_time": "21:30", "category": "theater/concert", "genre": null, "price": null, "url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525", "venue": "Trustus Theatre", "venue_city": "Columbia", "description": "SAW The Musical The Unauthorized Parody of Saw premieres in Columbia, SC for 4 weeks ONLY Dec 17 2026 - Jan 10 2027 - Direct from NY", "recurring": false, "date_inferred": false, "lat": 33.9990976, "lon": -81.04439099999999, "source_name": "Eventbrite — Augusta GA music p2", "methods": ["jsonld"], "drive_minutes": 81, "drive_miles": 66.9, "urls": [{"name": "Eventbrite — Augusta GA music p2", "url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525"}], "id": "77e976b41f", "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F686432419%2F1910693832643%2F1%2Foriginal.20240131-034511?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C45%2C1440%2C720&s=d1af766b2749a0b7afb1dca539cd1ded", "image_credit": {"source": "event page", "source_url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607098525", "license": "Not specified", "author": "Not specified"}}, {"title": "Live Music at Southbound Smokehouse Riverside", "performer": null, "date": "2026-12-23", "start_time": "21:00", "end_time": null, "category": "live music", "genre": "Arts & Culture, Live Music", "price": null, "url": "https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/", "venue": "Southbound Smokehouse", "venue_city": "North Augusta", "description": "@ Join Southbound Smokehouse, an easy atmosphere riverside restaurant by SRP Park in North Augusta, for a special evening of live music on select nights. Southbound Smokehouse 803.349.9306 View Organizer Website Southboundsmokehouse@gmail.c", "recurring": false, "date_inferred": false, "lat": 33.4859017, "lon": -81.9746431, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "venue_state": "SC", "drive_minutes": 4, "drive_miles": 1.3, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/"}], "id": "4f057330d7", "image": null, "image_credit": null}, {"title": "Aiken County Farmers Market", "performer": null, "date": "2026-12-24", "start_time": "07:30", "end_time": null, "category": "market/festival", "genre": "General", "price": null, "url": "https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-24/", "venue": "Aiken County Farmers Market", "venue_city": "Aiken", "description": "@ Listed on the Aiken Historic Register, the Aiken County Farmers Market sells fresh produce including corn, tomatoes, beans, fruit, baked goods, and local meats and cheeses. Goods are displayed on tables built by the farmers and families o", "recurring": false, "date_inferred": false, "lat": 33.5562953, "lon": -81.7085851, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "drive_minutes": 28, "drive_miles": 17.4, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-24/"}], "id": "9aadc95fed", "image": null, "image_credit": null}, {"title": "Festival of Trees", "performer": null, "date": "2026-12-24", "start_time": "10:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/", "venue": "The Center for African American History, Art and Culture", "venue_city": "Aiken", "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/"}], "id": "333e650034", "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg", "image_credit": {"source": "event page", "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-24/", "license": "Not specified", "author": "Not specified"}}, {"title": "Sam Waltemyer @ Merrill Gardens at Columbia", "performer": "Sam Waltemyer", "date": "2026-12-24", "start_time": "16:00", "end_time": null, "category": "live music", "genre": null, "price": null, "url": "https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209", "venue": "Merrill Gardens at Columbia", "venue_city": "Columbia", "description": "Private Event", "recurring": false, "date_inferred": false, "lat": 34.0193742, "lon": -81.0294653, "source_name": "Bandsintown · Columbia", "methods": ["jsonld"], "drive_minutes": 85, "drive_miles": 69.6, "urls": [{"name": "Bandsintown · Columbia", "url": "https://www.bandsintown.com/e/109012440-sam-waltemyer-at-merrill-gardens-at-columbia?came_from=209"}], "id": "4812136a5d", "image": null, "image_credit": null}, {"title": "Festival of Trees", "performer": null, "date": "2026-12-25", "start_time": "10:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/", "venue": "The Center for African American History, Art and Culture", "venue_city": "Aiken", "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/"}], "id": "f9630ff1f7", "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg", "image_credit": {"source": "event page", "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-25/", "license": "Not specified", "author": "Not specified"}}, {"title": "CLOSED ALL DAY FOR CHRISTMAS!", "performer": null, "date": "2026-12-25", "start_time": "12:00", "end_time": "22:00", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "MERRY CHRISTMAS! SEE YOU GUYS TOMORROW! View Event →", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "be9ca6bca3", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "Sam Waltemyer @ Forest Lake Manor", "performer": "Sam Waltemyer", "date": "2026-12-25", "start_time": "14:00", "end_time": null, "category": "live music", "genre": null, "price": null, "url": "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209", "venue": "Forest Lake Manor", "venue_city": "Columbia", "description": "Private Event", "recurring": false, "date_inferred": false, "lat": 34.0217241, "lon": -80.9764442, "source_name": "Bandsintown · Columbia", "methods": ["jsonld"], "drive_minutes": 91, "drive_miles": 71.1, "urls": [{"name": "Bandsintown · Columbia", "url": "https://www.bandsintown.com/e/109012973-sam-waltemyer-at-forest-lake-manor?came_from=209"}], "id": "1287409eb9", "image": null, "image_credit": null}, {"title": "Aiken County Farmers Market", "performer": null, "date": "2026-12-26", "start_time": "07:30", "end_time": null, "category": "market/festival", "genre": "General", "price": null, "url": "https://tbredcountry.org/event/aiken-county-farmers-market-8/2026-12-26/", "venue": "Aiken County Farmers Market", "venue_city": "Aiken", "description": "@ Listed on the Aiken Historic Register, the Aiken County Farmers Market sells fresh produce including corn, tomatoes, beans, fruit, baked goods, and local meats and cheeses. Goods are displayed on tables built by the farmers and families o", "recurring": false, "date_inferred": false, "lat": 33.5562953, "lon": -81.7085851, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "drive_minutes": 28, "drive_miles": 17.4, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/aiken-county-farmers-market-8/2026-12-26/"}], "id": "a11ae0c5ff", "image": null, "image_credit": null}, {"title": "Festival of Trees", "performer": null, "date": "2026-12-26", "start_time": "10:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/", "venue": "The Center for African American History, Art and Culture", "venue_city": "Aiken", "description": "@ Join us for the City of Aiken’s annual Festival of Trees at the Center for African American History, Art & Culture. This year’s festival theme is “A Legacy of Lights,” encouraging participants to decorate a tree in honor of a person, plac", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/"}], "id": "e42a9dcc48", "image": "https://tbredcountry.org/wp-content/uploads/2025/01/Annual-Events-Festival-of-Trees.jpg", "image_credit": {"source": "event page", "source_url": "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-26/", "license": "Not specified", "author": "Not specified"}}, {"title": "The Abbey Elmore Band @ Market On Main", "performer": "The Abbey Elmore Band", "date": "2026-12-26", "start_time": "19:30", "end_time": null, "category": "live music", "genre": null, "price": null, "url": "https://www.bandsintown.com/e/109306024-the-abbey-elmore-band-at-market-on-main?came_from=209", "venue": "Market On Main", "venue_city": "Columbia", "description": "The Abbey Elmore Band", "recurring": false, "date_inferred": false, "lat": 34.0031395, "lon": -81.0340806, "source_name": "Bandsintown · Columbia", "methods": ["jsonld"], "drive_minutes": 83, "drive_miles": 67.6, "urls": [{"name": "Bandsintown · Columbia", "url": "https://www.bandsintown.com/e/109306024-the-abbey-elmore-band-at-market-on-main?came_from=209"}], "id": "25e7e8bcf9", "image": null, "image_credit": null}, {"title": "Live Music: Govan’s Sports, Blues, and Soul Food", "performer": null, "date": "2026-12-26", "start_time": "20:00", "end_time": null, "category": "live music", "genre": "Arts & Culture, Live Music", "price": null, "url": "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2026-12-26/", "venue": "Govan’s Sports, Blues, and Soul Food", "venue_city": "Fairfax", "description": "@ Come out to Govan’s Sports, Blues and Soul Food in Fairfax for live music every weekend. Govan’s Sports, Blues, and Soul Food 803-632-6006 View Organizer Website Add to calendar Google Calendar iCalendar Outlook 365 Outlook Live", "recurring": false, "date_inferred": false, "lat": 32.9585379, "lon": -81.2372124, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 91, "drive_miles": 61.4, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2026-12-26/"}], "id": "c7de75f992", "image": null, "image_credit": null}, {"title": "THE LAST STROKE OF THE YEAR An All-Black Affair", "performer": null, "date": "2026-12-26", "start_time": "20:00", "end_time": null, "category": "live music", "genre": null, "price": null, "url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266", "venue": "Ikonz Sportsbar & Grill", "venue_city": "Augusta", "description": "Wear all black for The Last Stroke of the Year. Enjoy paint, sip, live music, comedy, and erotic poetry for an unforgettable night.", "recurring": false, "date_inferred": false, "lat": 33.466777, "lon": -82.06823360000001, "source_name": "Eventbrite — Augusta GA music", "methods": ["jsonld"], "drive_minutes": 15, "drive_miles": 7.8, "urls": [{"name": "Eventbrite — Augusta GA music", "url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266"}], "id": "282a68143a", "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196589928%2F133834028921%2F1%2Foriginal.20261026-123109?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=2ec498498888869fbd5d8d645e35d405", "image_credit": {"source": "event page", "source_url": "https://www.eventbrite.com/e/the-last-stroke-of-the-year-an-all-black-affair-tickets-2003912177266", "license": "Not specified", "author": "Not specified"}}, {"title": "Run Club", "performer": null, "date": "2026-12-27", "start_time": "10:30", "end_time": "11:30", "category": "brewery event", "genre": null, "price": null, "url": "https://www.savannahriverbrew.com/events-calendar", "venue": "Savannah River Brewing Co", "venue_city": "Augusta", "description": "Join us and Augusta Run Club at the brewery for a morning run or walk! Choose between a 5k route or a 2 mile route. All paces welcome! View Event →", "recurring": false, "date_inferred": false, "lat": 33.4645793, "lon": -81.9636924, "source_name": "Savannah River Brewing Co", "methods": ["text_srb"], "venue_state": "GA", "drive_minutes": 6, "drive_miles": 3.3, "urls": [{"name": "Savannah River Brewing Co", "url": "https://www.savannahriverbrew.com/events-calendar"}], "id": "81feb8b0da", "image": "https://images.squarespace-cdn.com/content/v1/5d078bb35190800001a8d824/36beb0fa-e87a-4ca1-bef9-58af76a9c890/banners-02.png", "image_credit": {"source": "venue site", "source_url": "https://www.savannahriverbrew.com/"}}, {"title": "Christmas in Hopelands", "performer": null, "date": "2026-12-27", "start_time": "18:00", "end_time": null, "category": "market/festival", "genre": "Holiday Events", "price": "Free", "url": "https://tbredcountry.org/event/christmas-in-hopelands-4/", "venue": "Hopelands Gardens", "venue_city": "Aiken", "description": "@ December 27 – Lights Only | No Shuttle Parking at 135 Dupree Place and 100 Berrie Road. The Annual Christmas in Hopelands event will transform Hopelands Gardens in Aiken into a nightly holiday wonderland, December 12 to 23 and 27, 2026 . ", "recurring": false, "date_inferred": false, "lat": 33.5723191, "lon": -81.6182086, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "approx_location": true, "drive_minutes": 39, "drive_miles": 23.9, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/christmas-in-hopelands-4/"}], "id": "afb23039df", "image": "https://tbredcountry.org/wp-content/uploads/2026/01/35th-Annual-Christmas-in-Hopelands-2026.jpg", "image_credit": {"source": "event page", "source_url": "https://tbredcountry.org/event/christmas-in-hopelands-4/", "license": "Not specified", "author": "Not specified"}}], "sources": [{"id": "miller", "name": "Miller Theater", "type": "venue", "url": "https://americanarenas.com/venue/miller-theater-ga/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": "Venue site millertheateraugusta.com has no JSON-LD; ticketing mirrors do."}, {"id": "imperial", "name": "Imperial Theatre", "type": "venue", "url": "https://imperialtheatre.com/events/", "status": "ok", "http_code": 200, "events_found": 1, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "aec", "name": "Bell Auditorium / Augusta Entertainment Complex", "type": "venue", "url": "https://augustaentertainmentcomplex.com/events/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": null}, {"id": "srb", "name": "Savannah River Brewing Co", "type": "venue", "url": "https://www.savannahriverbrew.com/events-calendar", "status": "ok", "http_code": 200, "events_found": 6, "dropped_offtopic": 2, "dropped_unplaced": 0, "dropped_far": 0, "method": "text_srb", "via": "curl", "reason": null, "note": null}, {"id": "joes", "name": "Joe's Underground Cafe", "type": "venue", "url": "https://events.augustaarts.com/venues/joes-underground-2/", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "no own calendar; its shows appear via Bandsintown Augusta", "note": "Venue has no site of its own found; Songkick 406; Facebook not scraped."}, {"id": "stillwater", "name": "Stillwater Taproom", "type": "venue", "url": "https://events.augustaarts.com/venues/stillwater-taproom/", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "no own calendar; Songkick venue page tried separately", "note": "Venue has no site of its own found; Songkick 406; Facebook not scraped."}, {"id": "southbound", "name": "Southbound Smokehouse (North Augusta)", "type": "venue", "url": "https://southboundsmokehouse.com/", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "no events page; its shows come via Thoroughbred Country", "note": null}, {"id": "augustacommon", "name": "Augusta Common / City of Augusta events", "type": "aggregator", "url": "https://www.augustaga.gov/3194/Events", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "City of Augusta calendar lists only senior programs, no music", "note": null}, {"id": "cccpac", "name": "Columbia County Performing Arts Center (Evans)", "type": "venue", "url": "https://thecenterofcc.com/events-tickets/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": " | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"}, {"id": "whiskeyalley", "name": "Whiskey Alley (Aiken)", "type": "venue", "url": "https://whiskeyalley.com/events", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "/events has no dated shows", "note": null}, {"id": "aikenarts", "name": "Aiken Center for the Arts", "type": "venue", "url": "https://canvas.aikencenterforthearts.org/calendar", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "calendar is class schedules (JS), not public events", "note": null}, {"id": "koger", "name": "Koger Center for the Arts", "type": "venue", "url": "https://www.kogercenterforthearts.com/shows-events", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "Columbia (~70 mi); page has no structured data and nothing listed this week", "note": "Revisit with an ICS/JSON feed if Koger publishes one."}, {"id": "township", "name": "Township Auditorium", "type": "venue", "url": "https://thetownship.org/events", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": null}, {"id": "senate", "name": "The Senate (Columbia)", "type": "venue", "url": "https://thesenatecolumbia.com/shows/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": null}, {"id": "tinroof", "name": "Tin Roof Columbia", "type": "venue", "url": "https://tinroofcolumbia.com/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": " | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"}, {"id": "newbrookland", "name": "New Brookland Tavern", "type": "venue", "url": "https://www.newbrooklandtavern.com/events", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": "Venue relocated to Five Points (old Cotton Gin); The State (Mar 2026) says it may move again — verify."}, {"id": "visitaugusta", "name": "Visit Augusta events", "type": "aggregator", "url": "https://www.visitaugusta.com/events/concerts-and-live-music/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "browser", "reason": null, "note": null}, {"id": "augustaarts", "name": "Greater Augusta Arts Calendar", "type": "aggregator", "url": "https://events.augustaarts.com/venues/joes-underground-2/", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "Augusta Arts calendar is JS-only and its API has no event dates", "note": null}, {"id": "visitaiken", "name": "Visit Aiken SC events", "type": "aggregator", "url": "https://www.visitaikensc.com/events/", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "same events as Thoroughbred Country (covered)", "note": null}, {"id": "eb_augusta", "name": "Eventbrite — Augusta GA music", "type": "aggregator", "url": "https://www.eventbrite.com/d/ga--augusta/music/", "status": "ok", "http_code": 200, "events_found": 2, "dropped_offtopic": 1, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "eb_augusta2", "name": "Eventbrite — Augusta GA music p2", "type": "aggregator", "url": "https://www.eventbrite.com/d/ga--augusta/music/?page=2", "status": "ok", "http_code": 200, "events_found": 3, "dropped_offtopic": 2, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "eb_northaugusta", "name": "Eventbrite — North Augusta SC events", "type": "aggregator", "url": "https://www.eventbrite.com/d/sc--north-augusta/events/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 1, "dropped_unplaced": 1, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "eb_aiken", "name": "Eventbrite — Aiken SC music", "type": "aggregator", "url": "https://www.eventbrite.com/d/sc--aiken/music/", "status": "ok", "http_code": 200, "events_found": 2, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "eb_columbia", "name": "Eventbrite — Columbia SC music", "type": "aggregator", "url": "https://www.eventbrite.com/d/sc--columbia/music/", "status": "ok", "http_code": 200, "events_found": 3, "dropped_offtopic": 1, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "eb_columbia2", "name": "Eventbrite — Columbia SC music p2", "type": "aggregator", "url": "https://www.eventbrite.com/d/sc--columbia/music/?page=2", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 1, "dropped_unplaced": 0, "dropped_far": 0, "method": "jsonld", "via": "curl", "reason": null, "note": null}, {"id": "steelhands", "name": "Steel Hands Brewing (Cayce)", "type": "venue", "url": "https://steelhandsbrewing.com/cayce/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "browser", "reason": null, "note": "Checked only; not scanned (no bot-wall bypass). | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"}, {"id": "bandsintown", "name": "Bandsintown Augusta", "type": "aggregator", "url": "https://www.bandsintown.com/c/augusta-ga", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "browser", "reason": null, "note": "Checked only; not scanned (no bot-wall bypass)."}, {"id": "songkick", "name": "Songkick Augusta metro", "type": "aggregator", "url": "https://www.songkick.com/metro-areas/17843-us-augusta", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "browser", "reason": null, "note": "Checked only; not scanned (no bot-wall bypass)."}, {"id": "jambase", "name": "JamBase Augusta", "type": "aggregator", "url": "https://www.jambase.com/concerts/us/georgia/concerts-in-augusta-area", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "browser", "reason": null, "note": "Checked only; not scanned (no bot-wall bypass)."}, {"id": "bandsintown_aiken", "name": "Bandsintown · Aiken", "type": "aggregator", "url": "https://www.bandsintown.com/c/aiken-sc", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 2, "dropped_far": 0, "method": "jsonld", "via": "browser", "reason": null, "note": null}, {"id": "bandsintown_columbia", "name": "Bandsintown · Columbia", "type": "aggregator", "url": "https://www.bandsintown.com/c/columbia-sc", "status": "ok", "http_code": 200, "events_found": 3, "dropped_offtopic": 0, "dropped_unplaced": 2, "dropped_far": 0, "method": "jsonld", "via": "browser", "reason": null, "note": null}, {"id": "tbred", "name": "Thoroughbred Country (Aiken area calendar)", "type": "aggregator", "url": "https://tbredcountry.org/events", "status": "ok", "http_code": 200, "events_found": 14, "dropped_offtopic": 10, "dropped_unplaced": 0, "dropped_far": 0, "method": "tec_api", "via": "curl", "reason": null, "note": null}, {"id": "northaugusta_city", "name": "City of North Augusta calendar", "type": "aggregator", "url": "https://www.northaugustasc.gov/government/advanced-components/custom-news-calendar", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 11, "dropped_far": 0, "method": "jsonld", "via": "browser", "reason": null, "note": null}, {"id": "srp", "name": "SRP Park (North Augusta)", "type": "venue", "url": "https://thesrppark.com/events-at-srp-park", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": "Baseball games / races are dropped; concerts, festivals, markets kept"}, {"id": "sacredheart", "name": "Sacred Heart Cultural Center", "type": "venue", "url": "https://sacredheartaugusta.org/events-grid/", "status": "empty", "http_code": 200, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": null, "note": "Candlelight concerts, markets | llm skipped: model /Users/sol/.hermes/models/Qwen3.5-4B-Q4_K_M.gguf on :18611"}, {"id": "sk_soulbar", "name": "Soul Bar (Songkick)", "type": "venue", "url": "https://www.songkick.com/venues/103375-soul-bar", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "Songkick venue page does not finish loading headless; Augusta lists cover it", "note": "address approximate (Nominatim has no POI) — pin placed on the Broad St block"}, {"id": "sk_stillwater", "name": "Stillwater Taproom (Songkick)", "type": "venue", "url": "https://www.songkick.com/venues/123735-stillwater-taproom", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "Songkick venue page does not finish loading headless; Augusta lists cover it", "note": null}, {"id": "sk_southbound", "name": "Southbound Smokehouse (Songkick)", "type": "venue", "url": "https://www.songkick.com/venues/4406120-southbound-smokehouse-2", "status": "skipped", "http_code": null, "events_found": 0, "dropped_offtopic": 0, "dropped_unplaced": 0, "dropped_far": 0, "method": null, "via": "curl", "reason": "Songkick venue page does not finish loading headless; Augusta lists cover it", "note": null}], "dropped_sources": [{"name": "The Country Club Dance Hall & Saloon (Augusta)", "reason": "Yelp lists it CLOSED (2026); site DNS fails"}, {"name": "Sky City (Augusta)", "reason": "Yelp lists CLOSED; skycityaugusta.com 404"}, {"name": "Main Street Public House (Columbia)", "reason": "Yelp lists CLOSED; no events page"}, {"name": "Riverwatch Brewery (Augusta)", "reason": "Augusta location closed (Post & Courier); site returns 526"}, {"name": "Aiken Brewing Company", "reason": "Closed 2023 (Aiken Standard); site 523"}, {"name": "Aiken Live / Discover Aiken series", "reason": "Covered via Visit Aiken events"}, {"name": "Famously Hot / Columbia tourism calendar", "reason": "famouslyhot.com/events 404; no working URL found"}, {"name": "Augusta Chronicle events", "reason": "paywalled (HTTP 402)"}, {"name": "Metro Spirit calendar", "reason": "site does not respond"}, {"name": "Jagwire (Augusta University) events", "reason": "/events 404; no public calendar feed found"}, {"name": "The Alley Downtown Taproom (Aiken)", "reason": "site does not respond; its shows are on Visit Aiken / Thoroughbred Country"}, {"name": "Le Chat Noir (Augusta)", "reason": "site does not respond"}, {"name": "Hopelands Gardens concerts (Aiken)", "reason": "seasonal (spring/summer); site does not respond"}, {"name": "Wild Wing Café Augusta", "reason": "location page 404"}, {"name": "Aiken Community Theatre", "reason": "no dated list on site; shows appear via Thoroughbred Country"}]};
+./evidence/augusta-photos/TASK3.md:1:TASK: Athena, collect a batch of additional photographs for Road Trips from Augusta. Only write inside evidence/augusta-photos/; do not edit site, commit or publish. Read local stops.js and events/this_week.json; existing uncommitted work is intentional. Smoke test one real photo first. Prioritize missing Places (Congaree, Beaufort waterfront, Phinizy Swamp, Bell Mountain, Brick Pond Park, Dreher Island and others), Wikimedia Commons CC or public domain only with verified credit; search categories and alternate names. Then missing This Week venues per events/TASK2.md (official sources allowed for credited hotlink, download for preview only). Target 6-12 distinct quality photos in this pass, no unrelated images, logos, generic placeholders or wrong towns. No paid services, private data or messages. Save photos and manifest.json (list of objects with file relative to output dir, name, id or venue, author, license, source_url, image_url), labeled contact.jpg for review. Visually inspect sheet. Include verify.py to test decode, duplicates, dimensions, and matches to missing entries; run it and report command/output and gaps, pending head review. unset PYTHONPATH. Keep this first batch bounded, about 5 minutes.
+./evidence/augusta-photos/TASK4.md:1:TASK: Athena apply the 6 approved images in evidence/augusta-photos/manifest.json only to still-empty cards in Road Trips from Augusta. Own only stops.js, new photos matching approved IDs, Southeast_Trip_Map.html via add_stop.rebuild_single(), events/this_week.json and .js (preserve uncommitted work), evidence/augusta-photos/check4.py. No git writes or publishing. unset PYTHONPATH. Check location and IDs, preserve existing photos exactly, use existing schema for photo credits incl license/source/author, Southbound credited official hotlink only matching venue branch. Save baseline snapshots of touched data under evidence/augusta-photos/before4 first. Write/run check4.py verifying no other changes, new images decode and Southbound loads. Report paths and results. No messages or real Tesla sends.
+./evidence/augusta-photos/run4.log:19:TASK: Athena apply the 6 approved images in evidence/augusta-photos/manifest.json only to still-empty cards in Road Trips from Augusta. Own only stops.js, new photos matching approved IDs, Southeast_Trip_Map.html via add_stop.rebuild_single(), events/this_week.json and .js (preserve uncommitted work), evidence/augusta-photos/check4.py. No git writes or publishing. unset PYTHONPATH. Check location and IDs, preserve existing photos exactly, use existing schema for photo credits incl license/source/author, Southbound credited official hotlink only matching venue branch. Save baseline snapshots of touched data under evidence/augusta-photos/before4 first. Write/run check4.py verifying no other changes, new images decode and Southbound loads. Report paths and results. No messages or real Tesla sends.
+./evidence/codex/event_images2.log:337:  "name": "Southbound Smokehouse",
+./evidence/codex/event_images2.log:453:misses are venues like Savannah River Brewing Co, Aiken County Farmers Market, Southbound Smokehouse, Govan's,
+./evidence/codex/event_images2.log:761:Live Music at Southbound Smokehouse Riverside | Southbound Smokehouse | none | shared banner rejected
+./evidence/codex/event_images2.log:880:Live Music at Southbound Smokehouse Riverside | Southbound Smokehouse | none | shared banner rejected
+./evidence/codex/event_images2.log:916:missing ['Aiken County Farmers Market', 'Crowne Plaza North Augusta', 'Forest Lake Manor', 'Govan’s Sports, Blues, and Soul Food', 'Market On Main', 'Merrill Gardens at Columbia', 'Southbound Smokehouse']
+./evidence/codex/event_images2.log:926:Unverified by head. The current output has 20/29 images: event page 11, Commons 3, venue site 6, Wikipedia 0, Openverse 0, web 0, none 9. No venues ended up using the web-search layer. Missing venues are Aiken County Farmers Market, Crowne Plaza North Augusta, Forest Lake Manor, Govan’s Sports, Blues, and Soul Food, Market On Main, Merrill Gardens at Columbia, and Southbound Smokehouse. The shared tourism-site banner was rejected; searches did not yield verified alternatives for these venues. The target of 29/29 was not reached.
+./fetch_photos.py:147:    add_stop.rebuild_single()
+./evidence/augusta-photos/run.log:25:TASK: Athena, collect a batch of additional photographs for Road Trips from Augusta. Only write inside evidence/augusta-photos/; do not edit site, commit or publish. Read local stops.js and events/this_week.json; existing uncommitted work is intentional. Smoke test one real photo first. Prioritize missing Places (Congaree, Beaufort waterfront, Phinizy Swamp, Bell Mountain, Brick Pond Park, Dreher Island and others), Wikimedia Commons CC or public domain only with verified credit; search categories and alternate names. Then missing This Week venues per events/TASK2.md (official sources allowed for credited hotlink, download for preview only). Target 6-12 distinct quality photos in this pass, no unrelated images, logos, generic placeholders or wrong towns. No paid services, private data or messages. Save photos and manifest.json (list of objects with file relative to output dir, name, id or venue, author, license, source_url, image_url), labeled contact.jpg for review. Visually inspect sheet. Include verify.py to test decode, duplicates, dimensions, and matches to missing entries; run it and report command/output and gaps, pending head review. unset PYTHONPATH. Keep this first batch bounded, about 5 minutes.total 16
+./evidence/augusta-photos/run.log:37:misses are venues like Savannah River Brewing Co, Aiken County Farmers Market, Southbound Smokehouse, Govan's,
+./evidence/augusta-photos/run.log:102:TASK: Athena, collect a batch of additional photographs for Road Trips from Augusta. Only write inside evidence/augusta-photos/; do not edit site, commit or publish. Read local stops.js and events/this_week.json; existing uncommitted work is intentional. Smoke test one real photo first. Prioritize missing Places (Congaree, Beaufort waterfront, Phinizy Swamp, Bell Mountain, Brick Pond Park, Dreher Island and others), Wikimedia Commons CC or public domain only with verified credit; search categories and alternate names. Then missing This Week venues per events/TASK2.md (official sources allowed for credited hotlink, download for preview only). Target 6-12 distinct quality photos in this pass, no unrelated images, logos, generic placeholders or wrong towns. No paid services, private data or messages. Save photos and manifest.json (list of objects with file relative to output dir, name, id or venue, author, license, source_url, image_url), labeled contact.jpg for review. Visually inspect sheet. Include verify.py to test decode, duplicates, dimensions, and matches to missing entries; run it and report command/output and gaps, pending head review. unset PYTHONPATH. Keep this first batch bounded, about 5 minutes.total 16
+./evidence/augusta-photos/run.log:474:['Aiken County Farmers Market', 'Crowne Plaza North Augusta', 'Forest Lake Manor', 'Govan’s Sports, Blues, and Soul Food', 'Market On Main', 'Merrill Gardens at Columbia', 'Southbound Smokehouse']
+./evidence/augusta-photos/run.log:644:ps://static.spotapps.co/website_images/ab_websites/119478_website/social_share_image.jpg" property="og:image"/><meta content="Southbound Smokehouse image" property="og:image:alt"/><meta content="image/png" property="og:image:type"/><meta content="636428413460795" property="fb:app_id"/><meta content="summary_large_image" name="
+./evidence/augusta-photos/run.log:669:Southbound Smokehouse North Augusta https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/
+./evidence/augusta-photos/run.log:694:manifest.append(dict(file='southbound-smokehouse-preview.jpg',name='Southbound Smokehouse',venue='Southbound Smokehouse',author='Southbound Smokehouse (photographer not specified)',license='Not specified; official-site hotlink only; local copy for preview',source_url='https://southboundsmokehouse.com/',image_url=url))
+./evidence/augusta-photos/run.log:695:print('Southbound Smokehouse',im.size)
+./evidence/augusta-photos/run.log:707:Southbound Smokehouse (1800, 1200)
+./evidence/augusta-photos/run.log:745:OK Southbound Smokehouse: 1800x1200, decode, unique, missing match
+./evidence/augusta-photos/run.log:751:It contains six distinct photos: five Commons images for Congaree, Beaufort waterfront, Phinizy Swamp, Bell Mountain, and Jumping Off Rock, plus an official-site image for Southbound Smokehouse. The Southbound download is **for preview only**; the manifest records the official image URL for a credited hotlink. I visually inspected the labeled sheet. The Bell Mountain image shows the mountain from Brasstown Bald, rather than the overlook itself.
+./evidence/augusta-photos/run.log:765:It contains six distinct photos: five Commons images for Congaree, Beaufort waterfront, Phinizy Swamp, Bell Mountain, and Jumping Off Rock, plus an official-site image for Southbound Smokehouse. The Southbound download is **for preview only**; the manifest records the official image URL for a credited hotlink. I visually inspected the labeled sheet. The Bell Mountain image shows the mountain from Brasstown Bald, rather than the overlook itself.
+./evidence/augusta-photos/collect.py:16:manifest.append(dict(file='southbound-smokehouse-preview.jpg',name='Southbound Smokehouse',venue='Southbound Smokehouse',author='Southbound Smokehouse (photographer not specified)',license='Not specified; official-site hotlink only; local copy for preview',source_url='https://southboundsmokehouse.com/',image_url=url))
+./evidence/augusta-photos/collect.py:17:print('Southbound Smokehouse',im.size)
+./handoff/Athena.md:26:Live Music at Southbound Smokehouse Riverside | Southbound Smokehouse | none | no image metadata; no matching Commons or Wikipedia photo
+./handoff/Athena.md:45:Unverified by head. The current output has 20/29 images: event page 11, Commons 3, venue site 6, Wikipedia 0, Openverse 0, web 0, none 9. No venues ended up using the web-search layer. Missing venues are Aiken County Farmers Market, Crowne Plaza North Augusta, Forest Lake Manor, Govan’s Sports, Blues, and Soul Food, Market On Main, Merrill Gardens at Columbia, and Southbound Smokehouse. The shared tourism-site banner was rejected; searches did not yield verified alternatives for these venues. The target of 29/29 was not reached.
+./add_stop.py:46:def rebuild_single():
+./add_stop.py:86:    save(src, m, keep); rebuild_single()
+./add_stop.py:125:    save(src, m, stops); rebuild_single()
+./add_stop.py:157:    save(src, m, stops); rebuild_single()
+
+exec
+/bin/zsh -lc "cat add_stop.py | head -75
+head -c 900 stops.js
+cat evidence/augusta-photos/verify.py
+rg -n 'photo_credit|photoCredit|photo_credit|license_url' stops.js | head" in /Users/sol/tripmap
+ succeeded in 0ms:
+#!/usr/bin/env python3
+"""Add / remove / list stops in stops.js and rebuild Southeast_Trip_Map.html.
+
+  python3 add_stop.py stop.json        add a stop from a JSON file
+  cat stop.json | python3 add_stop.py  ... or from stdin ("-" also works)
+  python3 add_stop.py --remove <id>
+  python3 add_stop.py --photo <id> <image>   use your own photo (resized to <=1200px jpeg q80)
+  python3 add_stop.py --list
+  python3 add_stop.py stop.json --no-osrm   skip the OSRM lookup (drive_* = null)
+  python3 add_stop.py stop.json --no-photo  skip the Wikipedia/Commons photo fetch
+
+Required keys: name, town, address, lat, lon, category, description.
+Optional: note (string) = Sol's personal line, shown as a quote on the card face and in the map callout.
+"""
+import datetime, json, os, re, ssl, subprocess, sys, urllib.error, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STOPS_JS = os.path.join(HERE, 'stops.js')
+INDEX = os.path.join(HERE, 'index.html')
+SINGLE = os.path.join(HERE, 'Southeast_Trip_Map.html')
+REQUIRED = ['name', 'town', 'address', 'lat', 'lon', 'category', 'description']
+CATEGORIES = ['Food & Drink', 'Event', 'State Park', 'Hike/Nature', 'Historic', 'Scenic Overlook', 'Beach/Coast']
+KEY_ORDER = ['id', 'name', 'town', 'state', 'address', 'lat', 'lon', 'category', 'description', 'highlights',
+             'hours', 'cost', 'website', 'phone', 'best_time', 'note', 'tips', 'drive_estimate', 'drive_minutes',
+             'drive_miles', 'drive_source', 'photo', 'photo_credit', 'source_urls', 'visited', 'added_on']
+
+
+def die(msg, code=1):
+    print('error: ' + msg, file=sys.stderr); sys.exit(code)
+
+
+def load():
+    src = open(STOPS_JS, encoding='utf-8').read()
+    m = re.search(r'const STOPS = (\[.*?\n\]);', src, re.S)
+    if not m: die('could not find STOPS array in stops.js')
+    h = re.search(r'const HOME = \{[^}]*\};', src)
+    hm = re.search(r"lat:\s*([\d.\-]+),\s*lon:\s*([\d.\-]+)", h.group(0))
+    return src, m, json.loads(m.group(1)), (float(hm.group(1)), float(hm.group(2)))
+
+
+def save(src, m, stops):
+    out = src[:m.start(1)] + json.dumps(stops, indent=2, ensure_ascii=False) + src[m.end(1):]
+    open(STOPS_JS, 'w', encoding='utf-8').write(out)
+
+
+def rebuild_single():
+    idx = open(INDEX, encoding='utf-8').read()
+    tag = '<script src="stops.js"></script>'
+    if tag not in idx: die('index.html has no stops.js script tag')
+    js = open(STOPS_JS, encoding='utf-8').read().replace('</script', '<\\/script')
+    open(SINGLE, 'w', encoding='utf-8').write(idx.replace(tag, '<script>\n' + js + '\n</script>'))
+
+
+def fetch(url):
+    def curl(): return json.loads(subprocess.check_output(['curl', '-s', '-m', '30', url]))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'tripmap/1.0'}), timeout=30) as r:
+            return json.load(r)
+    except ssl.SSLError:
+        return curl()
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, ssl.SSLError): return curl()
+        raise
+
+
+def osrm(home, lat, lon):
+    url = f"https://router.project-osrm.org/route/v1/driving/{home[1]},{home[0]};{lon},{lat}?overview=false"
+    rt = fetch(url)['routes'][0]
+    return round(rt['duration'] / 60), round(rt['distance'] / 1609.344, 1)
+
+
+def slug(name):
+    return re.sub(r'[^a-z0-9]+', '-', name.lower().replace('&', 'and')).strip('-')
+
+
+/*
+ * TRIP STOPS — edit me by hand.
+ *
+ * HOW TO ADD A STOP: copy any object in STOPS below, paste it at the end (before the closing ]),
+ * and change the fields. Required: id (unique lowercase slug), name, state ('GA'|'SC'|'TN'),
+ * lat, lon, category. Category is free text, but known ones get a color/legend entry
+ * (Food & Drink, Event, State Park, Hike/Nature, Historic, Scenic Overlook, Beach/Coast);
+ * anything new gets a gray marker. Optional (use null if unknown — card shows an
+ * "unverified" tag when hours or cost are null): town, address, description, highlights[],
+ * hours, cost, website, phone, best_time, tips[], source_urls[].
+ * Set visited:true to pre-mark a stop (the page also remembers ticks in the browser).
+ * Then run `python3 update_drive_times.py --only-missing` to fill drive_minutes / drive_miles
+ * from OSRM (drive_estimate is the research worker's rough guess,#!/usr/bin/env python3
+import hashlib,json,subprocess,sys
+from pathlib import Path
+from PIL import Image,ImageOps,ImageDraw
+out=Path(__file__).resolve().parent; root=out.parent.parent
+items=json.loads((out/'manifest.json').read_text())
+js="const fs=require('fs'),vm=require('vm'); const s=fs.readFileSync('stops.js','utf8'); console.log(JSON.stringify(vm.runInNewContext(s+';STOPS').filter(x=>!x.photo).map(x=>x.id)))"
+missing=set(json.loads(subprocess.check_output(['node','-e',js],cwd=root,text=True)))
+events=json.loads((root/'events/this_week.json').read_text())['events']; venues={e['venue'] for e in events if not e.get('image')}
+seen=set(); ids=set(); errors=[]
+sheet=Image.new('RGB',(1200,((len(items)+2)//3)*290),'white'); draw=ImageDraw.Draw(sheet)
+for n,item in enumerate(items):
+ try:
+  for k in ('file','name','author','license','source_url','image_url'): assert item.get(k),f'missing {k}'
+  path=(out/item['file']).resolve(); assert path.parent==out and path.is_file(),'invalid path'
+  digest=hashlib.sha256(path.read_bytes()).hexdigest(); assert digest not in seen,'duplicate file'; seen.add(digest)
+  im=Image.open(path); im.load(); w,h=im.size; assert w>=600 and h>=300,f'too small: {w}x{h}'
+  key=item.get('id') or item.get('venue'); assert key not in ids,'duplicate entry'; ids.add(key)
+  assert (item.get('id') in missing if item.get('id') else item.get('venue') in venues),'not a currently missing entry'
+  tile=ImageOps.contain(im.convert('RGB'),(380,245)); x=(n%3)*400+(400-tile.width)//2; y=(n//3)*290; sheet.paste(tile,(x,y)); draw.text(((n%3)*400+10,y+250),item['name'],fill='black')
+  print(f"OK {item['name']}: {w}x{h}, decode, unique, missing match")
+ except Exception as exc: errors.append(f"{item.get('name')}: {exc}")
+sheet.save(out/'contact.jpg',quality=90)
+print(f'{len(items)} images; {len(errors)} errors; {len(missing)} missing places and {len(venues)} missing venues in current data')
+for e in errors: print('ERROR',e)
+sys.exit(bool(errors))
+53:    "photo_credit": null
+89:    "photo_credit": null
+124:    "photo_credit": null
+159:    "photo_credit": null
+194:    "photo_credit": null
+230:    "photo_credit": {
+269:    "photo_credit": {
+308:    "photo_credit": {
+347:    "photo_credit": {
+387:    "photo_credit": {
+
+exec
+/bin/zsh -lc "sed -n '218,242p' stops.js
+unset PYTHONPATH; python3 - <<'PY'
+import add_stop,json
+_,_,s,_=add_stop.load()
+ids={x['id'] for x in json.load(open('evidence/augusta-photos/manifest.json')) if 'id' in x}
+for x in s:
+ if x['id'] in ids: print(json.dumps(x,ensure_ascii=False))
+e=json.load(open('events/this_week.json'))
+for x in e['events']:
+ if 'southbound' in (x.get('venue') or '').lower(): print(json.dumps(x,ensure_ascii=False))
+PY
+rg -n 'southbound|riverside|north augusta' evidence/augusta-photos/run.log | tail -12" in /Users/sol/tripmap
+ succeeded in 0ms:
+      "Check for trail closures"
+    ],
+    "drive_estimate": "3 h 45 min",
+    "drive_minutes": 318,
+    "drive_miles": 241.3,
+    "drive_source": "osrm",
+    "source_urls": [
+      "https://itsgeorgia.com/places/providence-canyon-state-park",
+      "https://www.americasstateparks.org/state-park/providence-canyon"
+    ],
+    "visited": false,
+    "photo": "photos/providence-canyon-state-park.jpg",
+    "photo_credit": {
+      "author": "Robbie Honerkamp",
+      "license": "CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Providence_Canyon_from_rim.jpg"
+    }
+  },
+  {
+    "id": "tallulah-gorge-state-park",
+    "name": "Tallulah Gorge State Park",
+    "town": "Tallulah Falls, GA",
+    "state": "GA",
+    "address": "338 Jane Hurt Yarn Dr, Tallulah Falls, GA 30573",
+    "lat": 34.73975,
+{"id": "bell-mountain", "name": "Bell Mountain", "town": "Hiawassee, GA", "state": "GA", "address": "220 Shake Rag Rd, Hiawassee, GA 30546", "lat": 34.9596, "lon": -83.7295, "category": "Scenic Overlook", "description": "A drive-up overlook park above Lake Chatuge with a historic site on Bell Mountain. You get lake and Blue Ridge views without hiking.", "highlights": ["Overlook over Lake Chatuge", "Picnic spots", "Short walks on site"], "hours": "Daily, roughly 8 am to dusk; road is gated at night and closed in bad weather (sources vary 6–8 pm)", "cost": "Free", "website": "https://www.facebook.com/BellMtn", "phone": "706-896-2276", "best_time": "Sunset and fall color", "tips": ["Dogs allowed on leash per one guide. Narrow mountain road. Raw address 'Bell Mountain Rd' corrected to Shake Rag Rd."], "drive_estimate": "3 h 30 min", "drive_minutes": 250, "drive_miles": 186.2, "drive_source": "osrm", "source_urls": ["https://www.yelp.com/biz/bell-mountain-hiawassee", "https://katiegadventures.com/bell-mountain-in-hiawassee-georgia-a-scenic-day-trip-from-atlanta", "https://deandrandmiketravel.com/bell-mountain-park-hiawassee-guide"], "visited": false, "photo": null, "photo_credit": null}
+{"id": "phinizy-swamp-nature-park", "name": "Phinizy Swamp Nature Park", "town": "Augusta, GA", "state": "GA", "address": "1858 Lock and Dam Rd, Augusta, GA 30906", "lat": 33.3847, "lon": -81.9686, "category": "Hike/Nature", "description": "A 1,100-acre wetland park with boardwalks, trails and constructed wetlands on the Augusta side of the Savannah region. It is good for birds, turtles and alligators.", "highlights": ["Boardwalk through swamp", "Birdwatching", "Walking and biking trails", "Nature center"], "hours": "Daily; ~7 am–7 pm Oct–Mar, 7 am–8 pm Apr–Sep (Explore Georgia lists 6:30 am–8 pm)", "cost": "Free", "website": "https://phinizycenter.org", "phone": "706-828-2109", "best_time": "Early morning; spring and fall migration", "tips": ["Bring bug spray in summer; watch for alligators. Website URL is likely, not verified."], "drive_estimate": "20 min", "drive_minutes": 19, "drive_miles": 9.8, "drive_source": "osrm", "source_urls": ["https://www.visitaugusta.com/listing/phinizy-swamp-nature-park/23", "https://exploregeorgia.org/augusta/outdoors-nature/trails-tours/phinizy-swamp-nature-park"], "visited": false, "photo": null, "photo_credit": null}
+{"id": "jumping-off-rock-overlook", "name": "Jumping Off Rock Overlook", "town": "Sunset, SC", "state": "SC", "address": "448 Horsepasture Rd, Sunset, SC 29685 (Jocassee Gorges, Jim Timmerman NRA)", "lat": 34.99, "lon": -82.94, "category": "Scenic Overlook", "description": "A rocky overlook above Lake Jocassee, reached by the Horsepasture Road in Jocassee Gorges. It offers wide views of the lake and mountains.", "highlights": ["Lake Jocassee view", "Scenic drive on Horsepasture Rd", "Short hike from the road"], "hours": "Horsepasture Rd is seasonally open: Mar 20–May 10 and Sep 15–Jan 15 per SCDNR map", "cost": "Free", "website": null, "phone": null, "best_time": "Fall color; check road open dates", "tips": ["Road is gravel and may be gated outside open season. Some Jocassee trails are closed for hurricane damage. Coordinates not independently verified."], "drive_estimate": "2 h 40 min", "drive_minutes": 285, "drive_miles": 154.2, "drive_source": "osrm", "source_urls": ["https://www.dnr.sc.gov/assets/maps/LowResJocasseeMap.pdf", "https://www.lakehartwellcountry.com/scenic-overlooks"], "visited": false, "photo": null, "photo_credit": null}
+{"id": "beaufort-waterfront", "name": "Beaufort waterfront", "town": "Beaufort, SC", "state": "SC", "address": "Henry C. Chambers Waterfront Park, 103 Charles St, Beaufort, SC 29902", "lat": 32.4325, "lon": -80.6725, "category": "Historic", "description": "A city park on the Beaufort River in the historic downtown, flanked by shops and restaurants. It is the departure point for several tours.", "highlights": ["Waterfront swings and walk", "Historic downtown", "Shops and restaurants"], "hours": "Open daily (park hours not confirmed)", "cost": "Free", "website": "https://www.cityofbeaufort.org", "phone": null, "best_time": "Spring and fall; evenings", "tips": ["Downtown parking mostly free or metered; walkable. Website is the city's home page."], "drive_estimate": "2 h 10 min", "drive_minutes": 173, "drive_miles": 116.6, "drive_source": "osrm", "source_urls": ["https://www.nps.gov/places/henry-c-chambers-waterfront-park.htm", "https://www.beaufort.com/henry-c-chambers-waterfront-park/"], "visited": false, "photo": null, "photo_credit": null}
+{"id": "congaree-national-park", "name": "Congaree National Park", "town": "Hopkins, SC", "state": "SC", "address": "100 National Park Rd, Hopkins, SC 29061 (Harry Hampton Visitor Center)", "lat": 33.7918, "lon": -80.7819, "category": "Hike/Nature", "description": "The largest old-growth bottomland hardwood forest in the US, with an elevated boardwalk through the floodplain. The 2.6-mile boardwalk loop is the main hike.", "highlights": ["2.6 mi Boardwalk Loop", "Champion trees", "Kayaking Cedar Creek"], "hours": "Park open daily; visitor center hours not confirmed", "cost": "Free; no entrance pass needed", "website": "https://www.nps.gov/cong", "phone": "803-776-4396", "best_time": "Spring/fall; mosquitoes are heavy in summer", "tips": ["Check water-level conditions; the boardwalk can flood. Raw coords were about 4 mi off; corrected to the visitor center."], "drive_estimate": "1 h 25 min", "drive_minutes": 132, "drive_miles": 91.5, "drive_source": "osrm", "source_urls": ["https://www.nps.gov/cong/planyourvisit/fees.htm", "https://www.nps.gov/cong/index.htm"], "visited": false, "photo": null, "photo_credit": null}
+{"title": "Live Music at Southbound Smokehouse Riverside", "performer": null, "date": "2026-12-23", "start_time": "21:00", "end_time": null, "category": "live music", "genre": "Arts & Culture, Live Music", "price": null, "url": "https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/", "venue": "Southbound Smokehouse", "venue_city": "North Augusta", "description": "@ Join Southbound Smokehouse, an easy atmosphere riverside restaurant by SRP Park in North Augusta, for a special evening of live music on select nights. Southbound Smokehouse 803.349.9306 View Organizer Website Southboundsmokehouse@gmail.c", "recurring": false, "date_inferred": false, "lat": 33.4859017, "lon": -81.9746431, "source_name": "Thoroughbred Country (Aiken area calendar)", "methods": ["tec_api"], "venue_state": "SC", "drive_minutes": 4, "drive_miles": 1.3, "urls": [{"name": "Thoroughbred Country (Aiken area calendar)", "url": "https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/"}], "id": "4f057330d7", "image": null, "image_credit": null}
+633:r=s.get('https://southboundsmokehouse.com/',timeout=20);print('SITE',r.status_code); print('\\n'.join(re.findall(r'.{0,100}(?:slideshow|og:image).{0,220}',r.text,flags=re.I)[:15]))
+650:ack_url=http://southboundsmokehouse.com/#" target="_self">Parties</a></div></div></li><li><img alt="slideshow photo number 2" src="//cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original"/><div class="uk-overlay-panel uk-overlay-backgro
+651:rside-village-southbound-smokehouse-events" target="_self">events</a></div></div></li><li><img alt="slideshow photo number 3" src="//cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/5d/0d1aaf5a914bdfa4c2249ecfcff4a1/:original"/><div class="uk-overlay-panel uk-overlay-backgro
+652:-village-southbound-smokehouse-food-menu" target="_self">Our Menu</a></div></div></li><li><img alt="slideshow photo number 4" src="//cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/74/1a9227e5b844afa68eb5f24928be5e/:original"/><div class="uk-overlay-panel uk-overlay-backgro
+653:ww.toasttab.com/southbound-smokehouse-ii/v3" target="_self">Order</a></div></div></li><li><img alt="slideshow photo number 5" src="//cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/00/6249975fa140e2953e97eeb0b1e134/:original"/><div class="uk-overlay-panel uk-overlay-backgro
+669:Southbound Smokehouse North Augusta https://tbredcountry.org/event/live-music-at-southbound-smokehouse-riverside-8/2026-12-23/
+693:r=s.get(url,timeout=30);r.raise_for_status();im=Image.open(io.BytesIO(r.content));im.load();im.convert('RGB').save(out/'southbound-smokehouse-preview.jpg',quality=92)
+694:manifest.append(dict(file='southbound-smokehouse-preview.jpg',name='Southbound Smokehouse',venue='Southbound Smokehouse',author='Southbound Smokehouse (photographer not specified)',license='Not specified; official-site hotlink only; local copy for preview',source_url='https://southboundsmokehouse.com/',image_url=url))
+
+codex
+The five place IDs all point to empty photo fields. The Southbound event is the North Augusta Riverside location, and the approved image appears in that branch’s official-site slideshow. I’ll snapshot the current files before applying the credits and images.
+exec
+/bin/zsh -lc 'mkdir -p evidence/augusta-photos/before4/events
+cp stops.js Southeast_Trip_Map.html evidence/augusta-photos/before4/
+cp events/this_week.json events/this_week.js evidence/augusta-photos/before4/events/
+head -c 120 events/this_week.json
+ls photos/congaree-national-park.jpg photos/beaufort-waterfront.jpg photos/phinizy-swamp-nature-park.jpg photos/bell-mountain.jpg photos/jumping-off-rock-overlook.jpg 2>/dev/null' in /Users/sol/tripmap
+ exited 1 in 0ms:
+{
+ "generated_at": "2026-12-21T07:13:49-05:00",
+ "week_start": "2026-12-21",
+ "week_end": "2026-12-27",
+ "home": {
+  "la
+exec
+/bin/zsh -lc "unset PYTHONPATH; python3 - <<'PY'
+import json,re,shutil
+from pathlib import Path
+import add_stop
+root=Path('.'); manifest=json.loads(Path('evidence/augusta-photos/manifest.json').read_text())
+src,m,stops,_=add_stop.load()
+for item in manifest:
+ if 'id' not in item: continue
+ matches=[x for x in stops if x['id']==item['id']]; assert len(matches)==1
+ stop=matches[0]; assert stop['name']==item['name'] and not stop.get('photo') and not stop.get('photo_credit')
+ target=root/'photos'/item['file']; assert not target.exists(); shutil.copyfile(Path('evidence/augusta-photos')/item['file'],target)
+ stop['photo']=str(target); stop['photo_credit']={k:item[k] for k in ('author','license','source_url')}
+ if item.get('license_url'): stop['photo_credit']['license_url']=item['license_url']
+ stop['photo_credit']['modifications']=item['modifications']
+add_stop.save(src,m,stops)
+item=manifest[-1]
+for file in ('events/this_week.json','events/this_week.js'):
+ p=Path(file); s=p.read_text(); prefix='const EVENTS=' if file.endswith('.js') else ''; suffix=';\\n' if prefix else ''
+ data=json.loads(s[len(prefix):].removesuffix(suffix)); matches=[e for e in data['events'] if e['id']=='4f057330d7']; assert len(matches)==1
+ e=matches[0]; assert e['venue']==item['venue'] and e['venue_city']=='North Augusta' and e['venue_state']=='SC' and 'Riverside' in e['title'] and not e.get('image') and not e.get('image_credit')
+ e['image']=item['image_url']; e['image_credit']={'source':'venue site','source_url':item['source_url'],'license':item['license'],'author':item['author']}
+ if prefix: out=prefix+json.dumps(data,ensure_ascii=False)+';\\n'
+ else: out=json.dumps(data,indent=1,ensure_ascii=False)+'\\n'
+ p.write_text(out)
+add_stop.rebuild_single()
+PY" in /Users/sol/tripmap
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "git diff --stat -- stops.js events/this_week.json events/this_week.js Southeast_Trip_Map.html
+ git diff --numstat -- events/this_week.json
+curl -L -sS --max-time 25 https://southboundsmokehouse.com/ | rg -o '.{0,100}03/2baf811048401c8224998b78326008.{0,250}' | head -1" in /Users/sol/tripmap
+ succeeded in 293ms:
+ Southeast_Trip_Map.html | 49 ++++++++++++++++++++++++-------
+ events/this_week.js     |  2 +-
+ events/this_week.json   | 78 ++++++++++++++++++++++++++++++++++++-------------
+ stops.js                | 49 ++++++++++++++++++++++++-------
+ 4 files changed, 137 insertions(+), 41 deletions(-)
+58	20	events/this_week.json
+.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/03/2baf811048401c8224998b78326008/:original"/><div class="uk-overlay-panel uk-overlay-background uk-overlay-fade uk-flex uk-flex-center uk-flex-middle uk-text-center"><div class="container"><h1>Live Music</h1><a class="custom-temp-btn hvr-fade" href="/north-augusta-riverside-village
+
+exec
+/bin/zsh -lc "cat > evidence/augusta-photos/check4.py <<'PY'
+#"'!/usr/bin/env python3
+"""Check the approved photo-only edits against the pre-task snapshots."""
+import io, json, re, subprocess
+from pathlib import Path
+from PIL import Image
+
+root = Path(__file__).resolve().parents[2]
+evidence = root / '"'evidence/augusta-photos'
+before = evidence / 'before4'
+manifest = json.loads((evidence / 'manifest.json').read_text())
+
+def stops(path):
+    text = path.read_text()
+    return json.loads(re.search(r'const STOPS = (\\[.*?\\n\\]);', text, re.S).group(1))
+
+def events(path):
+    text = path.read_text()
+    if path.suffix == '.js':
+        assert text.startswith('const EVENTS=') and text.rstrip().endswith(';')
+        text = text[len('const EVENTS='):].rstrip()[:-1]
+    return json.loads(text)
+
+old, new = stops(before / 'stops.js'), stops(root / 'stops.js')
+assert len(old) == len(new)
+items = {x['id']: x for x in manifest if 'id' in x}
+assert len(items) == 5
+changed = set()
+for a, b in zip(old, new):
+    assert a['id'] == b['id']
+    if a['id'] in items:
+        item = items[a['id']]
+        assert a['name'] == item['name'] and not a.get('photo') and not a.get('photo_credit')
+        credit = {k: item[k] for k in ('author', 'license', 'source_url')}
+        if item.get('license_url'): credit['license_url'] = item['license_url']
+        credit['modifications'] = item['modifications']
+        assert b['photo'] == 'photos/' + item['file'] and b['photo_credit'] == credit
+        image = root / b['photo']
+        assert image.read_bytes() == (evidence / item['file']).read_bytes()
+        with Image.open(image) as im:
+            im.load()
+            print(f\"OK {a['id']}: {im.size}, decoded and matches approved file\")
+        b = dict(b, photo=a.get('photo'), photo_credit=a.get('photo_credit'))
+        changed.add(a['id'])
+    assert a == b, a['id']
+assert changed == set(items)
+# Outside the array, stops.js must be byte-identical.
+pattern = r'const STOPS = \\[.*?\\n\\];'
+assert re.sub(pattern, 'STOPS', (before/'stops.js').read_text(), flags=re.S) == re.sub(pattern, 'STOPS', (root/'stops.js').read_text(), flags=re.S)
+item = next(x for x in manifest if x.get('venue'))
+for name in ('this_week.json', 'this_week.js'):
+    old, new = events(before/'events'/name), events(root/'events'/name)
+    assert len(old['events']) == len(new['events'])
+    count = 0
+    for a,b in zip(old['events'], new['events']):
+        if a['id'] == '4f057330d7':
+            assert a['venue'] == item['venue'] and a['venue_city'] == 'North Augusta' and a['venue_state'] == 'SC' and 'Riverside' in a['title']
+            assert not a.get('image') and not a.get('image_credit')
+            assert b['image'] == item['image_url']
+            assert b['image_credit'] == {'source':'venue site', 'source_url':item['source_url'], 'license':item['license'], 'author':item['author']}
+            b['image'], b['image_credit'] = a['image'], a['image_credit']
+            count += 1
+        assert a == b, a['id']
+    assert count == 1
+    old['events'] = new['events']
+    assert old == new
+    print(f'OK {name}: only Riverside event image and credit changed')
+assert events(root/'events/this_week.json') == events(root/'events/this_week.js')
+index = (root/'index.html').read_text()
+js = (root/'stops.js').read_text().replace('</script', '<\\\\/script')
+assert (root/'Southeast_Trip_Map.html').read_text() == index.replace('<script src=\"stops.js\"></script>', '<script>\\n'+js+'\\n</script>')
+print('OK single-file map matches rebuild_single output')
+url = item['image_url']
+raw = subprocess.check_output(['curl','-fLsS','--max-time','30',url])
+with Image.open(io.BytesIO(raw)) as im:
+    im.load()
+    print(f'OK Southbound official hotlink loads and decodes: {im.size}')
+page = subprocess.check_output(['curl','-fLsS','--max-time','30',item['source_url']], text=True)
+fragment = page.split(url.replace('https:', ''), 1)[1][:1000]
+assert 'north-augusta-riverside-village' in fragment
+print('OK official slideshow links the image to the North Augusta Riverside branch')
+print('PASS: approved changes only; existing stop and event data preserved')
+PY
+unset PYTHONPATH; python3 evidence/augusta-photos/check4.py" in /Users/sol/tripmap
+ succeeded in 782ms:
+OK bell-mountain: (1280, 853), decoded and matches approved file
+OK phinizy-swamp-nature-park: (1280, 960), decoded and matches approved file
+OK jumping-off-rock-overlook: (1280, 720), decoded and matches approved file
+OK beaufort-waterfront: (1280, 507), decoded and matches approved file
+OK congaree-national-park: (1280, 960), decoded and matches approved file
+OK this_week.json: only Riverside event image and credit changed
+OK this_week.js: only Riverside event image and credit changed
+OK single-file map matches rebuild_single output
+OK Southbound official hotlink loads and decodes: (1800, 1200)
+OK official slideshow links the image to the North Augusta Riverside branch
+PASS: approved changes only; existing stop and event data preserved
+
+codex
+Applied all six approved images: five local photos for the empty place cards and the official hotlink for the Southbound Smokehouse Riverside event. Photo credits include the available author, license, and source information.
+
+Baseline snapshots are in [before4](/Users/sol/tripmap/evidence/augusta-photos/before4). The verification script, [check4.py](/Users/sol/tripmap/evidence/augusta-photos/check4.py), passed with `PYTHONPATH` unset: it confirmed the approved changes against the snapshots, decoded the five local images, checked the rebuilt map, and loaded the Southbound hotlink.
+
+No changes were committed or published.
+tokens used
+27,649
+Applied all six approved images: five local photos for the empty place cards and the official hotlink for the Southbound Smokehouse Riverside event. Photo credits include the available author, license, and source information.
+
+Baseline snapshots are in [before4](/Users/sol/tripmap/evidence/augusta-photos/before4). The verification script, [check4.py](/Users/sol/tripmap/evidence/augusta-photos/check4.py), passed with `PYTHONPATH` unset: it confirmed the approved changes against the snapshots, decoded the five local images, checked the rebuilt map, and loaded the Southbound hotlink.
+
+No changes were committed or published.

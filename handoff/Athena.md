@@ -39,3 +39,9 @@ Run Club | Savannah River Brewing Co | none | image rejected or inaccessible; no
 Christmas in Hopelands | Hopelands Gardens | event page | https://tbredcountry.org/wp-content/uploads/2026/01/35th-Annual-Christmas-in-Hopelands-2026.jpg
 Counts: event page: 11, wikipedia: 0, commons: 0, none: 18
 ```
+
+## TASK2 — event images layer 2
+
+Unverified by head. The current output has 20/29 images: event page 11, Commons 3, venue site 6, Wikipedia 0, Openverse 0, web 0, none 9. No venues ended up using the web-search layer. Missing venues are Aiken County Farmers Market, Crowne Plaza North Augusta, Forest Lake Manor, Govan’s Sports, Blues, and Soul Food, Market On Main, Merrill Gardens at Columbia, and Southbound Smokehouse. The shared tourism-site banner was rejected; searches did not yield verified alternatives for these venues. The target of 29/29 was not reached.
+
+Contact sheet: `events/images_contact.jpg`; cache: `events/images_cache.json`. Reviewed the sheet and rejected the brewery logo and an unclear brewery crop; its current image is a food photo from the venue homepage. The contact sheet includes promotional event artwork. JSON and JavaScript parse. The initial forced run completed, but the final collision-retry adjustment has only been run without `--force`; it still needs a fresh forced-run verification and independent review. Commit: not created: sandbox denied creation of `.git/index.lock` (read-only `.git`). Progress file updates were also denied outside the writable roots. No push performed.

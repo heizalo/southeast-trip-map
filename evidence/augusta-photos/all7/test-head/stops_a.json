@@ -1,0 +1,511 @@
+[
+ {
+  "name": "Three Star Vineyard and Orchard",
+  "town": "Johnston, SC",
+  "address": "172 Holmes Pond Rd, Johnston, SC 29832",
+  "lat": 33.78531,
+  "lon": -81.79806,
+  "category": "Food & Drink",
+  "description": "Family vineyard and orchard in Edgefield County with a tasting room and events. A short, easy drive from North Augusta for wine and local produce.",
+  "highlights": [
+   "Wine tasting",
+   "Orchard and vineyard grounds",
+   "Special events"
+  ],
+  "hours": "Normal business hours; check site for current days",
+  "cost": "Tasting fees vary; not verified",
+  "website": "http://threestarvando.com",
+  "phone": "(803) 275-3200",
+  "best_time": "Weekends/harvest season; call ahead",
+  "drive_time_from_north_augusta": "40 min",
+  "tips": [
+   "Reservations highly encouraged on Saturdays and special events"
+  ],
+  "source_urls": [
+   "http://threestarvando.com",
+   "https://m.yelp.com/biz/three-star-vineyard-johnston"
+  ]
+ },
+ {
+  "name": "JumpinGoat Coffee Roasters & Tasting Room",
+  "town": "Cleveland, GA",
+  "address": "2404 Helen Hwy, Cleveland, GA 30528",
+  "lat": 34.63227,
+  "lon": -83.74637,
+  "category": "Food & Drink",
+  "description": "JumpinGoat's roastery and tasting room, with espresso, mead tasting and mountain views. Where the coffee is roasted.",
+  "highlights": [
+   "Espresso and roastery",
+   "Mead tasting",
+   "Live music Saturdays",
+   "Dog park"
+  ],
+  "hours": "Mon-Fri 9-5:30, Sat 10-5:30, Sun 10-5 (per listing; verify)",
+  "cost": "Pay per item",
+  "website": "https://www.jumpingoatcoffeeroasters.com",
+  "phone": "(706) 219-3854",
+  "best_time": "Saturday for live music; clear days for Mt Yonah view",
+  "drive_time_from_north_augusta": "2 h 25 min",
+  "tips": [
+   "Has a dog park"
+  ],
+  "source_urls": [
+   "https://gamountainsguide.com/jumpingoat-coffee-roasters-and-tasting-room",
+   "https://www.youtube.com/watch?v=deeZ_qIpZis"
+  ]
+ },
+ {
+  "name": "JumpinGoat Coffee Roasters",
+  "town": "Helen, GA",
+  "address": "7086 South Main St, Helen, GA 30545",
+  "lat": 34.69766,
+  "lon": -83.72004,
+  "category": "Food & Drink",
+  "description": "Coffee shop in historic Nacoochee Village right on the river, where you can watch trout swim. Easy stop near Helen.",
+  "highlights": [
+   "Riverside coffee",
+   "Watch trout in the river",
+   "Nacoochee Village"
+  ],
+  "hours": "Nacoochee Village listing: Mon-Fri 10-4, Sat-Sun 10-5 (verify)",
+  "cost": "Pay per item",
+  "website": "https://www.jumpingoatcoffeeroasters.com/pages/locations",
+  "phone": "706-892-1207",
+  "best_time": "Morning; pair with Anna Ruby Falls",
+  "drive_time_from_north_augusta": "2 h 35 min",
+  "tips": [
+   "Village listing shows 7082 S Main; site says 7086"
+  ],
+  "source_urls": [
+   "https://www.jumpingoatcoffeeroasters.com/pages/locations",
+   "https://nacoocheevillage.com/pf/jumpingoat-coffee"
+  ]
+ },
+ {
+  "name": "Central Carolina Comic Con",
+  "town": "Columbia, SC",
+  "address": "1200 Rosewood Dr, Columbia, SC 29201 (SC State Fairgrounds)",
+  "lat": 33.97754,
+  "lon": -81.01863,
+  "category": "Event",
+  "description": "Two-day pop-culture convention with guests from film, TV, anime, comics and cosplay. Held Jan 16-17, 2027.",
+  "highlights": [
+   "Celebrity guest Q&As",
+   "Cosplay",
+   "Comics and vendors"
+  ],
+  "hours": "Jan 16-17, 2027 (daily hours not verified)",
+  "cost": "Ticket required; prices not verified",
+  "website": "https://www.centralcarolinacomiccon.com",
+  "phone": null,
+  "best_time": "Jan 16-17, 2027",
+  "drive_time_from_north_augusta": "1 h 15 min",
+  "tips": [
+   "Buy tickets at the website"
+  ],
+  "source_urls": [
+   "https://www.centralcarolinacomiccon.com/tickets",
+   "https://www.centralcarolinacomiccon.com/faq"
+  ]
+ },
+ {
+  "name": "Atlanta Christkindl Market",
+  "town": "Lawrenceville, GA",
+  "address": "Lawrenceville Lawn, 210 Luckie St, Lawrenceville, GA",
+  "lat": 33.95444,
+  "lon": -83.98681,
+  "category": "Event",
+  "description": "German-style Christmas market with about 90 vendors and a 50-foot Ferris wheel, moved to Lawrenceville in 2025. Runs Nov 20-Dec 24, 2026.",
+  "highlights": [
+   "Vendor stalls",
+   "Ferris wheel",
+   "Holiday food"
+  ],
+  "hours": "Wed-Thu 3-9pm, Fri-Sun 11am-9pm; some extra days (Nov 23-25, Dec 21-23); closed some days e.g. Nov 26",
+  "cost": "Free admission",
+  "website": "https://www.christkindlmarket.com",
+  "phone": null,
+  "best_time": "Weekday evenings for fewer crowds",
+  "drive_time_from_north_augusta": "2 h 30 min",
+  "tips": [
+   "Check official calendar for closed days"
+  ],
+  "source_urls": [
+   "https://www.lawrencevillega.org/CivicAlerts.aspx?AID=579",
+   "https://wonderfulwanderings.com/united-states/atlanta/christmas-markets"
+  ]
+ },
+ {
+  "name": "Providence Canyon State Park",
+  "town": "Lumpkin, GA",
+  "address": "8930 Canyon Rd, Lumpkin, GA 31815",
+  "lat": 32.06445,
+  "lon": -84.92191,
+  "category": "State Park",
+  "description": "'Little Grand Canyon' of Georgia: colorful eroded canyons with overlooks and hiking trails.",
+  "highlights": [
+   "Canyon rim overlooks",
+   "Canyon floor hike",
+   "Backcountry trail"
+  ],
+  "hours": "Park 7am-6pm (Sep 15-Apr 14), 7am-9pm (Apr 15-Sep 14); visitor center 8-5",
+  "cost": "GA ParkPass $10/vehicle/day (some sources say $5)",
+  "website": "https://gastateparks.org/ProvidenceCanyon",
+  "phone": null,
+  "best_time": "Spring/fall; sunrise/morning light",
+  "drive_time_from_north_augusta": "3 h 45 min",
+  "tips": [
+   "Canyon floor can be muddy",
+   "Check for trail closures"
+  ],
+  "source_urls": [
+   "https://itsgeorgia.com/places/providence-canyon-state-park",
+   "https://www.americasstateparks.org/state-park/providence-canyon"
+  ]
+ },
+ {
+  "name": "Tallulah Gorge State Park",
+  "town": "Tallulah Falls, GA",
+  "address": "338 Jane Hurt Yarn Dr, Tallulah Falls, GA 30573",
+  "lat": 34.73975,
+  "lon": -83.39523,
+  "category": "State Park",
+  "description": "1,000-foot-deep gorge with rim trails, overlooks and a suspension bridge. Start at the interpretive center.",
+  "highlights": [
+   "Rim overlook trails",
+   "Suspension bridge",
+   "Gorge floor (permit)"
+  ],
+  "hours": "Park roughly 7am-10pm (sources vary); office 8am-5pm",
+  "cost": "ParkPass $10/vehicle; gorge floor permits free but limited to ~100/day",
+  "website": "https://gastateparks.org/TallulahGorge",
+  "phone": "(706) 754-7981",
+  "best_time": "Spring-fall; arrive early on weekends for permits",
+  "drive_time_from_north_augusta": "2 h 10 min",
+  "tips": [
+   "Gorge floor is strenuous with many stairs"
+  ],
+  "source_urls": [
+   "https://exploregeorgia.org/tallulah-falls/outdoors-nature/fall-color/tallulah-gorge-state-park",
+   "https://traveltheparks.com/tallulah-gorge-state-park-georgias-grand-canyon-adventure"
+  ]
+ },
+ {
+  "name": "Lula Lake Land Trust",
+  "town": "Lookout Mountain, GA",
+  "address": "5000 Lula Lake Rd, Lookout Mountain, GA",
+  "lat": 34.92187,
+  "lon": -85.3806,
+  "category": "Hike/Nature",
+  "description": "Land trust preserve with 8+ miles of trails, bluff views and a 120-ft waterfall. Core Preserve opens only on Open Gate Days.",
+  "highlights": [
+   "Lula Falls",
+   "Bluff views",
+   "8+ miles of trails"
+  ],
+  "hours": "Open Gate Days, 9am-5pm (e.g., Dec 5-6, 2026)",
+  "cost": "$16 per reservation (per listing)",
+  "website": "https://www.lulalake.org",
+  "phone": null,
+  "best_time": "Open Gate Days only; reserve early",
+  "drive_time_from_north_augusta": "3 h 50 min",
+  "tips": [
+   "Reservations required, they sell out"
+  ],
+  "source_urls": [
+   "https://noogafinder.com/events/open-gate-days-lula-lake-land-trust-december-2026",
+   "https://www.walkerrocks.com/event-details/lula-lake-land-trust-open-gate-days-2026-06-07-09-00"
+  ]
+ },
+ {
+  "name": "Cloudland Canyon State Park",
+  "town": "Rising Fawn, GA",
+  "address": "122 Cloudland Canyon Park Rd, Rising Fawn, GA 30738",
+  "lat": 34.84026,
+  "lon": -85.48288,
+  "category": "State Park",
+  "description": "3,538-acre park with a deep canyon, overlooks and waterfall hikes.",
+  "highlights": [
+   "Canyon overlooks",
+   "Waterfall stairs/trails",
+   "Hiking"
+  ],
+  "hours": "7am-10pm daily",
+  "cost": "ParkPass $10/vehicle/day (some sources say $5)",
+  "website": "https://gastateparks.org/CloudlandCanyon",
+  "phone": null,
+  "best_time": "Fall color; spring waterfalls",
+  "drive_time_from_north_augusta": "4 h",
+  "tips": [
+   "Waterfall trail has hundreds of stairs"
+  ],
+  "source_urls": [
+   "https://itsgeorgia.com/places/cloudland-canyon-state-park",
+   "https://traveltheparks.com/cloudland-canyon-state-park-complete-guide-for-everything-you-need-to-know-before-you-go"
+  ]
+ },
+ {
+  "name": "Mount Le Conte via Alum Cave",
+  "town": "Gatlinburg, TN",
+  "address": "Alum Cave Trailhead, Newfound Gap Rd, Great Smoky Mountains National Park, TN",
+  "lat": 35.629,
+  "lon": -83.451,
+  "category": "Hike/Nature",
+  "description": "Strenuous ~10-11 mile round trip to the third-highest peak in the Smokies via Arch Rock and Alum Cave Bluffs, ~2,763 ft gain.",
+  "highlights": [
+   "Arch Rock",
+   "Alum Cave Bluffs",
+   "Cabled ledges",
+   "LeConte summit"
+  ],
+  "hours": "Trail open daily; start early",
+  "cost": "Free entry; GSMNP parking tag required (fee not verified here)",
+  "website": "https://www.nps.gov/grsm",
+  "phone": null,
+  "best_time": "Spring-fall, start at dawn",
+  "drive_time_from_north_augusta": "4 h 15 min",
+  "tips": [
+   "Lodge reservations are separate",
+   "Dogs not allowed on trail"
+  ],
+  "source_urls": [
+   "https://mysmokymountainguide.com/gsmnp/alum-cave-trail-mt-leconte"
+  ]
+ },
+ {
+  "name": "The Pink House",
+  "town": "Charleston, SC",
+  "address": "17 Chalmers St, Charleston, SC 29401",
+  "lat": 32.7783,
+  "lon": -79.9292,
+  "category": "Historic",
+  "description": "Circa-1712 Bermuda stone building, one of Charleston's oldest, with a natural pink hue. Private; view from the street.",
+  "highlights": [
+   "Cobblestone Chalmers St",
+   "Photo stop"
+  ],
+  "hours": "Exterior only",
+  "cost": "Free",
+  "website": null,
+  "phone": null,
+  "best_time": "Morning for fewer crowds",
+  "drive_time_from_north_augusta": "2 h",
+  "tips": [
+   "Private property; stay on the street",
+   "Combine with Rainbow Row and Dock Street Theatre"
+  ],
+  "source_urls": [
+   "https://www.charlestonshistory.com/charleston-pink-house",
+   "https://historicalcityguide.com/historical-content/pink-house-charleston-preservation-and-the-true-history-of-17-chalmers-street"
+  ]
+ },
+ {
+  "name": "Dock Street Theatre",
+  "town": "Charleston, SC",
+  "address": "135 Church St, Charleston, SC 29401",
+  "lat": 32.7796,
+  "lon": -79.9301,
+  "category": "Historic",
+  "description": "Historic performing arts venue in the French Quarter hosting plays such as A Christmas Carol in Dec 2026.",
+  "highlights": [
+   "Live theatre",
+   "Historic architecture"
+  ],
+  "hours": "Varies by performance",
+  "cost": "Ticket prices vary by show",
+  "website": null,
+  "phone": null,
+  "best_time": "Check performance schedule",
+  "drive_time_from_north_augusta": "2 h",
+  "tips": [
+   "Buy tickets via the venue's official box office"
+  ],
+  "source_urls": [
+   "https://buytickets.com/venues/dock-street-theatre"
+  ]
+ },
+ {
+  "name": "Old City Jail",
+  "town": "Charleston, SC",
+  "address": "21 Magazine St, Charleston, SC 29401",
+  "lat": 32.7797,
+  "lon": -79.9376,
+  "category": "Historic",
+  "description": "Historic Charleston jail, now privately owned and used for events; not open for walk-ins. Visit via evening haunted tour.",
+  "highlights": [
+   "Haunted Jail Tour",
+   "Exterior views"
+  ],
+  "hours": "Evening tours",
+  "cost": "Tours from $39 adult, $29 ages 10-12",
+  "website": "https://www.bulldogtours.com/tours/charleston-haunted-jail-tour/3",
+  "phone": "(843) 722-8687",
+  "best_time": "Evenings",
+  "drive_time_from_north_augusta": "2 h",
+  "tips": [
+   "Not recommended for young children",
+   "Tour is about 45 min"
+  ],
+  "source_urls": [
+   "https://www.bulldogtours.com/tours/charleston-haunted-jail-tour/3",
+   "https://nightlyspirits.com/the-old-charleston-jail"
+  ]
+ },
+ {
+  "name": "The Pelican Inn",
+  "town": "Pawleys Island, SC",
+  "address": "506 Myrtle Ave, Pawleys Island, SC 29585",
+  "lat": 33.418,
+  "lon": -79.124,
+  "category": "Historic",
+  "description": "Eight-room bed and breakfast built in the 1840s as a summer home, one of the original houses on Pawleys Island.",
+  "highlights": [
+   "Historic inn",
+   "Beach nearby"
+  ],
+  "hours": "Lodging; check-in times not verified",
+  "cost": "Room rates vary",
+  "website": "https://www.pawleyspelican.com",
+  "phone": null,
+  "best_time": "Spring/fall",
+  "drive_time_from_north_augusta": "3 h 15 min",
+  "tips": [
+   "Book ahead"
+  ],
+  "source_urls": [
+   "https://www.pawleyspelican.com/our-story-1",
+   "https://www.outerbanks.com/the-pelican-inn.html"
+  ]
+ },
+ {
+  "name": "Crybaby Bridge",
+  "town": "Anderson, SC",
+  "address": "High Shoals Rd at Rocky River, Anderson, SC 29621",
+  "lat": 34.44718,
+  "lon": -82.60219,
+  "category": "Historic",
+  "description": "Century-old steel truss bridge bypassed by a concrete bridge in 1987, with a local ghost legend. Reportedly walkable.",
+  "highlights": [
+   "Old steel truss bridge",
+   "Rocky River"
+  ],
+  "hours": "Not applicable",
+  "cost": "Free",
+  "website": null,
+  "phone": null,
+  "best_time": "Daytime",
+  "drive_time_from_north_augusta": "1 h 45 min",
+  "tips": [
+   "Parking and access unverified; respect nearby property"
+  ],
+  "source_urls": [
+   "https://www.southcarolinahauntedhouses.com/real-haunt/cry-baby-bridge.html"
+  ]
+ },
+ {
+  "name": "Caesars Head State Park & Overlook",
+  "town": "Cleveland, SC",
+  "address": "8155 Geer Hwy, Cleveland, SC 29635",
+  "lat": 35.105,
+  "lon": -82.624,
+  "category": "Scenic Overlook",
+  "description": "Park on the Blue Ridge Escarpment with a summit overlook, visitor center and trails.",
+  "highlights": [
+   "Summit overlook",
+   "Raptor migration in fall",
+   "Trails"
+  ],
+  "hours": "9am-6pm daily; to sunset during daylight saving; office 9-5",
+  "cost": "$3 adult, $1.50 SC seniors, $1 ages 6-15, 5 and under free",
+  "website": "https://southcarolinaparks.com/caesars-head",
+  "phone": null,
+  "best_time": "Fall hawk migration; clear days",
+  "drive_time_from_north_augusta": "2 h 15 min",
+  "tips": [
+   "Trails close 1 hour before dark"
+  ],
+  "source_urls": [
+   "https://southcarolinaparks.com/caesars-head"
+  ]
+ },
+ {
+  "name": "Emery Creek Falls",
+  "town": "Chatsworth, GA",
+  "address": "Emery Creek Trailhead (Trail #97), Holly Creek Rd (FS 18), Chatsworth, GA",
+  "lat": 34.811,
+  "lon": -84.654,
+  "category": "Hike/Nature",
+  "description": "Hike along Emery Creek in the Chattahoochee National Forest to a waterfall, with rocky, rooty sections and creek crossings.",
+  "highlights": [
+   "Waterfall",
+   "Creek hike",
+   "Holly Creek"
+  ],
+  "hours": "Dawn to dusk",
+  "cost": "Free",
+  "website": null,
+  "phone": null,
+  "best_time": "Spring after rain",
+  "drive_time_from_north_augusta": "3 h 45 min",
+  "tips": [
+   "Rooty, rocky trail; forest roads"
+  ],
+  "source_urls": [
+   "https://www.hikingproject.com/trail/7088014/emery-creek-falls",
+   "https://www.atlantatrails.com?p=1618"
+  ]
+ },
+ {
+  "name": "Fort Mountain State Park",
+  "town": "Chatsworth, GA",
+  "address": "181 Fort Mountain Park Rd, Chatsworth, GA 30705",
+  "lat": 34.7613,
+  "lon": -84.7027,
+  "category": "State Park",
+  "description": "Mountain park with trails, a fire tower and an ancient stone wall.",
+  "highlights": [
+   "Fire tower",
+   "Hiking trails",
+   "Overlooks"
+  ],
+  "hours": "Park 7am-10pm; office 8am-5pm",
+  "cost": "ParkPass $10/vehicle",
+  "website": "https://gastateparks.org/Fortmountain",
+  "phone": "(706) 422-1932",
+  "best_time": "Fall color",
+  "drive_time_from_north_augusta": "3 h",
+  "tips": [
+   "Parking fee required"
+  ],
+  "source_urls": [
+   "https://gastateparks.org/Fortmountain",
+   "https://exploregeorgia.org/chatsworth/outdoors-nature/hiking/fort-mountain-state-park"
+  ]
+ },
+ {
+  "name": "Anna Ruby Falls",
+  "town": "Helen, GA",
+  "address": "Anna Ruby Falls Rd, Helen, GA 30545 (via Unicoi State Park)",
+  "lat": 34.75,
+  "lon": -83.714,
+  "category": "Hike/Nature",
+  "description": "Twin waterfalls reached by a short paved trail in Chattahoochee National Forest, operated by FIND Outdoors.",
+  "highlights": [
+   "Twin falls",
+   "Short paved trail"
+  ],
+  "hours": "Typically 9am-6pm in main season, last ticket 5pm; hours vary",
+  "cost": "$6 admission (per helenga.org)",
+  "website": "https://gofindoutdoors.org/anna-ruby-admissions/",
+  "phone": null,
+  "best_time": "Spring after rain",
+  "drive_time_from_north_augusta": "2 h 35 min",
+  "tips": [
+   "Pay on arrival"
+  ],
+  "source_urls": [
+   "https://gofindoutdoors.org/anna-ruby-admissions/",
+   "https://helenga.org/anna-ruby-falls-visitor-center/"
+  ]
+ }
+]
