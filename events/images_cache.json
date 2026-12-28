@@ -242,5 +242,332 @@
    "source_url": "https://www.savannahriverbrew.com/"
   },
   "checked_at": 1797996821.116582
+ },
+ "https://tbredcountry.org/event/aiken-county-farmers-market-5/2026-12-29/": {
+  "reason": "no image metadata",
+  "checked_at": 1798460507.8434298
+ },
+ "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-30/": {
+  "reason": "image rejected or inaccessible",
+  "checked_at": 1798460510.7384582
+ },
+ "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325223348": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1186361077%2F3004587359143%2F1%2Foriginal.20260607-214640?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ffcc76b66ef812c97e59e1eea5049099",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/wine-down-wednesday-tickets-1991325223348",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460511.3175402
+ },
+ "https://tbredcountry.org/event/live-music-salt-marrow-parlor-bar/2026-12-30/": {
+  "reason": "no image metadata",
+  "checked_at": 1798460514.184591
+ },
+ "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607102537": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F686432419%2F1910693832643%2F1%2Foriginal.20240131-034511?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C45%2C1440%2C720&s=d1af766b2749a0b7afb1dca539cd1ded",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/saw-the-musical-the-unauthorized-parody-of-saw-south-carolina-tickets-1994607102537",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460514.656949
+ },
+ "https://www.bandsintown.com/e/108978378-tokyo-joe-at-o'hara's-public-house?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/22375488.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/108978378-tokyo-joe-at-o'hara's-public-house?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460552.4076428
+ },
+ "https://tbredcountry.org/event/aiken-county-farmers-market-6/2026-12-31/": {
+  "reason": "no image metadata",
+  "checked_at": 1798460555.42943
+ },
+ "https://tbredcountry.org/event/festival-of-trees-2026/2026-12-31/": {
+  "reason": "image rejected or inaccessible",
+  "checked_at": 1798460558.2609978
+ },
+ "https://www.bandsintown.com/e/109103131-eternal-harmony-at-beulah-united-methodist-church?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1798460628.577352
+ },
+ "https://www.bandsintown.com/e/109165805-cody-webb-at-skyline-club?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/24354009.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/109165805-cody-webb-at-skyline-club?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460667.703892
+ },
+ "https://www.bandsintown.com/e/108996499-interstate-exiles-at-518-smokehouse?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1798460738.0209348
+ },
+ "https://www.eventbrite.com/e/sanwar-new-years-eve-bash-tickets-2004732607194": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197796604%2F2994674820712%2F1%2Foriginal.20261111-203412?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=6f45fd2082d25f08c8332c37bd1363d1",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/sanwar-new-years-eve-bash-tickets-2004732607194",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460738.622862
+ },
+ "https://www.bandsintown.com/e/107824831-anybody's-guess-at-the-reserve-club-at-woodside?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/9118486.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/107824831-anybody's-guess-at-the-reserve-club-at-woodside?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460755.1132789
+ },
+ "https://www.songkick.com/concerts/43583442-mary-kate-farmer-at-dirty-boots?utm_medium=organic&utm_source=microformat": {
+  "image": "https://images.sk-static.com/images/media/profile_images/artists/10256549/huge_avatar",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.songkick.com/concerts/43583442-mary-kate-farmer-at-dirty-boots?utm_medium=organic&utm_source=microformat",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460767.7272162
+ },
+ "https://www.eventbrite.com/e/midnight-masquerade-a-new-years-eve-celebration-with-mike-stone-tickets-2005152760885": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198407817%2F565302958415%2F1%2Foriginal.20261120-181809?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=d7f85ad1755cb29e535302266bb413cd",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/midnight-masquerade-a-new-years-eve-celebration-with-mike-stone-tickets-2005152760885",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460768.199359
+ },
+ "https://tinroofcolumbia.com/": {
+  "reason": "no image metadata",
+  "checked_at": 1798460768.5937421
+ },
+ "https://tbredcountry.org/event/royal-aikenites-holiday-gala-scholarship-ball-2/": {
+  "reason": "image rejected or inaccessible",
+  "checked_at": 1798460771.418242
+ },
+ "https://www.eventbrite.com/e/smokeds-5th-annual-red-carpet-new-years-eve-tickets-2004966323245": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198184480%2F239016482986%2F1%2Foriginal.20261117-190745?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.133&fp-y=0.509&s=507316e68af7d479d93c2bb98619294b",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/smokeds-5th-annual-red-carpet-new-years-eve-tickets-2004966323245",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460771.882695
+ },
+ "https://www.eventbrite.com/e/topgolf-augusta-new-years-eve-2027-tickets-2005417437540": {
+  "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198630908%2F838454693163%2F1%2Foriginal.20261124-185807?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=0c8fd7bc91d320f093b649ce9814da77",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.eventbrite.com/e/topgolf-augusta-new-years-eve-2027-tickets-2005417437540",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460773.021089
+ },
+ "https://www.bandsintown.com/e/108620004-haley-bundy-at-tin-roof?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1798460843.367074
+ },
+ "https://tbredcountry.org/event/festival-of-trees-2026/2027-01-01/": {
+  "reason": "image rejected or inaccessible",
+  "checked_at": 1798460846.501025
+ },
+ "https://tbredcountry.org/event/first-friday-pickleball-pizza-3/2027-01-01/": {
+  "reason": "image rejected or inaccessible",
+  "checked_at": 1798460850.190111
+ },
+ "https://www.bandsintown.com/e/109017157-seneca-burns-at-art-bar?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1798460920.54033
+ },
+ "https://www.bandsintown.com/e/109160991-bad-association-at-art-bar?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/26739959.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/109160991-bad-association-at-art-bar?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798460926.031639
+ },
+ "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2027-01-01/": {
+  "reason": "no image metadata",
+  "checked_at": 1798460928.903291
+ },
+ "https://www.bandsintown.com/e/109219743-phantom-dan-at-art-bar?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1798460999.2071428
+ },
+ "https://www.bandsintown.com/e/108620010-haley-bundy-at-tin-roof?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/25600943.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/108620010-haley-bundy-at-tin-roof?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798461040.638222
+ },
+ "https://tbredcountry.org/event/aiken-county-farmers-market-9/2027-01-02/": {
+  "reason": "no image metadata",
+  "checked_at": 1798461043.520202
+ },
+ "https://tbredcountry.org/event/festival-of-trees-2026/2027-01-02/": {
+  "reason": "image rejected or inaccessible",
+  "checked_at": 1798461046.315639
+ },
+ "https://www.bandsintown.com/e/109182405-down-430-at-palmetto-seafood-bar-and-grill?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1798461116.632589
+ },
+ "https://www.bandsintown.com/e/109312360-prettier-than-matt-at-boho-links?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/18582940.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/109312360-prettier-than-matt-at-boho-links?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798461131.21958
+ },
+ "https://tbredcountry.org/event/live-music-govans-sports-blues-and-soul-food-2/2027-01-02/": {
+  "reason": "no image metadata",
+  "checked_at": 1798461134.1309838
+ },
+ "https://www.bandsintown.com/e/109120104-tokyo-joe-at-lj's-par-and-grill?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/22375488.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/109120104-tokyo-joe-at-lj's-par-and-grill?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798461180.501848
+ },
+ "https://www.bandsintown.com/e/109253988-fringe-benefits-band-at-the-midlands-break-room-llc?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1798461250.830534
+ },
+ "https://www.bandsintown.com/e/108620011-haley-bundy-at-tin-roof?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/25600943.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/108620011-haley-bundy-at-tin-roof?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798461301.020587
+ },
+ "https://www.bandsintown.com/e/109312361-prettier-than-matt-at-hazelwood-brewing-company?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/18582940.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/109312361-prettier-than-matt-at-hazelwood-brewing-company?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798461341.468212
+ },
+ "https://www.bandsintown.com/e/109314732-mercy's-well-at-faith-baptist-church?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1798461411.782273
+ },
+ "https://www.bandsintown.com/e/109143694-shellem-cline-music-at-sandy-level-baptist-church?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/16090854.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/109143694-shellem-cline-music-at-sandy-level-baptist-church?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798461450.157511
+ },
+ "https://www.bandsintown.com/e/109306044-the-abbey-elmore-band-at-market-on-main?came_from=209": {
+  "image": "https://photos.bandsintown.com/thumb/13224813.jpeg",
+  "kind": "jsonld",
+  "credit": {
+   "source": "event page",
+   "source_url": "https://www.bandsintown.com/e/109306044-the-abbey-elmore-band-at-market-on-main?came_from=209",
+   "license": "Not specified",
+   "author": "Not specified"
+  },
+  "checked_at": 1798461460.208278
+ },
+ "https://www.bandsintown.com/e/109212579-ethan-timm-at-the-midlands-break-room-llc?came_from=209": {
+  "reason": "HTTP 403",
+  "checked_at": 1798461530.5365329
+ },
+ "beulah-united-methodist-church-gilbert": {
+  "reason": "no verified web image",
+  "checked_at": 1798461554.627176
+ },
+ "518-smokehouse-chapin": {
+  "reason": "no verified web image",
+  "checked_at": 1798461578.430068
+ },
+ "tin-roof-columbia": {
+  "image": "photos/events/tin-roof-columbia.jpg",
+  "credit": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tin_Roof_Blues_1923_Melrose.jpg",
+   "license": "Public domain",
+   "author": "Melrose Brothers Music Company",
+   "source": "wikipedia"
+  },
+  "checked_at": 1798461579.4295082
+ },
+ "crowne-plaza-north-augusta": {
+  "reason": "no verified web image",
+  "checked_at": 1798461593.63293
+ },
+ "virginia-acres-park-outdoor-pickleball-courts-aiken": {
+  "reason": "no verified web image",
+  "checked_at": 1798461607.417229
+ },
+ "art-bar-columbia": {
+  "image": "photos/events/art-bar-columbia.jpg",
+  "credit": {
+   "source_url": "https://www.flickr.com/photos/62518311@N00/3798341389",
+   "license": "by 2.0",
+   "author": "Daquella manera",
+   "source": "openverse"
+  },
+  "original_url": "https://live.staticflickr.com/3480/3798341389_38d6fd7d64_b.jpg",
+  "checked_at": 1798461680.4377038
+ },
+ "palmetto-seafood-bar-and-grill-johnston": {
+  "reason": "no verified web image",
+  "checked_at": 1798461759.0825741
  }
 }

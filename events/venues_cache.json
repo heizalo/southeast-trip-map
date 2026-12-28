@@ -1967,7 +1967,7 @@
   "state": "GA",
   "drive_minutes": null,
   "drive_miles": null,
-  "tries": 1
+  "tries": 2
  },
  "timberlake country club": {
   "name": "Timberlake Country Club",
@@ -2934,6 +2934,306 @@
   "lat": null,
   "lon": null,
   "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "bradleys bbq": {
+  "name": "Bradley's BBQ",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "the partridge inn  six south rooftop bar": {
+  "name": "The Partridge Inn - Six South Rooftop Bar",
+  "lat": 33.4752352,
+  "lon": -82.0101007,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 8,
+  "drive_miles": 4.0,
+  "tries": 1
+ },
+ "dirty boots augusta": {
+  "name": "Dirty Boots Augusta",
+  "lat": 33.4764089,
+  "lon": -81.9678639,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 5,
+  "drive_miles": 2.3,
+  "tries": 1
+ },
+ "tba": {
+  "name": "TBA",
+  "lat": 33.4577032,
+  "lon": -81.9643913,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 8,
+  "drive_miles": 4.2,
+  "tries": 1
+ },
+ "ghost town saloon": {
+  "name": "GHOST TOWN SALOON",
+  "lat": 33.0103728,
+  "lon": -82.7919716,
+  "city": "Sandersville",
+  "state": null,
+  "drive_minutes": 87,
+  "drive_miles": 64.8,
+  "tries": 1
+ },
+ "skyline club": {
+  "name": "Skyline Club",
+  "lat": 33.9461747,
+  "lon": -81.11072500000002,
+  "city": "West Columbia",
+  "state": null,
+  "drive_minutes": 78,
+  "drive_miles": 63.7,
+  "tries": 1
+ },
+ "smoked": {
+  "name": "Smoked",
+  "lat": 34.0075154,
+  "lon": -81.0366701,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 83,
+  "drive_miles": 67.5,
+  "tries": 1
+ },
+ "prohibition columbia": {
+  "name": "Prohibition Columbia",
+  "lat": 34.0065228,
+  "lon": -81.0354495,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 82,
+  "drive_miles": 67.5,
+  "tries": 1
+ },
+ "legacy caribbean bar  and  grill": {
+  "name": "Legacy Caribbean Bar & Grill",
+  "lat": 34.0700809,
+  "lon": -80.9557181,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 89,
+  "drive_miles": 74.3,
+  "tries": 1
+ },
+ "luxe life event space": {
+  "name": "Luxe Life Event Space",
+  "lat": 34.0600078,
+  "lon": -80.9628068,
+  "city": "Columbia",
+  "state": null,
+  "drive_minutes": 89,
+  "drive_miles": 75.0,
+  "tries": 1
+ },
+ "1515 n leg rd": {
+  "name": "1515 N Leg Rd",
+  "lat": 33.4669067,
+  "lon": -82.0681145,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 15,
+  "drive_miles": 7.8,
+  "tries": 1
+ },
+ "parish hall at the most holy trinity catholic church": {
+  "name": "Parish hall at The Most Holy Trinity Catholic Church",
+  "lat": 33.4715171,
+  "lon": -81.9667935,
+  "city": "Augusta",
+  "state": null,
+  "drive_minutes": 6,
+  "drive_miles": 2.7,
+  "tries": 1
+ },
+ "sumter original brewery": {
+  "name": "Sumter Original Brewery",
+  "lat": 33.9201745,
+  "lon": -80.3420174,
+  "city": "Sumter",
+  "state": null,
+  "drive_minutes": 142,
+  "drive_miles": 114.5,
+  "tries": 1
+ },
+ "museum of the waxhaws": {
+  "name": "Museum of the Waxhaws",
+  "lat": 34.9201852,
+  "lon": -80.73437330000002,
+  "city": "Waxhaw",
+  "state": null,
+  "drive_minutes": 181,
+  "drive_miles": 144.7,
+  "tries": 1
+ },
+ "hilton garden inn": {
+  "name": "Hilton Garden Inn",
+  "lat": 34.9434542,
+  "lon": -80.97507259999999,
+  "city": "Rock Hill",
+  "state": null,
+  "drive_minutes": 156,
+  "drive_miles": 135.5,
+  "tries": 1
+ },
+ "the reserve club at woodside": {
+  "name": "The Reserve Club At Woodside",
+  "lat": 33.4877194,
+  "lon": -81.7427778,
+  "city": "Aiken",
+  "state": "SC",
+  "drive_minutes": 34,
+  "drive_miles": 17.6,
+  "tries": 2
+ },
+ "palmetto seafood bar and grill": {
+  "name": "Palmetto Seafood Bar and Grill",
+  "lat": 33.819021,
+  "lon": -81.80056599999999,
+  "city": "Johnston",
+  "state": "SC",
+  "drive_minutes": 41,
+  "drive_miles": 25.0,
+  "tries": 2
+ },
+ "hawthorn minibar  and  lounge": {
+  "name": "Hawthorn Minibar & Lounge",
+  "lat": null,
+  "lon": null,
+  "city": "Savannah",
+  "state": "GA",
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "dirty boots": {
+  "name": "Dirty Boots",
+  "lat": null,
+  "lon": null,
+  "city": "Augusta",
+  "state": "GA",
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 2
+ },
+ "beulah united methodist church": {
+  "name": "Beulah United Methodist Church",
+  "lat": 34.020673,
+  "lon": -81.409944,
+  "city": "Gilbert",
+  "state": "SC",
+  "drive_minutes": 72,
+  "drive_miles": 55.8,
+  "tries": 3
+ },
+ "518 smokehouse": {
+  "name": "518 Smokehouse",
+  "lat": 34.15210359999999,
+  "lon": -81.33357029999999,
+  "city": "Chapin",
+  "state": "SC",
+  "drive_minutes": 96,
+  "drive_miles": 73.8,
+  "tries": 2
+ },
+ "art bar": {
+  "name": "Art Bar",
+  "lat": 34.000709,
+  "lon": -81.03745219999999,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 82,
+  "drive_miles": 67.4,
+  "tries": 3
+ },
+ "the midlands break room llc": {
+  "name": "The Midlands Break Room llc",
+  "lat": 34.1247293,
+  "lon": -81.21479169999999,
+  "city": "Irmo",
+  "state": "SC",
+  "drive_minutes": 88,
+  "drive_miles": 68.2,
+  "tries": 2
+ },
+ "hazelwood brewing company": {
+  "name": "Hazelwood Brewing Company",
+  "lat": 33.9768431,
+  "lon": -81.22972159999999,
+  "city": "Lexington",
+  "state": "SC",
+  "drive_minutes": 68,
+  "drive_miles": 56.9,
+  "tries": 2
+ },
+ "faith baptist church": {
+  "name": "Faith Baptist Church",
+  "lat": 33.9815217,
+  "lon": -81.0036287,
+  "city": "Columbia",
+  "state": "SC",
+  "drive_minutes": 90,
+  "drive_miles": 70.6,
+  "tries": 1
+ },
+ "sandy level baptist church": {
+  "name": "Sandy Level Baptist Church",
+  "lat": 34.2148575,
+  "lon": -80.98909599999999,
+  "city": "Blythewood",
+  "state": "SC",
+  "drive_minutes": 100,
+  "drive_miles": 83.8,
+  "tries": 2
+ },
+ "faith revolution church": {
+  "name": "Faith Revolution Church",
+  "lat": null,
+  "lon": null,
+  "city": null,
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "stable view": {
+  "name": "Stable View",
+  "lat": null,
+  "lon": null,
+  "city": "Aiken",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "crowne plaza": {
+  "name": "Crowne Plaza",
+  "lat": null,
+  "lon": null,
+  "city": "North Augusta",
+  "state": null,
+  "drive_minutes": null,
+  "drive_miles": null,
+  "tries": 1
+ },
+ "aiken state park": {
+  "name": "Aiken State Park",
+  "lat": null,
+  "lon": null,
+  "city": "Windsor",
   "state": null,
   "drive_minutes": null,
   "drive_miles": null,
