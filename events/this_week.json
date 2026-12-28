@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T07:21:43-05:00",
+ "generated_at": "2026-12-28T07:52:15-05:00",
  "week_start": "2026-12-28",
  "week_end": "2027-01-03",
  "home": {
@@ -453,7 +453,7 @@
    "date_inferred": false,
    "lat": 34.020673,
    "lon": -81.409944,
-   "source_name": "Bandsintown · Columbia",
+   "source_name": "Bandsintown · Aiken",
    "methods": [
     "jsonld"
    ],
@@ -461,7 +461,7 @@
    "drive_miles": 55.8,
    "urls": [
     {
-     "name": "Bandsintown · Columbia",
+     "name": "Bandsintown · Aiken",
      "url": "https://www.bandsintown.com/e/109103131-eternal-harmony-at-beulah-united-methodist-church?came_from=209"
     }
    ],
@@ -979,7 +979,7 @@
    "date_inferred": false,
    "lat": 34.000709,
    "lon": -81.03745219999999,
-   "source_name": "Bandsintown · Columbia",
+   "source_name": "Bandsintown · Aiken",
    "methods": [
     "jsonld"
    ],
@@ -987,7 +987,7 @@
    "drive_miles": 67.4,
    "urls": [
     {
-     "name": "Bandsintown · Columbia",
+     "name": "Bandsintown · Aiken",
      "url": "https://www.bandsintown.com/e/109017157-seneca-burns-at-art-bar?came_from=209"
     }
    ],
@@ -2008,15 +2008,15 @@
    "name": "Steel Hands Brewing (Cayce)",
    "type": "venue",
    "url": "https://steelhandsbrewing.com/cayce/",
-   "status": "blocked",
-   "http_code": 0,
+   "status": "empty",
+   "http_code": 200,
    "events_found": 0,
    "dropped_offtopic": 0,
    "dropped_unplaced": 0,
    "dropped_far": 0,
    "method": null,
    "via": "browser",
-   "reason": "site did not respond",
+   "reason": null,
    "note": "Checked only; not scanned (no bot-wall bypass)."
   },
   {
@@ -2074,9 +2074,9 @@
    "url": "https://www.bandsintown.com/c/aiken-sc",
    "status": "ok",
    "http_code": 200,
-   "events_found": 16,
+   "events_found": 18,
    "dropped_offtopic": 0,
-   "dropped_unplaced": 2,
+   "dropped_unplaced": 0,
    "dropped_far": 0,
    "method": "jsonld",
    "via": "browser",
@@ -2090,7 +2090,7 @@
    "url": "https://www.bandsintown.com/c/columbia-sc",
    "status": "ok",
    "http_code": 200,
-   "events_found": 18,
+   "events_found": 19,
    "dropped_offtopic": 1,
    "dropped_unplaced": 1,
    "dropped_far": 0,
