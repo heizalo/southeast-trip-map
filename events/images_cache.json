@@ -233,6 +233,18 @@
   ],
   "govan-s-sports-blues-and-soul-food-fairfax": [
    "https://tbredcountry.org/wp-content/uploads/2024/11/featured-img.jpg"
+  ],
+  "o-hara-s-public-house-lexington": [
+   "https://photos.bandsintown.com/thumb/22375488.jpeg"
+  ],
+  "boho-links-chapin": [
+   "https://photos.bandsintown.com/thumb/18582940.jpeg"
+  ],
+  "lj-s-par-and-grill": [
+   "https://photos.bandsintown.com/thumb/22375488.jpeg"
+  ],
+  "hazelwood-brewing-company-lexington": [
+   "https://photos.bandsintown.com/thumb/18582940.jpeg"
   ]
  },
  "savannah-river-brewing-co-augusta": {
@@ -569,5 +581,36 @@
  "palmetto-seafood-bar-and-grill-johnston": {
   "reason": "no verified web image",
   "checked_at": 1798461759.0825741
+ },
+ "the-midlands-break-room-llc-irmo": {
+  "reason": "no verified web image",
+  "checked_at": 1798461834.835466
+ },
+ "faith-baptist-church-columbia": {
+  "image": "photos/events/faith-baptist-church-columbia.jpg",
+  "credit": {
+   "source_url": "https://www.flickr.com/photos/53051055@N07/5151787778",
+   "license": "by 2.0",
+   "author": "Scavenger49",
+   "source": "openverse"
+  },
+  "original_url": "https://live.staticflickr.com/1397/5151787778_c4874e6dea_b.jpg",
+  "checked_at": 1798461866.1076539
+ },
+ "o-hara-s-public-house-lexington": {
+  "reason": "no verified web image",
+  "checked_at": 1798461963.640505
+ },
+ "boho-links-chapin": {
+  "reason": "no verified web image",
+  "checked_at": 1798461989.532993
+ },
+ "lj-s-par-and-grill": {
+  "reason": "no verified web image",
+  "checked_at": 1798462016.250177
+ },
+ "hazelwood-brewing-company-lexington": {
+  "reason": "no verified web image",
+  "checked_at": 1798462038.370261
  }
 }
